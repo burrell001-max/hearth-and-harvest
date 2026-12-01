@@ -55,6 +55,14 @@
         footer { text-align:center; padding:30px 20px; color:var(--text-muted); font-size:.9rem; }
         footer a { color:var(--primary); text-decoration:none; margin:0 8px; }
         @media (max-width:600px){ header{padding:16px 20px;} .container{padding:24px 20px;margin:20px 12px;} nav a{margin-left:0;margin-right:16px;} h1{font-size:1.6rem;} }
+            header select.lang-select { margin-left: 20px; border: 1px solid #e6ded3; background: #fff;
+            color: var(--text-dark, #2f2a26); border-radius: 8px; padding: 6px 8px; font: inherit;
+            font-size: .82rem; cursor: pointer; }
+        header select.lang-select:focus-visible { outline: 2px solid var(--primary, #b5651d); outline-offset: 2px; }
+        footer .footer-social { margin-top: 14px; }
+        footer .footer-social a { margin: 0 10px; }
+        html[dir="rtl"] body { direction: rtl; }
+        html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
     </style>
 </head>
 <body>
@@ -66,7 +74,19 @@
             <a href="index.html" class="active">Blog</a>
             <a href="../about.html">About</a>
         </nav>
-    </header>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="pt">Português</option>
+    <option value="it">Italiano</option>
+    <option value="nl">Nederlands</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="ar">العربية</option>
+  </select>
+</header>
     <main class="container">
         <a href="index.html" style="display:inline-block;margin-bottom:18px;color:var(--primary);text-decoration:none;font-weight:500;">&larr; All articles</a>
         <h1>Batch Cooking for Weeknights Without Eating the Same Dinner</h1>
@@ -158,5 +178,8 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="../i18n-languages.js?v=20261203"></script>
+<script src="../i18n-chrome.js?v=20261203"></script>
+<script src="../site-i18n.js?v=20261203"></script>
 </body>
 </html>
