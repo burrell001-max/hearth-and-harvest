@@ -87,7 +87,31 @@ def hybrid(lines, lang, depth=0):
     return argos_batch(lines, lang)
 
 
+# Batch size and the pause between batches are tunable: Google needs the
+# small batches and the pause, offline models do not.
+MAX_CHARS = int(os.environ.get('I18N_MAX_CHARS', '1500'))
+MAX_UNITS = int(os.environ.get('I18N_MAX_UNITS', '60'))
+ORIGINAL_BATCHES = build.make_batches
+
+
+def sized_batches(units, max_chars=MAX_CHARS, max_units=MAX_UNITS):
+    return ORIGINAL_BATCHES(units, max_chars, max_units)
+
+
+class NoSleep:
+    """Stand-in for the time module that skips the rate-limit pause."""
+
+    def __getattr__(self, name):
+        return getattr(time, name)
+
+    def sleep(self, seconds):
+        return None
+
+
 def main():
+    build.make_batches = sized_batches
+    if os.environ.get('I18N_SLEEP', '1') == '0':
+        build.time = NoSleep()
     build.translate_batch = hybrid
     sys.argv = ['i18n-build.py'] + sys.argv[1:]
     return build.main()

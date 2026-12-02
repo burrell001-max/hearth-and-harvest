@@ -305,6 +305,94 @@ def rewrite_tag(tag_text, trans):
     return re.sub(r'(?i)\b(title|placeholder|aria-label|alt)\s*=\s*"([^"]*)"', repl, tag_text)
 
 
+SKIP_BLOCKS = re.compile(r'(?is)<(script|style|noscript|template)\b.*?</\1>')
+SQUARE_RUN = re.compile(r'[\[\]]+')
+DOUBLE_SPACE = re.compile(r'[ \t]{2,}')
+
+
+def tidy_segment(segment):
+    """Drop bracket leftovers from text, leaving every tag as it is."""
+    out = []
+    for piece in re.split(r'(<[^>]*>)', segment):
+        if piece.startswith('<'):
+            out.append(piece)
+        else:
+            out.append(DOUBLE_SPACE.sub(' ', SQUARE_RUN.sub('', piece)))
+    return ''.join(out)
+
+
+def tidy_brackets(html_text):
+    """Clean translated markup, never touching scripts or styles."""
+    out, pos = [], 0
+    for match in SKIP_BLOCKS.finditer(html_text):
+        out.append(tidy_segment(html_text[pos:match.start()]))
+        out.append(match.group(0))
+        pos = match.end()
+    out.append(tidy_segment(html_text[pos:]))
+    return ''.join(out)
+
+
+NAV = {
+    'es': {'#recipes': 'Recetas', '#categories': 'Categorías',
+           'blog/': 'Blog', 'about.html': 'Sobre nosotros'},
+    'fr': {'#recipes': 'Recettes', '#categories': 'Catégories',
+           'blog/': 'Blog', 'about.html': 'À propos'},
+    'de': {'#recipes': 'Rezepte', '#categories': 'Kategorien',
+           'blog/': 'Blog', 'about.html': 'Über uns'},
+    'pt': {'#recipes': 'Receitas', '#categories': 'Categorias',
+           'blog/': 'Blog', 'about.html': 'Sobre nós'},
+    'it': {'#recipes': 'Ricette', '#categories': 'Categorie',
+           'blog/': 'Blog', 'about.html': 'Chi siamo'},
+    'nl': {'#recipes': 'Recepten', '#categories': 'Categorieën',
+           'blog/': 'Blog', 'about.html': 'Over ons'},
+    'ja': {'#recipes': 'レシピ', '#categories': 'カテゴリ',
+           'blog/': 'ブログ', 'about.html': '概要'},
+    'ko': {'#recipes': '레시피', '#categories': '카테고리',
+           'blog/': '블로그', 'about.html': '소개'},
+    'ar': {'#recipes': 'وصفات', '#categories': 'فئات',
+           'blog/': 'مدونة', 'about.html': 'حول'},
+}
+NAV_LINK = re.compile(r'(?is)<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>')
+
+
+def apply_nav(html_text, lang):
+    """Name the four header links in the page language."""
+    labels = NAV.get(lang)
+    if not labels:
+        return html_text
+
+    def repl(match):
+        href = match.group(1)
+        for suffix, label in labels.items():
+            if href.endswith(suffix):
+                opening = match.group(0)[:match.start(2) - match.start(0)]
+                return opening + label + '</a>'
+        if 'class="active"' in match.group(0) and href.endswith('index.html'):
+            opening = match.group(0)[:match.start(2) - match.start(0)]
+            return opening + labels['blog/'] + '</a>'
+        return match.group(0)
+
+    return NAV_LINK.sub(repl, html_text)
+
+
+ANCHOR_ANY = re.compile(r'(?is)(<a\b[^>]*>)(.*?)</a>')
+
+
+def restore_empty_links(english, translated):
+    """Put the English label back on a link a translator emptied."""
+    english_texts = [m.group(2) for m in ANCHOR_ANY.finditer(english)]
+    out, pos = [], 0
+    for index, match in enumerate(ANCHOR_ANY.finditer(translated)):
+        out.append(translated[pos:match.start()])
+        text = match.group(2)
+        if not text.strip() and index < len(english_texts):
+            text = english_texts[index]
+        out.append(match.group(1) + text + '</a>')
+        pos = match.end()
+    out.append(translated[pos:])
+    return ''.join(out)
+
+
 def tokens_ok(text, count):
     found = [int(x) for x in TOKEN_RE.findall(text)]
     return len(found) == count and found == list(range(count))
@@ -450,14 +538,18 @@ def cache_key(lang, text):
     return hashlib.sha1((CACHE_SALT + '\x00' + lang + '\x00' + text).encode('utf-8')).hexdigest()
 
 
-BRAND_FIX = re.compile(r'\[\[\s*B\s*\]\]')
-LOGO_FIX = re.compile(r'\[\[\s*L\s*\]\]')
+BRAND_FIX = re.compile(r'\[+\s*B\s*\]+')
+LOGO_FIX = re.compile(r'\[+\s*L\s*\]+')
+STRAY_AFTER = re.compile(r'(Hearth & Harvest|HearthHarvest)\s*\]+')
+STRAY_BEFORE = re.compile(r'\[+(?=\s*(?:Hearth & Harvest|HearthHarvest))')
 
 
 def fix_brand(text):
-    """Repair brand tokens that a translator split apart with spaces."""
+    """Repair brand tokens a translator split apart or half deleted."""
     text = BRAND_FIX.sub(BRAND, text)
-    return LOGO_FIX.sub(BRAND_ALT, text)
+    text = LOGO_FIX.sub(BRAND_ALT, text)
+    text = STRAY_AFTER.sub(r'\1', text)
+    return STRAY_BEFORE.sub('', text)
 
 
 def translate_language(lang, units, cache, waits=24, pause=240):
@@ -549,7 +641,9 @@ def main():
             if lang not in translations:
                 continue
             table = translations[lang]
-            pack_sections = [{'sel': selector, 'html': build_html(english, table)}
+            pack_sections = [{'sel': selector,
+                              'html': restore_empty_links(english, apply_nav(
+                                  tidy_brackets(build_html(english, table)), lang))}
                              for selector, english in sections[name]]
             meta = {}
             for key, value in metas[name].items():
