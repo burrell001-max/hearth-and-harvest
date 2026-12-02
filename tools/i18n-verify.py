@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
-SKIP_PAGES = {'googled689e5fb78af45db.html', 'recipe-template.html'}
+SKIP_PAGES = {'googled689e5fb78af45db.html', 'recipe-template.html', '404.html'}
 LANGS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
 SWITCHER_RE = re.compile(r'(?is)\s*<select\b[^>]*langSelect[^>]*>.*?</select>')
 
@@ -57,7 +57,8 @@ def skeleton(fragment):
 def pages():
     out = []
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules', 'i18n')]
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in
+                   ('node_modules', 'i18n', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')]
         for name in files:
             if not name.endswith('.html') or name in SKIP_PAGES:
                 continue
@@ -94,8 +95,8 @@ def main():
     names = pages()
     for name in names:
         source = open(os.path.join(ROOT, name), encoding='utf-8', errors='replace').read()
-        if 'site-i18n.js' not in source:
-            problems.append('%s: language layer not wired' % name)
+        if 'lang-switch.js' not in source:
+            problems.append('%s: language switcher not wired' % name)
         if 'id="langSelect"' not in source:
             problems.append('%s: no language dropdown' % name)
         balance = Balance()

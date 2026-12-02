@@ -77,7 +77,8 @@ def pages():
     """Every page, root and sub folders (the blog), as repo-relative paths."""
     out = []
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules', 'i18n')]
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in
+                   ('node_modules', 'i18n', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')]
         for name in files:
             if not name.endswith('.html') or name in SKIP_PAGES:
                 continue

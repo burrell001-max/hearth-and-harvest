@@ -16,7 +16,8 @@ VERSION = '20261205'
 def pages():
     out = []
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules', 'i18n')]
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in
+                   ('node_modules', 'i18n', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')]
         for name in files:
             if name.endswith('.html') and name not in SKIP_PAGES:
                 out.append(os.path.relpath(os.path.join(base, name), ROOT).replace(os.sep, '/'))
