@@ -122,22 +122,51 @@ def region(html_text, kind):
     return match.group(1) if match else None
 
 
+SECTION_TAG = re.compile(r'(?is)<(/?)section\b[^>]*>')
+BODY_RE = re.compile(r'(?is)<body\b[^>]*>(.*)</body>')
+
+
+def body_of(html_text):
+    match = BODY_RE.search(html_text)
+    return match.group(1) if match else ''
+
+
+def top_sections(body):
+    """(start, end) for every <section> that is not inside <main>."""
+    match = re.search(REGION_RE['main'], body)
+    if match:
+        parts = [body[:match.start()], body[match.end():]]
+    else:
+        parts = [body]
+    out = []
+    for part in parts:
+        depth, start = 0, 0
+        for tag in SECTION_TAG.finditer(part):
+            if not tag.group(1):
+                if depth == 0:
+                    start = tag.start()
+                depth += 1
+            elif depth:
+                depth -= 1
+                if depth == 0:
+                    out.append((start, tag.end()))
+    return out
+
+
 def page_sections(html_text):
     """[(selector, English inner HTML)] for the translatable regions."""
     out = []
     html_text = SWITCHER_RE.sub("", html_text)
-    if 'id="app"' in html_text:
-        info = region(html_text, 'info')
-        if info is not None:
-            out.append(('.info-block', info))
-    else:
-        head = region(html_text, 'header')
-        if head is not None:
-            out.append(('header', head))
-        main = region(html_text, 'main')
-        if main is not None:
-            out.append(('main', main))
-    foot = region(html_text, 'footer')
+    body = body_of(html_text)
+    head = region(body, 'header')
+    if head is not None:
+        out.append(('header', head))
+    main = region(body, 'main')
+    if main is not None:
+        out.append(('main', main))
+    for start, end in top_sections(body):
+        out.append(('body>section', body[start:end]))
+    foot = region(body, 'footer')
     if foot is not None:
         out.append(('footer', foot))
     return out
@@ -271,7 +300,24 @@ def attr_units(tag_text, attrs):
                 attrs.add(key)
 
 
+POST_META = re.compile(r'(?is)<p\b[^>]*class="[^"]*post-meta[^"]*"[^>]*>(.*?)</p>')
+SPAN_TEXT = re.compile(r'(?is)<span\b[^>]*>(.*?)</span>')
+
+
+def meta_units(english):
+    """The byline spans of a post, which merge into one untranslatable run."""
+    out = []
+    for block in POST_META.finditer(english):
+        for span in SPAN_TEXT.finditer(block.group(1)):
+            text = norm(html.unescape(re.sub(r'<[^>]+>', '', span.group(1))))
+            if ok_unit(text):
+                out.append(text)
+    return out
+
+
 def collect(english, texts, attrs):
+    for unit in meta_units(english):
+        texts.add(unit)
     for run in split_runs(pieces_of(english)):
         unit, tags, letters = unit_of(run)
         for tag in tags:
@@ -538,18 +584,71 @@ def cache_key(lang, text):
     return hashlib.sha1((CACHE_SALT + '\x00' + lang + '\x00' + text).encode('utf-8')).hexdigest()
 
 
-BRAND_FIX = re.compile(r'\[+\s*B\s*\]+')
-LOGO_FIX = re.compile(r'\[+\s*L\s*\]+')
+TOKEN_LEFTOVER = re.compile(r'\[\[?([^\[\]]{0,12})\]\]?')
 STRAY_AFTER = re.compile(r'(Hearth & Harvest|HearthHarvest)\s*\]+')
 STRAY_BEFORE = re.compile(r'\[+(?=\s*(?:Hearth & Harvest|HearthHarvest))')
+STRAY_PIPE = re.compile(r'\]\s*(Hearth & Harvest|HearthHarvest)')
 
 
 def fix_brand(text):
     """Repair brand tokens a translator split apart or half deleted."""
-    text = BRAND_FIX.sub(BRAND, text)
-    text = LOGO_FIX.sub(BRAND_ALT, text)
+
+    def repl(match):
+        inner = match.group(1).strip()
+        if inner.upper() == 'B':
+            return BRAND
+        if inner.upper() == 'L':
+            return BRAND_ALT
+        return ''
+
+    text = TOKEN_LEFTOVER.sub(repl, text)
     text = STRAY_AFTER.sub(r'\1', text)
+    text = STRAY_PIPE.sub(r'| \1', text)
     return STRAY_BEFORE.sub('', text)
+
+
+META_TAIL = {
+    'es': {'Home Cooking Recipes': 'Recetas de cocina casera', 'Home Recipe Site': 'Sitio de recetas'},
+    'fr': {'Home Cooking Recipes': 'Recettes de cuisine maison', 'Home Recipe Site': 'Site de recettes'},
+    'de': {'Home Cooking Recipes': 'Hausgemachte Rezepte', 'Home Recipe Site': 'Rezept-Website'},
+    'pt': {'Home Cooking Recipes': 'Receitas caseiras', 'Home Recipe Site': 'Site de receitas'},
+    'it': {'Home Cooking Recipes': 'Ricette fatte in casa', 'Home Recipe Site': 'Sito di ricette'},
+    'nl': {'Home Cooking Recipes': 'Recepten uit eigen keuken', 'Home Recipe Site': 'Receptensite'},
+    'ja': {'Home Cooking Recipes': '家庭のレシピ', 'Home Recipe Site': 'レシピサイト'},
+    'ko': {'Home Cooking Recipes': '집에서 만드는 레시피', 'Home Recipe Site': '레시피 사이트'},
+    'ar': {'Home Cooking Recipes': 'وصفات منزلية', 'Home Recipe Site': 'موقع وصفات'},
+}
+
+
+def heading_title(sections, fallback):
+    """Build a title from the translated h1 when the model left it English."""
+    for section in sections:
+        if section['sel'] not in ('main', 'body>section'):
+            continue
+        match = re.search(r'(?is)<h1\b[^>]*>(.*?)</h1>', section['html'])
+        if not match:
+            continue
+        raw = html.unescape(html.unescape(re.sub(r'<[^>]+>', '', match.group(1))))
+        text = norm(raw.replace('&quot;', '&')).replace(' " ', ' & ')
+        if text and ok_unit(text):
+            return text + ' | ' + BRAND
+    return fallback
+
+
+def meta_title(translated, english, lang):
+    """Keep the pipe-separated part of a title the translator dropped."""
+    value = fix_brand(translated or '').replace('&quot;', '&').strip()
+    source = fix_brand(english or '').strip()
+    if '&' in source:
+        value = value.replace(' " ', ' & ')
+    if '|' in source and '|' not in value:
+        tail = source.split('|')[-1].strip()
+        local = META_TAIL.get(lang, {}).get(tail)
+        if local:
+            return (value + ' | ' + local) if value else (BRAND + ' | ' + local)
+    if len(value) < 6:
+        return source
+    return value
 
 
 def translate_language(lang, units, cache, waits=24, pause=240):
@@ -651,6 +750,10 @@ def main():
                     continue
                 plain = norm(value)
                 meta[key] = table.get(plain, value) if ok_unit(plain) else value
+                if key in ('title', 'ogTitle', 'twitterTitle'):
+                    meta[key] = meta_title(meta[key], value, lang)
+            if norm(html.unescape(meta.get('title', ''))) == norm(html.unescape(metas[name].get('title', ''))):
+                meta['title'] = heading_title(pack_sections, meta['title'])
             pack = {'v': 1, 'meta': meta, 'sections': pack_sections}
             with open(os.path.join(out_dir, '%s.%s.json' % (slug, lang)),
                       'w', encoding='utf-8', newline='\n') as handle:

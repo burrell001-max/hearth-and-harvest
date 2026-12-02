@@ -10,7 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_PAGES = {'googled689e5fb78af45db.html', 'recipe-template.html'}
-VERSION = '20261203'
+VERSION = '20261205'
 
 
 def pages():
