@@ -6,12 +6,16 @@ A feed is a recipe grid (`div.recipe-grid`) or the blog post list
 times per page. A feed with fewer than four items gets one unit after its
 last item.
 
+Every unit sits in a wrapper with no height. In a grid the wrapper spans the
+full row, so the unit is never squeezed into a card cell. No parent of a
+wrapper sets a height, a max-height or overflow: hidden.
+
 The function is idempotent: a page that already carries the ad slot is left
 alone. The page generators (tools/build-category-pages.py and
 tools/i18n-static.py) call `insert_ads` on the document they write, so the
 units survive a rebuild.
 
-Usage: python tools/adsense_infeed.py [--check]
+Usage: python tools/adsense_infeed.py [--check] [--rewrap]
 """
 
 import os
@@ -61,9 +65,18 @@ def close_of(text, start, tag):
 
 
 def ad_for(kind):
+    """The block in a height-free wrapper (full-row in a grid feed)."""
     if kind == 'ul':
-        return '\n<li>\n%s\n</li>\n' % AD_BLOCK
-    return '\n%s\n' % AD_BLOCK
+        return '\n<li class="ad-slot" style="width:100%%">\n%s\n</li>\n' % AD_BLOCK
+    return ('\n<div class="ad-slot" style="width:100%;grid-column:1 / -1">\n'
+            + AD_BLOCK + '\n</div>\n')
+
+
+def rewrap(document):
+    """Replace bare units from an older run with wrapped ones."""
+    for old in ('\n<li>\n%s\n</li>\n' % AD_BLOCK, '\n%s\n' % AD_BLOCK):
+        document = document.replace(old, '')
+    return insert_ads(document)
 
 
 def insert_ads(document):
@@ -117,7 +130,7 @@ def main():
             source = handle.read()
         if '<head>' not in source:
             continue
-        updated = insert_ads(source)
+        updated = rewrap(source) if '--rewrap' in sys.argv[1:] else insert_ads(source)
         if updated == source:
             continue
         if updated.count(SLOT) > MAX_ADS:

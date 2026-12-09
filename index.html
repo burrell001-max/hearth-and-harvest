@@ -291,6 +291,7 @@
                         </div>
                     </article>
                 </a>
+<div class="ad-slot" style="width:100%;grid-column:1 / -1">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-format="fluid"
@@ -300,6 +301,7 @@
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 
                 <!-- Card 7: Strawberry Smoothie -->
@@ -373,6 +375,7 @@
                         </div>
                     </article>
                 </a>
+<div class="ad-slot" style="width:100%;grid-column:1 / -1">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-format="fluid"
@@ -382,6 +385,7 @@
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 
                 <!-- Card 13: Beef & Broccoli Stir Fry -->
@@ -455,6 +459,7 @@
                         </div>
                     </article>
                 </a>
+<div class="ad-slot" style="width:100%;grid-column:1 / -1">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-format="fluid"
@@ -464,6 +469,7 @@
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 
                 <!-- Card 19: Blueberry Muffins -->
@@ -1163,7 +1169,7 @@
             });
 
             // Keep each in-feed ad next to the card it follows after the shuffle.
-            grid.querySelectorAll(":scope > ins.adsbygoogle").forEach(function (ad) {
+            grid.querySelectorAll(":scope > .ad-slot").forEach(function (ad) {
                 var prev = ad.previousElementSibling;
                 if (prev && prev.style.order !== "") {
                     ad.style.order = parseFloat(prev.style.order) + 0.5;
