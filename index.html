@@ -291,6 +291,16 @@
                         </div>
                     </article>
                 </a>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-6o+db-3k-5t+u6"
+     data-ad-client="ca-pub-5783852883880667"
+     data-ad-slot="3183920628"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
 
                 <!-- Card 7: Strawberry Smoothie -->
                 <a href="strawberry-smoothie.html" style="text-decoration: none; color: inherit;">
@@ -363,6 +373,16 @@
                         </div>
                     </article>
                 </a>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-6o+db-3k-5t+u6"
+     data-ad-client="ca-pub-5783852883880667"
+     data-ad-slot="3183920628"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
 
                 <!-- Card 13: Beef & Broccoli Stir Fry -->
                 <a href="beef-broccoli-stir-fry.html" style="text-decoration: none; color: inherit;">
@@ -435,6 +455,16 @@
                         </div>
                     </article>
                 </a>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-6o+db-3k-5t+u6"
+     data-ad-client="ca-pub-5783852883880667"
+     data-ad-slot="3183920628"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
 
                 <!-- Card 19: Blueberry Muffins -->
                 <a href="blueberry-muffins.html" style="text-decoration: none; color: inherit;">
@@ -1130,6 +1160,14 @@
             // Setting `order` reorders the grid without touching the nodes.
             cards.forEach(function (card, i) {
                 card.style.order = i;
+            });
+
+            // Keep each in-feed ad next to the card it follows after the shuffle.
+            grid.querySelectorAll(":scope > ins.adsbygoogle").forEach(function (ad) {
+                var prev = ad.previousElementSibling;
+                if (prev && prev.style.order !== "") {
+                    ad.style.order = parseFloat(prev.style.order) + 0.5;
+                }
             });
         }
 

@@ -27,6 +27,9 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from adsense_infeed import insert_ads  # noqa: E402
+
 BASE = 'https://hearth-and-harvest.xyz'
 LANGS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
 RTL = {'ar'}
@@ -171,7 +174,7 @@ def english_page(rel):
     document = re.sub(r'(<link rel="canonical"[^>]*>)', r'\1\n' + hreflang_block(rel), document, count=1)
     document = add_switcher(document)
     document = document.replace('<head>', '<head>\n' + REDIRECT, 1)
-    write(os.path.join(ROOT, rel), document)
+    write(os.path.join(ROOT, rel), insert_ads(document))
 
 
 def localized_page(rel, lang, pack):
@@ -215,6 +218,7 @@ def localized_page(rel, lang, pack):
     document = root_paths(document)
     document = add_switcher(document)
     document = document.replace('<head>', '<head>\n' + REDIRECT, 1)
+    document = insert_ads(document)
 
     # Keep structured data pointing at the page that carries it.
     document = re.sub(r'("mainEntityOfPage":\s*")[^"]*(")',

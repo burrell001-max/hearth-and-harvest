@@ -19,6 +19,7 @@ import collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from i18n_gtx import escape_attr, load_cache, translate_lines  # noqa: E402
+from adsense_infeed import insert_ads  # noqa: E402
 
 BASE = 'https://hearth-and-harvest.xyz'
 TARGETS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
@@ -480,7 +481,7 @@ def main():
 
     if not check:
         for page, cards, names in english.values():
-            write(page['slug'], page_html(page, cards, names))
+            write(page['slug'], insert_ads(page_html(page, cards, names)))
         for lang in LANGS:
             patch_homepage(lang, check)
     sitemap_added = sitemap(check)
