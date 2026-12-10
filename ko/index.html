@@ -1117,15 +1117,17 @@
             // request and never fires onerror either - it just sits
             // permanently unloaded, which is the broken "?" icon you saw.
             // Setting `order` reorders the grid without touching the nodes.
+            // `order` takes whole numbers only, so the cards step by 2 and
+            // each ad takes the odd number just after the card it follows.
             cards.forEach(function (card, i) {
-                card.style.order = i;
+                card.style.order = i * 2;
             });
 
             // Keep each in-feed ad next to the card it follows after the shuffle.
             grid.querySelectorAll(":scope > .ad-slot").forEach(function (ad) {
                 var prev = ad.previousElementSibling;
                 if (prev && prev.style.order !== "") {
-                    ad.style.order = parseFloat(prev.style.order) + 0.5;
+                    ad.style.order = parseFloat(prev.style.order) + 1;
                 }
             });
         }
