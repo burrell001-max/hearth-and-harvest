@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from i18n_gtx import escape_attr, load_cache, translate_lines  # noqa: E402
 from adsense_infeed import insert_ads  # noqa: E402
+from adsense_loader_head import fix as loader_last  # noqa: E402
 
 BASE = 'https://hearth-and-harvest.xyz'
 TARGETS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
@@ -255,7 +256,9 @@ def head(page, cards, english_names):
 .recipe-card img {width: 100%; height: 220px; object-fit: cover;}
 </style>
 """
-    return head.replace('</head>', extra + '</head>', 1)
+    head = head.replace('</head>', extra + '</head>', 1)
+    # the AdSense loader must stay the last item in <head>
+    return loader_last(head)[0]
 
 
 def page_html(page, cards, english_names):
