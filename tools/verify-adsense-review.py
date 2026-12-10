@@ -289,6 +289,19 @@ def check_image_notes():
            % len(slugs))
 
 
+def check_recipe_pages():
+    print('7. recipe pages: steps, JSON-LD, FAQ, tools')
+    result = subprocess.run([sys.executable, os.path.join(ROOT, 'tools',
+                                                          'check-recipes.py')],
+                            cwd=ROOT, capture_output=True, text=True)
+    for line in result.stdout.splitlines():
+        print('   ' + line)
+    if result.returncode != 0:
+        fail('7', 'tools/check-recipes.py reported problems')
+    else:
+        ok('every recipe page passes tools/check-recipes.py')
+
+
 def main():
     print('checking', ROOT)
     check_language_folders()
@@ -297,6 +310,7 @@ def main():
     check_sitemap_xml()
     check_headers()
     check_image_notes()
+    check_recipe_pages()
     print()
     if FAILURES:
         print('%d check(s) failed:' % len(FAILURES))

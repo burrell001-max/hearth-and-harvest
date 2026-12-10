@@ -1,0 +1,99 @@
+/* Print layout for recipe pages: the recipe only, black on white. */
+
+@page {
+  margin: 18mm 16mm;
+}
+
+body {
+  background: #fff !important;
+  color: #000 !important;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+header,
+footer,
+.back-link,
+.recipe-tools,
+.tool-note,
+.ad-slot,
+.related,
+.related + *,
+#privacy-settings {
+  display: none !important;
+}
+
+.container {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+
+h1 {
+  font-size: 20pt;
+  margin: 0 0 4pt;
+}
+
+h2 {
+  font-size: 13pt;
+  margin: 14pt 0 4pt;
+  padding-left: 6pt;
+  border-left: 3pt solid #000 !important;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  margin: 8pt 0 2pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.recipe-meta {
+  gap: 0 16pt;
+  padding-bottom: 6pt;
+  margin: 6pt 0 10pt;
+  border-bottom: 1pt solid #999;
+  font-size: 10pt;
+}
+
+.recipe-image {
+  max-height: 70mm;
+  width: auto;
+  max-width: 100%;
+  border-radius: 0;
+  margin: 0 0 2pt;
+}
+
+.img-note {
+  margin: 0 0 8pt;
+  font-size: 8.5pt;
+}
+
+ul,
+ol {
+  margin: 0 0 8pt;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+a {
+  color: #000 !important;
+  text-decoration: none;
+}
+
+p {
+  margin: 0 0 6pt;
+}
+
+.qty {
+  font-weight: 600;
+}
