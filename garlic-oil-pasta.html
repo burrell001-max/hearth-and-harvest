@@ -91,7 +91,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -176,8 +176,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -198,6 +217,20 @@
             <span><strong>Servings:</strong> 2</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">2</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/garlic-oil-pasta.webp" alt="Spaghetti aglio e olio with golden garlic, parsley and red pepper flakes in a bowl" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Garlic and oil pasta, or aglio e olio, is the dish to make when the fridge is empty and dinner still needs to be good. It uses eight ingredients, most of which you already have, and the technique is entirely about the garlic.</p>
@@ -205,12 +238,12 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1/2 lb spaghetti or linguine</li>
-            <li>4 tablespoons high-quality extra virgin olive oil</li>
-            <li>4 cloves garlic, thinly sliced</li>
-            <li>1/2 teaspoon red pepper flakes (adjust for heat)</li>
-            <li>1/4 cup fresh Italian parsley, finely chopped</li>
-            <li>1/2 cup reserved pasta water</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="lb" data-us="1/2 lb" data-metric="225" data-metric-unit="g">1/2 lb</span> spaghetti or linguine</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tablespoons" data-us="4 tablespoons" data-metric="55" data-metric-unit="g">4 tablespoons</span> high-quality extra virgin olive oil</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, thinly sliced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="teaspoon" data-us="1/2 teaspoon" data-metric="1" data-metric-unit="g">1/2 teaspoon</span> red pepper flakes (adjust for heat)</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="15" data-metric-unit="g">1/4 cup</span> fresh Italian parsley, finely chopped</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> reserved pasta water</li>
             <li>Freshly grated Pecorino Romano or Parmesan cheese</li>
             <li>Salt to taste</li>
         </ul>
@@ -288,5 +321,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

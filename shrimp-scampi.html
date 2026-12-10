@@ -97,7 +97,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -110,7 +110,7 @@
       "name": "Why did my shrimp turn out rubbery?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They were overcooked. Shrimp need only two to three minutes a side, and they should be pulled as soon as they turn opaque and pink."
+        "text": "They were overcooked. Shrimp need only one to two minutes a side, and they should be pulled as soon as they turn opaque and pink."
       }
     },
     {
@@ -182,8 +182,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -204,6 +223,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/shrimp-scampi.webp" alt="Shrimp scampi with linguine in a garlic butter and white wine sauce with parsley" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Shrimp scampi is a restaurant dish that belongs on a weeknight. Linguine, shrimp, garlic, white wine, butter and lemon come together in a single pan in under half an hour, and the sauce is nothing more than the pan juices emulsified with butter and a little pasta water.</p>
@@ -211,15 +244,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>12 oz linguine</li>
-            <li>1 lb large shrimp, peeled and deveined</li>
-            <li>4 tbsp butter, divided</li>
-            <li>3 tbsp olive oil</li>
-            <li>5 cloves garlic, minced</li>
-            <li>1/2 cup dry white wine</li>
-            <li>1/4 tsp red pepper flakes</li>
+            <li><span class="qty" data-qty="12" data-unit-text="oz" data-us="12 oz" data-metric="340" data-metric-unit="g">12 oz</span> linguine</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> large shrimp, peeled and deveined</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tbsp" data-us="4 tbsp" data-metric="57" data-metric-unit="g">4 tbsp</span> butter, divided</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="5" data-unit-text="" data-us="5">5</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="120" data-metric-unit="g">1/2 cup</span> dry white wine</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="0.5" data-metric-unit="g">1/4 tsp</span> red pepper flakes</li>
             <li>Juice of 1 lemon</li>
-            <li>1/4 cup fresh parsley, chopped</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="15" data-metric-unit="g">1/4 cup</span> fresh parsley, chopped</li>
             <li>Salt and pepper, to taste</li>
         </ul>
 
@@ -240,7 +273,7 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Cook the shrimp for about two minutes a side, then take them out while the sauce is finished.</li>
+            <li>Pat the shrimp dry before they go in the pan, or they steam instead of browning.</li>
             <li>Use a dry white wine you would actually drink, such as pinot grigio or sauvignon blanc.</li>
             <li>Add the lemon juice off the heat so the sauce stays bright rather than bitter.</li>
         </ul>
@@ -253,7 +286,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate leftovers for two days. Reheat gently in a covered pan with a splash of water, since the butter sauce solidifies in the fridge. Shrimp should not be reheated more than once, and the dish does not freeze well.</p>
+        <p>Refrigerate leftovers for up to three days. Reheat gently in a covered pan with a splash of water, since the butter sauce solidifies in the fridge. Shrimp should not be reheated more than once, and the dish does not freeze well. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with crusty bread to mop the pan, and a simple green salad or grilled asparagus alongside. A glass of the wine used in the sauce is the obvious pairing.</p>
@@ -262,7 +295,7 @@
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>Why did my shrimp turn out rubbery?</h3>
-        <p>They were overcooked. Shrimp need only two to three minutes a side, and they should be pulled as soon as they turn opaque and pink.</p>
+        <p>They were overcooked. Shrimp need only one to two minutes a side, and they should be pulled as soon as they turn opaque and pink.</p>
         <h3>Can I make shrimp scampi without wine?</h3>
         <p>Yes. Use chicken broth with a tablespoon of lemon juice and a little extra butter, and let it reduce slightly before adding the shrimp back.</p>
         <h3>Can I use frozen shrimp?</h3>
@@ -297,5 +330,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

@@ -89,7 +89,7 @@
   "cookTime": "PT12M",
   "totalTime": "PT37M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -174,8 +174,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -196,6 +215,20 @@
             <span><strong>Servings:</strong> 18</span>
             <span><strong>Category:</strong> Dessert</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">18</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/brown-butter-chocolate-chip-cookies.webp" alt="Brown butter chocolate chip cookies stacked on parchment with melty dark chocolate pools and flaky salt on top" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Browning the butter takes about five extra minutes and changes the cookie completely. The water cooks off, the milk solids toast, and what is left tastes like caramel and hazelnut rather than plain fat. It is the single highest-return change you can make to a standard chocolate chip recipe.</p>
@@ -203,15 +236,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 cup unsalted butter</li>
-            <li>1 1/4 cups packed dark brown sugar</li>
-            <li>1/2 cup granulated sugar</li>
-            <li>2 large eggs, at room temperature</li>
-            <li>2 tsp vanilla extract</li>
-            <li>2 3/4 cups all-purpose flour</li>
-            <li>1 1/4 tsp baking soda</li>
-            <li>1 1/2 tsp kosher salt</li>
-            <li>8 oz dark chocolate, chopped into chunks</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="225" data-metric-unit="g">1 cup</span> unsalted butter</li>
+            <li><span class="qty" data-qty="1.25" data-unit-text="cups" data-us="1 1/4 cups" data-metric="275" data-metric-unit="g">1 1/4 cups</span> packed dark brown sugar</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="100" data-metric-unit="g">1/2 cup</span> granulated sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs, at room temperature</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="10" data-metric-unit="ml">2 tsp</span> vanilla extract</li>
+            <li><span class="qty" data-qty="2.75" data-unit-text="cups" data-us="2 3/4 cups" data-metric="330" data-metric-unit="g">2 3/4 cups</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="1.25" data-unit-text="tsp" data-us="1 1/4 tsp" data-metric="5" data-metric-unit="g">1 1/4 tsp</span> baking soda</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="tsp" data-us="1 1/2 tsp" data-metric="9" data-metric-unit="g">1 1/2 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="8" data-unit-text="oz" data-us="8 oz" data-metric="225" data-metric-unit="g">8 oz</span> dark chocolate, chopped into chunks</li>
             <li>Flaky sea salt, for finishing</li>
         </ul>
 
@@ -290,5 +323,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

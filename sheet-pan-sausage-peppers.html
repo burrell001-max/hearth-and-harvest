@@ -87,7 +87,7 @@
   "cookTime": "PT35M",
   "totalTime": "PT45M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -97,10 +97,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can I use raw sausage in this recipe?",
+      "name": "Do the sausages need cooking first?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, provided they are fresh pork or chicken sausages and they reach 160°F (71°C) at the centre. Check with an instant-read thermometer in the thickest part rather than judging by colour."
+        "text": "No. They go into the oven raw and finish there. Check that they reach 160°F (71°C) at the centre with an instant-read thermometer rather than judging by colour."
       }
     },
     {
@@ -172,8 +172,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -194,6 +213,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/sheet-pan-sausage-peppers.webp" alt="Roasted sweet Italian sausages with red and yellow pepper strips and red onion wedges on a sheet pan, scattered with fresh basil" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Sausages and peppers cooked together on one pan is the sort of dinner that feels like more effort went into it than actually did. The sausages brown in their own fat, the peppers soften underneath and catch the drippings, and the whole thing goes to the table on the pan it cooked on.</p>
@@ -201,18 +234,18 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 1/2 lb Italian sausage links, sweet or hot</li>
-            <li>3 bell peppers in mixed colours, sliced into 1/2-inch strips</li>
-            <li>2 medium red onions, cut into thick wedges</li>
-            <li>3 tbsp olive oil</li>
-            <li>4 cloves garlic, thinly sliced</li>
-            <li>1 tsp dried oregano</li>
-            <li>1/2 tsp fennel seeds, lightly crushed</li>
-            <li>1/2 tsp smoked paprika</li>
-            <li>1 tsp kosher salt</li>
-            <li>1/2 tsp freshly ground black pepper</li>
-            <li>1 tbsp red wine vinegar</li>
-            <li>1/4 cup torn fresh basil or chopped parsley</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="lb" data-us="1 1/2 lb" data-metric="680" data-metric-unit="g">1 1/2 lb</span> Italian sausage links, sweet or hot</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> bell peppers in mixed colours, sliced into 1/2-inch strips</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> medium red onions, cut into thick wedges</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> dried oregano</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="ml">1/2 tsp</span> fennel seeds, lightly crushed</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> smoked paprika</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> freshly ground black pepper</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="g">1 tbsp</span> red wine vinegar</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="6.5" data-metric-unit="g">1/4 cup</span> torn fresh basil or chopped parsley</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -230,8 +263,7 @@
         <h2>Tips for success</h2>
         <ul>
             <li>Dry the peppers thoroughly after washing. Surface water steams them in the first ten minutes, and once they have gone soft they never brown properly.</li>
-            <li>Prick the sausages in two or three places so the fat escapes and the casings do not split open under pressure.</li>
-            <li>Turn the sausages once at the halfway mark and stir the vegetables at the same time, scraping up the browned bits stuck to the pan.</li>
+            <li>Cut the onions into thick wedges rather than slices, so they keep some bite next to the soft peppers.</li>
             <li>Add the vinegar off the heat. Boiled vinegar loses the bright edge that makes the whole pan taste lighter.</li>
         </ul>
 
@@ -243,7 +275,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Keep leftovers covered in the fridge for up to four days. Reheat uncovered at 375°F (190°C) for 10 to 12 minutes so the sausage skins tighten again; a microwave will leave them rubbery. The whole pan freezes well for up to three months, and it is worth freezing the vegetables and sausages together, since they reheat in the same time.</p>
+        <p>Keep leftovers covered in the fridge for up to four days. Reheat uncovered at 375°F (190°C) for 10 to 12 minutes so the sausage skins tighten again; a microwave will leave them rubbery. The whole pan freezes well for up to three months, and it is worth freezing the vegetables and sausages together, since they reheat in the same time. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Spoon it over soft polenta, or pile it into a split roll with the juices soaked up by the bread. It also works on its own with a sharp green salad and a spoonful of mustard on the side, and any leftover peppers stirred through pasta the next day make a very good second dinner.</p>
@@ -251,8 +283,8 @@
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
-        <h3>Can I use raw sausage in this recipe?</h3>
-        <p>Yes, provided they are fresh pork or chicken sausages and they reach 160°F (71°C) at the centre. Check with an instant-read thermometer in the thickest part rather than judging by colour.</p>
+        <h3>Do the sausages need cooking first?</h3>
+        <p>No. They go into the oven raw and finish there. Check that they reach 160°F (71°C) at the centre with an instant-read thermometer rather than judging by colour.</p>
         <h3>Why did my peppers come out soft and grey?</h3>
         <p>Almost always crowding. If the vegetables are stacked more than one layer deep they steam in their own moisture instead of roasting, so use a second pan rather than piling them up.</p>
         <h3>Can I put this together the night before?</h3>
@@ -287,5 +319,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

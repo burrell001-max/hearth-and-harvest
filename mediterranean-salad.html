@@ -61,7 +61,7 @@
   "recipeInstructions": [
     {
       "@type": "HowToStep",
-      "text": "In a large mixing bowl, combine the drained chickpeas, diced cucumber, cherry tomatoes, Kalamata olives, and red onion."
+      "text": "Dice the cucumber, sprinkle it with a pinch of the salt and leave it in a colander for 10 minutes to drain. Combine the drained chickpeas, cucumber, cherry tomatoes, Kalamata olives and red onion in a large bowl."
     },
     {
       "@type": "HowToStep",
@@ -80,7 +80,7 @@
   "prepTime": "PT15M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -93,7 +93,7 @@
       "name": "Can I make this salad ahead?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, and it is one of the better salads for it. Keep the feta and herbs separate and stir them in just before serving."
+        "text": "Yes, and it is one of the better salads for it. Keep the feta separate and stir it in just before serving."
       }
     },
     {
@@ -165,8 +165,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -187,6 +206,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/mediterranean-salad.webp" alt="Mediterranean chickpea salad with cucumber, tomatoes, olives and crumbled feta" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Chickpea salad is the lunch that survives being made in advance. Canned chickpeas, cucumber, cherry tomatoes, olives and red onion sit in a lemon and oregano dressing, and unlike a lettuce salad, it is arguably better on the second day.</p>
@@ -194,21 +227,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 cans (15 oz each) chickpeas, rinsed and drained</li>
-            <li>1 large English cucumber, diced</li>
-            <li>1 cup cherry tomatoes, halved</li>
-            <li>1/2 cup Kalamata olives, pitted and halved</li>
-            <li>1/2 cup crumbled feta cheese</li>
-            <li>1/4 cup red onion, finely diced</li>
-            <li>3 tbsp olive oil</li>
-            <li>2 tbsp fresh lemon juice</li>
-            <li>1 tsp dried oregano</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> cans (15 oz each) chickpeas, rinsed and drained</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large English cucumber, diced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="150" data-metric-unit="g">1 cup</span> cherry tomatoes, halved</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="68" data-metric-unit="g">1/2 cup</span> Kalamata olives, pitted and halved</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="75" data-metric-unit="g">1/2 cup</span> crumbled feta cheese</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="40" data-metric-unit="g">1/4 cup</span> red onion, finely diced</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="23" data-metric-unit="g">2 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> dried oregano</li>
             <li>Salt and pepper to taste</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
-            <li>In a large mixing bowl, combine the drained chickpeas, diced cucumber, cherry tomatoes, Kalamata olives, and red onion.</li>
+            <li>Dice the cucumber, sprinkle it with a pinch of the salt and leave it in a colander for 10 minutes to drain. Combine the drained chickpeas, cucumber, cherry tomatoes, Kalamata olives and red onion in a large bowl.</li>
             <li>In a small measuring cup, whisk together the olive oil, lemon juice, dried oregano, salt, and pepper to create the dressing.</li>
             <li>Pour the dressing over the salad and toss everything thoroughly to combine.</li>
             <li>Gently fold in the crumbled feta cheese right before serving to keep it from dissolving entirely. Serve cold.</li>
@@ -221,7 +254,7 @@
         <ul>
             <li>Rinse the chickpeas well and pat them dry so the dressing clings instead of sliding off.</li>
             <li>Dice the cucumber and onion small enough that every forkful gets a bit of everything.</li>
-            <li>Add the feta and fresh herbs just before serving.</li>
+            <li>Add the feta just before serving, so it stays in distinct pieces.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -238,12 +271,12 @@
         <p>Serve as a packed lunch, alongside grilled chicken or salmon, or as part of a mezze spread with hummus and warm pita.</p>
 
         <h2>Dressing and resting the salad</h2>
-        <p>The dressing is deliberately simple: good olive oil, lemon juice, oregano, salt and pepper. Use about three parts oil to one part lemon, and whisk it in a small jar rather than a bowl so you can shake it again later. Pour it over the salad, toss well and let it sit for fifteen minutes before serving, which gives the chickpeas time to absorb the lemon and oregano. Taste again after resting; the salad often needs another pinch of salt or a squeeze of lemon once the dressing has been soaked up. Add the feta last so it stays in visible pieces.</p>
+        <p>Let the dressed salad sit for fifteen minutes before serving, so the chickpeas take up the lemon and oregano. Taste it again after that rest: once the dressing has soaked in, it usually wants another pinch of salt or a squeeze of lemon.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>Can I make this salad ahead?</h3>
-        <p>Yes, and it is one of the better salads for it. Keep the feta and herbs separate and stir them in just before serving.</p>
+        <p>Yes, and it is one of the better salads for it. Keep the feta separate and stir it in just before serving.</p>
         <h3>How do I stop the salad getting watery?</h3>
         <p>Drain and rinse the chickpeas, salt and drain the cucumber for ten minutes, and keep the dressing slightly sharp so it does not taste diluted.</p>
         <h3>Is this salad vegan?</h3>
@@ -278,5 +311,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

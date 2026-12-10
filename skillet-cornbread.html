@@ -85,7 +85,7 @@
   "cookTime": "PT22M",
   "totalTime": "PT32M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -98,7 +98,7 @@
       "name": "Can I make this without buttermilk?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Add a tablespoon of lemon juice or white vinegar to milk and let it stand for ten minutes, or thin plain yogurt with milk until it pours."
+        "text": "Yes. Stir 1 1/2 tbsp of lemon juice or white vinegar into 1 1/2 cups of milk and let it stand for ten minutes, or thin plain yogurt with milk until it pours."
       }
     },
     {
@@ -170,8 +170,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -192,6 +211,20 @@
             <span><strong>Servings:</strong> 8</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">8</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/skillet-cornbread.webp" alt="Golden skillet cornbread in a cast iron pan with one wedge lifted out, honey drizzle and melting butter on top" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Cornbread baked in a hot cast iron skillet has a crust that a baking dish cannot produce. The batter hits the oiled metal and starts setting on contact, so the outside fries to a deep gold while the middle stays tender and slightly damp.</p>
@@ -199,16 +232,16 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 tbsp bacon fat or vegetable oil</li>
-            <li>1 1/4 cups medium-grind cornmeal</li>
-            <li>1 cup all-purpose flour</li>
-            <li>3 tbsp granulated sugar</li>
-            <li>2 tsp baking powder</li>
-            <li>1/2 tsp baking soda</li>
-            <li>1 1/4 tsp kosher salt</li>
-            <li>1 1/2 cups buttermilk</li>
-            <li>2 large eggs</li>
-            <li>4 tbsp unsalted butter, melted</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> bacon fat or vegetable oil</li>
+            <li><span class="qty" data-qty="1.25" data-unit-text="cups" data-us="1 1/4 cups" data-metric="175" data-metric-unit="g">1 1/4 cups</span> medium-grind cornmeal</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="120" data-metric-unit="g">1 cup</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="38" data-metric-unit="g">3 tbsp</span> granulated sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="8" data-metric-unit="g">2 tsp</span> baking powder</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="2" data-metric-unit="g">1/2 tsp</span> baking soda</li>
+            <li><span class="qty" data-qty="1.25" data-unit-text="tsp" data-us="1 1/4 tsp" data-metric="7.5" data-metric-unit="g">1 1/4 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="370" data-metric-unit="g">1 1/2 cups</span> buttermilk</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tbsp" data-us="4 tbsp" data-metric="57" data-metric-unit="g">4 tbsp</span> unsalted butter, melted</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -225,16 +258,14 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Heat the skillet for a full 15 minutes. A pan that has only just reached temperature will not sizzle.</li>
             <li>Let the batter rest for five minutes before pouring. The cornmeal hydrates and the crumb comes out less gritty.</li>
-            <li>Pour the fat from the hot pan into the batter, stir, then pour back. It is faster and safer than trying to grease the pan twice.</li>
             <li>Do not open the oven before 18 minutes. Cornbread falls if the heat drops early.</li>
-            <li>Cool in the pan for ten minutes, then turn out, so the base stays crisp rather than sweating.</li>
+            <li>Use a 10-inch skillet. A 12-inch pan spreads the batter thinner, so it bakes faster and has less soft middle.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
-            <li>No buttermilk? Stir a tablespoon of lemon juice into a cup and a half of milk and leave it for ten minutes.</li>
+            <li>No buttermilk? Stir 1 1/2 tbsp of lemon juice into 1 1/2 cups of milk and leave it for ten minutes.</li>
             <li>Medium-grind cornmeal gives the best texture; coarse polenta grind needs a longer rest and more liquid.</li>
             <li>Bacon fat produces the crispest edge, but vegetable oil or melted butter both work.</li>
             <li>For a savoury version, leave out the sugar and add a cup of grated cheddar and a chopped jalapeno.</li>
@@ -250,7 +281,7 @@
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>Can I make this without buttermilk?</h3>
-        <p>Yes. Add a tablespoon of lemon juice or white vinegar to milk and let it stand for ten minutes, or thin plain yogurt with milk until it pours.</p>
+        <p>Yes. Stir 1 1/2 tbsp of lemon juice or white vinegar into 1 1/2 cups of milk and let it stand for ten minutes, or thin plain yogurt with milk until it pours.</p>
         <h3>Can I bake it in a regular dish?</h3>
         <p>Yes, but preheat the dish and the fat in the oven first, and expect a softer crust and a few extra minutes of baking time.</p>
         <h3>Is cornbread supposed to be sweet?</h3>
@@ -285,5 +316,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

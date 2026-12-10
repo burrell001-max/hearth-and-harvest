@@ -86,7 +86,7 @@
   "cookTime": "PT25M",
   "totalTime": "PT55M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -107,7 +107,7 @@
       "name": "Why did my focaccia come out flat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Either the yeast was dead, the dough was under-risen, or it was dimpled after a second rise rather than before baking. Let it double visibly and bubble before it goes in the oven."
+        "text": "Either the yeast was dead or the dough was under-risen. Let it double visibly and bubble before it goes in the oven, and dimple it just before baking rather than an hour ahead."
       }
     },
     {
@@ -171,8 +171,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -193,6 +212,20 @@
             <span><strong>Servings:</strong> 12</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">12</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/rosemary-focaccia.webp" alt="A golden rosemary focaccia in a rectangular pan with dimpled olive-oiled surface, flaky salt and fresh rosemary sprigs" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Focaccia is the most forgiving bread there is. The dough is wet, so it needs no kneading, no shaping and no scoring, and the olive oil in the pan does the work of a hot stone by frying the base as it bakes. If you have never made bread, start here.</p>
@@ -200,13 +233,13 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>4 cups bread flour</li>
-            <li>2 1/4 tsp instant yeast</li>
-            <li>1 1/2 tsp kosher salt</li>
-            <li>1 3/4 cups warm water, about 100°F (38°C)</li>
-            <li>1/3 cup olive oil, plus more for the pan</li>
-            <li>2 tbsp fresh rosemary needles</li>
-            <li>1 tsp flaky sea salt</li>
+            <li><span class="qty" data-qty="4" data-unit-text="cups" data-us="4 cups" data-metric="510" data-metric-unit="g">4 cups</span> bread flour</li>
+            <li><span class="qty" data-qty="2.25" data-unit-text="tsp" data-us="2 1/4 tsp" data-metric="7" data-metric-unit="g">2 1/4 tsp</span> instant yeast</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="tsp" data-us="1 1/2 tsp" data-metric="9" data-metric-unit="g">1 1/2 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="1.75" data-unit-text="cups" data-us="1 3/4 cups" data-metric="420" data-metric-unit="g">1 3/4 cups</span> warm water, about 100°F (38°C)</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="73" data-metric-unit="g">1/3 cup</span> olive oil, plus more for the pan</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="6.5" data-metric-unit="g">2 tbsp</span> fresh rosemary needles</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> flaky sea salt</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -220,15 +253,14 @@
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>A wet dough develops gluten on its own given time, which is why this needs folds rather than kneading. Folding the dough over itself in the pan builds strength without deflating it, and the long rise develops flavour that a fast yeasted dough never has. The preheated pan and generous oil create a shallow fry on the base, giving the crunch that the top cannot provide, and the dimples keep the surface from ballooning away from the oil.</p>
+        <p>A wet dough develops gluten on its own given time, which is why this needs folds rather than kneading. Folding the dough over itself in the pan builds strength without deflating it, and the long rise develops flavour that a fast yeasted dough never has. The generous oil in the pan creates a shallow fry on the base, giving the crunch that the top cannot provide, and the dimples keep the surface from ballooning away from the oil.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Use bread flour if you have it. The extra protein holds the gas in a wet dough better than plain flour.</li>
             <li>Oil your hands, not the dough, when folding and dimpling. Wet hands stick; oily ones do not.</li>
             <li>Dimple right to the bottom of the pan. Shallow presses only mark the surface and the bread still domes.</li>
-            <li>Do not skimp on the oil in the pan. It is what crisps the base, and the bread absorbs a surprising amount.</li>
-            <li>Cool it on a rack, out of the pan. Left in the pan, the base traps steam and goes soft within ten minutes.</li>
+            <li>Sprinkle the flaky salt after the oil, so it sits on the surface instead of sinking into the dimples.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -251,7 +283,7 @@
         <h3>Can I make focaccia with all-purpose flour?</h3>
         <p>Yes. Use the same weight, expect a slightly denser crumb, and give the dough an extra 30 minutes to rise since plain flour develops gluten more slowly.</p>
         <h3>Why did my focaccia come out flat?</h3>
-        <p>Either the yeast was dead, the dough was under-risen, or it was dimpled after a second rise rather than before baking. Let it double visibly and bubble before it goes in the oven.</p>
+        <p>Either the yeast was dead or the dough was under-risen. Let it double visibly and bubble before it goes in the oven, and dimple it just before baking rather than an hour ahead.</p>
         <h3>Can I make the dough ahead of time?</h3>
         <p>Yes. Let it rise at room temperature for an hour, then refrigerate overnight. Bring it back to room temperature in the pan for about 90 minutes before dimpling and baking.</p>
         </div>
@@ -284,5 +316,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

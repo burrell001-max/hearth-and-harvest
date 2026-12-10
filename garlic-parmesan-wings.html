@@ -67,7 +67,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Arrange wings on the wire rack in a single layer. Bake for 40-45 minutes, turning them halfway through, until exceptionally crispy and golden brown."
+      "text": "Arrange wings on the wire rack in a single layer. Bake for 40-45 minutes, turning them halfway through, until crispy and golden brown and the thickest part of the meat reaches 165°F (74°C)."
     },
     {
       "@type": "HowToStep",
@@ -83,7 +83,7 @@
   "cookTime": "PT45M",
   "totalTime": "PT55M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -168,8 +168,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -190,6 +209,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/garlic-parmesan-wings.webp" alt="Crispy baked chicken wings tossed in garlic butter and parmesan on a platter" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Crispy wings in the oven come down to one unlikely ingredient: a little baking powder. Tossed with the wings before baking, it raises the pH of the skin and helps it crisp and brown in a way that plain salt cannot.</p>
@@ -197,21 +230,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 lbs chicken wings, split into flats and drums</li>
-            <li>1 tbsp baking powder (the secret to crispiness!)</li>
-            <li>1 tsp salt</li>
-            <li>1/2 cup unsalted butter, melted</li>
-            <li>4 cloves garlic, finely minced</li>
-            <li>1/2 cup grated Parmesan cheese</li>
-            <li>1/2 tsp cracked black pepper</li>
-            <li>1 tbsp fresh parsley, finely chopped</li>
+            <li><span class="qty" data-qty="2" data-unit-text="lbs" data-us="2 lbs" data-metric="905" data-metric-unit="g">2 lbs</span> chicken wings, split into flats and drums</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="12" data-metric-unit="g">1 tbsp</span> baking powder (the secret to crispiness!)</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> salt</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="115" data-metric-unit="g">1/2 cup</span> unsalted butter, melted</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, finely minced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> grated Parmesan cheese</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> cracked black pepper</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="4" data-metric-unit="g">1 tbsp</span> fresh parsley, finely chopped</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
             <li>Preheat oven to 425°F (220°C). Line a large baking sheet with foil and place a metal wire rack on top.</li>
             <li>Pat the chicken wings completely dry with paper towels. In a large bowl, toss the wings thoroughly with the baking powder and salt until evenly coated.</li>
-            <li>Arrange wings on the wire rack in a single layer. Bake for 40-45 minutes, turning them halfway through, until exceptionally crispy and golden brown.</li>
+            <li>Arrange wings on the wire rack in a single layer. Bake for 40-45 minutes, turning them halfway through, until crispy and golden brown and the thickest part of the meat reaches 165°F (74°C).</li>
             <li>While the wings bake, whisk together the melted butter, minced garlic, Parmesan cheese, pepper, and fresh parsley in a large bowl.</li>
             <li>Toss the piping hot cooked wings directly into the garlic parmesan butter sauce until fully glazed. Serve immediately!</li>
         </ol>
@@ -224,6 +257,7 @@
             <li>Dry the wings thoroughly with paper towels before tossing them with baking powder and salt.</li>
             <li>Use aluminum-free baking powder and toss just enough to coat; too much leaves a chalky taste.</li>
             <li>Melt the butter and garlic together over low heat, then toss the hot wings in it immediately before serving.</li>
+            <li>Take the wings out of the refrigerator twenty minutes before they go in the oven; they cook more evenly from room temperature.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -234,13 +268,10 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate leftovers for three days. Reheat on a rack at 400 F for ten minutes to bring the skin back, rather than in the microwave, which steams the coating. Uncooked seasoned wings can be frozen for two months.</p>
+        <p>Refrigerate leftovers for up to four days and reheat them to 165 F, on a rack at 400 F for ten minutes, to bring the skin back. A microwave steams the coating. Uncooked seasoned wings can be frozen for two months. Source: <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov safe minimum internal temperatures</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with celery, carrot sticks and a blue cheese dip, or with a bowl of Greek salad to cut the richness. They disappear fastest straight from the oven.</p>
-
-        <h2>Setting up the rack and pan</h2>
-        <p>A wire cooling rack set inside a foil-lined baking sheet is the difference between crisp wings and greasy ones. The foil catches the rendered fat, and the rack keeps the wings out of it. Leave an inch between the pieces so the hot air can move around them, and put the tray in the middle of the oven rather than near the top, where the garlic butter will later catch. If your rack is too small for two pounds of wings, use two trays and rotate them halfway through. Wings at room temperature cook more evenly than ones straight from the refrigerator, so take them out twenty minutes ahead.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -280,5 +311,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

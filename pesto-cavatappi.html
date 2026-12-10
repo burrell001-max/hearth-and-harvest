@@ -68,7 +68,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Turn the heat down to low. Pour in the heavy cream and basil pesto, stirring constantly until the two blend smoothly into a vibrant, creamy green sauce. Let it simmer gently for 2 minutes."
+      "text": "Turn the heat down to low and pour in the heavy cream. Let it simmer gently for 2 minutes, then take the pan off the heat and stir in the basil pesto until the sauce is smooth and green."
     },
     {
       "@type": "HowToStep",
@@ -76,7 +76,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "If the sauce seems too thick, stir in a splash of the reserved pasta water to loosen it up. Season with salt and pepper to taste."
+      "text": "Stir in a splash of the reserved pasta water if the sauce seems too thick. Season with salt and pepper to taste."
     },
     {
       "@type": "HowToStep",
@@ -88,7 +88,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -173,8 +173,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -195,6 +214,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/pesto-cavatappi.webp" alt="Creamy pesto cavatappi with cherry tomatoes and toasted pine nuts in a bowl" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Cavatappi, the corkscrew pasta, is the right shape for a creamy pesto sauce because every spiral holds a little pool of green. A spoonful of cream softens the pesto without drowning it, and halved cherry tomatoes add a fresh, sharp contrast.</p>
@@ -202,13 +235,13 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 lb cavatappi pasta (corkscrew shape)</li>
-            <li>2 tbsp olive oil</li>
-            <li>1 cup high-quality basil pesto</li>
-            <li>1/2 cup heavy cream</li>
-            <li>1/2 cup grated Parmesan cheese</li>
-            <li>1 cup cherry tomatoes, halved</li>
-            <li>2 cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> cavatappi pasta (corkscrew shape)</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="240" data-metric-unit="g">1 cup</span> high-quality basil pesto</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="120" data-metric-unit="g">1/2 cup</span> heavy cream</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> grated Parmesan cheese</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="150" data-metric-unit="g">1 cup</span> cherry tomatoes, halved</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> cloves garlic, minced</li>
             <li>Salt and pepper to taste</li>
             <li>Toasted pine nuts for garnish (optional)</li>
         </ul>
@@ -217,9 +250,9 @@
         <ol>
             <li>Bring a large pot of salted water to a boil and cook the cavatappi pasta until it's perfectly al dente. Drain, reserving 1/2 cup of starchy pasta water.</li>
             <li>In a large skillet over medium-low heat, add the olive oil and sauté the minced garlic and halved cherry tomatoes for about 2 to 3 minutes until the tomatoes soften slightly.</li>
-            <li>Turn the heat down to low. Pour in the heavy cream and basil pesto, stirring constantly until the two blend smoothly into a vibrant, creamy green sauce. Let it simmer gently for 2 minutes.</li>
+            <li>Turn the heat down to low and pour in the heavy cream. Let it simmer gently for 2 minutes, then take the pan off the heat and stir in the basil pesto until the sauce is smooth and green.</li>
             <li>Add the drained cavatappi and the grated Parmesan cheese into the skillet. Toss thoroughly until the ridged pasta corkscrews are completely coated with the pesto cream sauce.</li>
-            <li>If the sauce seems too thick, stir in a splash of the reserved pasta water to loosen it up. Season with salt and pepper to taste.</li>
+            <li>Stir in a splash of the reserved pasta water if the sauce seems too thick. Season with salt and pepper to taste.</li>
             <li>Serve hot, garnished with a few extra pinches of Parmesan cheese and toasted pine nuts if desired.</li>
         </ol>
 
@@ -230,7 +263,7 @@
         <ul>
             <li>Cook the cavatappi until al dente and reserve at least half a cup of pasta water.</li>
             <li>Warm the cream gently, then stir in the pesto off the heat.</li>
-            <li>Add the tomatoes at the end so they stay fresh and do not turn to sauce.</li>
+            <li>Taste before adding salt. Pesto and Parmesan are both salty, and the sauce often needs none.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -241,13 +274,13 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate for three days. Reheat gently with a splash of water, stirring over low heat. The pesto darkens in the fridge, which is normal. Do not freeze, as the cream separates.</p>
+        <p>Refrigerate for three to four days. Reheat gently with a splash of water, stirring over low heat. The pesto darkens in the fridge, which is normal. Do not freeze, as the cream separates. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with extra parmesan, toasted pine nuts and a grind of black pepper. A crisp green salad is a good contrast.</p>
 
         <h2>Balancing the sauce</h2>
-        <p>Pesto varies a great deal between brands and homemade batches, so treat the quantities as a starting point. Taste the sauce after the cream and pesto go in and adjust: a squeeze of lemon if it tastes flat, a pinch of salt if it tastes sweet, more parmesan if it needs depth. The sauce should coat the pasta lightly rather than pool in the bottom of the bowl, and reserved pasta water is the easiest way to loosen it without losing flavour. Add the cherry tomatoes at the very end and toss once, so they warm through but keep their shape.</p>
+        <p>Pesto varies a great deal between brands and homemade batches, so treat the quantities as a starting point. Taste the sauce after the cream and pesto go in and adjust: a squeeze of lemon if it tastes flat, a pinch of salt if it tastes sweet, more parmesan if it needs depth. The sauce should coat the pasta lightly rather than pool in the bottom of the bowl, and reserved pasta water is the easiest way to loosen it without losing flavour. Keep the cherry tomatoes in halves rather than quarters, so they soften without collapsing into the sauce.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -287,5 +320,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

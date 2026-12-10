@@ -14,12 +14,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8VJ4P5S9PY');</script>
 <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 <title>Honey Garlic Glazed Chicken Recipe | Hearth &amp; Harvest</title>
-<meta name="description" content="Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in thirty minutes. Notes on flouring, glazing and not burning the honey.">
+<meta name="description" content="Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in 25 minutes. Notes on flouring, glazing and not burning the honey.">
 <link rel="canonical" href="https://hearth-and-harvest.xyz/honey-garlic-chicken.html">
 <link rel="alternate" hreflang="en" href="https://hearth-and-harvest.xyz/honey-garlic-chicken.html">
 <link rel="alternate" hreflang="x-default" href="https://hearth-and-harvest.xyz/honey-garlic-chicken.html">
 <meta property="og:title" content="Honey Garlic Glazed Chicken">
-<meta property="og:description" content="Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in thirty minutes. Notes on flouring, glazing and not burning the honey.">
+<meta property="og:description" content="Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in 25 minutes. Notes on flouring, glazing and not burning the honey.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hearth-and-harvest.xyz/honey-garlic-chicken.html">
 <meta property="og:image" content="https://hearth-and-harvest.xyz/assets/images/recipes/honey-garlic-chicken.webp">
@@ -34,7 +34,7 @@
   "image": [
     "https://hearth-and-harvest.xyz/assets/images/recipes/honey-garlic-chicken.webp"
   ],
-  "description": "Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in thirty minutes. Notes on flouring, glazing and not burning the honey.",
+  "description": "Honey garlic chicken with a glossy soy and honey glaze, seared in one pan in 25 minutes. Notes on flouring, glazing and not burning the honey.",
   "author": {
     "@type": "Person",
     "name": "Kent B Williams",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Heat olive oil and 1 tablespoon of butter in a large skillet over medium-high heat. Sear the chicken for 5-6 minutes on each side until golden brown and cooked through. Remove chicken to a plate."
+      "text": "Heat olive oil and 1 tablespoon of butter in a large skillet over medium-high heat. Sear the chicken for 5-6 minutes on each side until golden brown and cooked through, 165°F (74°C) in the thickest part. Remove chicken to a plate."
     },
     {
       "@type": "HowToStep",
@@ -84,7 +84,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -105,7 +105,7 @@
       "name": "Can I make this in the oven?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Sear the chicken on the stove, add the sauce, and finish in a 375 F oven for fifteen minutes, spooning the glaze over halfway through."
+        "text": "Yes. Sear the chicken on the stove, add the sauce, and finish in a 375 F oven for fifteen minutes, spooning the glaze over halfway through and checking for 165 F in the thickest part."
       }
     },
     {
@@ -169,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -191,28 +210,42 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/honey-garlic-chicken.webp" alt="Honey garlic chicken breasts in a glossy sauce with sesame seeds and green onion" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Honey garlic chicken is a weeknight staple for good reason. Chicken breasts are dredged lightly in flour, seared until golden, then finished in a sticky sauce of honey, soy, garlic and a splash of vinegar that reduces to a glaze in the pan.</p>
-        <p>It takes about thirty minutes and uses one skillet. Four servings, and the sauce is good enough that you will want bread to mop the pan.</p>
+        <p>It takes about 25 minutes and uses one skillet. Four servings, and the sauce is good enough that you will want bread to mop the pan.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>4 boneless, skinless chicken breasts (pounded to even thickness)</li>
-            <li>1/4 cup all-purpose flour (for dredging)</li>
-            <li>3 tbsp unsalted butter, divided</li>
-            <li>2 tbsp olive oil</li>
-            <li>6 cloves garlic, minced</li>
-            <li>1/4 cup honey</li>
-            <li>2 tbsp soy sauce</li>
-            <li>1 tbsp apple cider vinegar</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> boneless, skinless chicken breasts (pounded to even thickness)</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="30" data-metric-unit="g">1/4 cup</span> all-purpose flour (for dredging)</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="43" data-metric-unit="g">3 tbsp</span> unsalted butter, divided</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="6" data-unit-text="" data-us="6">6</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="85" data-metric-unit="g">1/4 cup</span> honey</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="30" data-metric-unit="g">2 tbsp</span> soy sauce</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="g">1 tbsp</span> apple cider vinegar</li>
             <li>Sliced green onions and sesame seeds for garnish</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
             <li>Season chicken breasts with salt and pepper, then lightly coat each side in flour, shaking off the excess.</li>
-            <li>Heat olive oil and 1 tablespoon of butter in a large skillet over medium-high heat. Sear the chicken for 5-6 minutes on each side until golden brown and cooked through. Remove chicken to a plate.</li>
+            <li>Heat olive oil and 1 tablespoon of butter in a large skillet over medium-high heat. Sear the chicken for 5-6 minutes on each side until golden brown and cooked through, 165°F (74°C) in the thickest part. Remove chicken to a plate.</li>
             <li>Reduce skillet heat to medium. Melt the remaining 2 tablespoons of butter, then add minced garlic. Cook for 1 minute until fragrant.</li>
             <li>Pour in the honey, soy sauce, and apple cider vinegar. Stir well and let the sauce simmer for 2-3 minutes until it begins to thicken into a glossy glaze.</li>
             <li>Return the chicken to the skillet, spooning the rich honey garlic sauce over the top until beautifully coated. Garnish with green onions and sesame seeds.</li>
@@ -236,7 +269,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate leftovers for three days in a covered container, with a spoonful of water to keep the glaze from setting rock hard. Reheat gently in a pan, not the microwave, so the sauce loosens. It does not freeze well once glazed.</p>
+        <p>Refrigerate leftovers for up to three days in a covered container, with a spoonful of water to keep the glaze from setting rock hard, and reheat them to 165 F. A pan, not the microwave, keeps the sauce from tightening. It does not freeze well once glazed. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve over steamed rice, sesame noodles or mashed potatoes, with steamed broccoli or green beans on the side. Scatter green onions and sesame seeds over the top.</p>
@@ -247,7 +280,7 @@
         <h3>Why did my honey garlic sauce burn?</h3>
         <p>The heat was too high. Add the honey mixture only after the chicken is seared, and finish over low heat, stirring so the sugars do not catch.</p>
         <h3>Can I make this in the oven?</h3>
-        <p>Yes. Sear the chicken on the stove, add the sauce, and finish in a 375 F oven for fifteen minutes, spooning the glaze over halfway through.</p>
+        <p>Yes. Sear the chicken on the stove, add the sauce, and finish in a 375 F oven for fifteen minutes, spooning the glaze over halfway through and checking for 165 F in the thickest part.</p>
         <h3>How do I make the sauce thicker?</h3>
         <p>Let it reduce over low heat until it coats the back of a spoon, or stir in a small cornstarch slurry and simmer for a minute.</p>
         </div>
@@ -280,5 +313,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

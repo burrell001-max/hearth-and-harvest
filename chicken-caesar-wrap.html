@@ -56,7 +56,7 @@
     "1/4 cup shaved parmesan cheese",
     "1/2 cup croutons, roughly crushed"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Season the chicken breasts with salt and pepper. Heat olive oil in a skillet over medium-high heat and cook the chicken for 5-6 minutes per side until cooked through."
@@ -83,7 +83,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -168,8 +168,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -190,6 +209,20 @@
             <span><strong>Servings:</strong> 2</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">2</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/chicken-caesar-wrap.webp" alt="Two chicken caesar wraps cut in half with romaine, parmesan and croutons visible" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>A chicken caesar wrap takes everything good about the salad and makes it portable. Grilled chicken, cold crunchy romaine, shaved parmesan and a generous amount of dressing are rolled into a large flour tortilla with crushed croutons for texture.</p>
@@ -197,14 +230,14 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 boneless, skinless chicken breasts</li>
-            <li>1 tbsp olive oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> boneless, skinless chicken breasts</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="13.5" data-metric-unit="g">1 tbsp</span> olive oil</li>
             <li>Salt and pepper, to taste</li>
-            <li>2 large flour tortillas</li>
-            <li>2 cups romaine lettuce, chopped</li>
-            <li>1/3 cup Caesar dressing</li>
-            <li>1/4 cup shaved parmesan cheese</li>
-            <li>1/2 cup croutons, roughly crushed</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large flour tortillas</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="94" data-metric-unit="g">2 cups</span> romaine lettuce, chopped</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="80" data-metric-unit="ml">1/3 cup</span> Caesar dressing</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="25" data-metric-unit="g">1/4 cup</span> shaved parmesan cheese</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="30" data-metric-unit="g">1/2 cup</span> croutons, roughly crushed</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -221,9 +254,10 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Cook the chicken to 165 F and let it rest for five minutes before slicing, so the juices stay in the meat.</li>
+            <li>Cook the chicken to 165°F (74°C) and let it rest for five minutes before slicing, so the juices stay in the meat.</li>
             <li>Dry the lettuce thoroughly. Water is what makes a wrap go limp by lunchtime.</li>
-            <li>Roll tightly, fold in the sides first, then continue rolling. A loose wrap falls apart in the middle.</li>
+            <li>Roll tightly, folding in the sides first. A loose wrap falls apart in the middle.</li>
+            <li>Keep the dressing separate if the wrap will sit for more than a couple of hours, and dress the lettuce just before you eat.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -238,9 +272,6 @@
 
         <h2>Serving suggestions</h2>
         <p>Serve with a few pickle spears, a handful of chips or a small fruit salad. It pairs well with a cup of tomato soup on a cold day, and the same filling works as a salad without the tortilla.</p>
-
-        <h2>A note on packing it for later</h2>
-        <p>A wrap that sits in a bag for six hours needs a little planning. Choose a large flour tortilla rather than a small one, because a tight roll with too much filling splits at the seam. Wrap the finished roll in parchment first and then foil, twisting the ends so it holds its shape. If you are packing it in the morning, keep the dressing in a small separate pot and add it just before eating; dressed lettuce starts to collapse within an hour. A cold wrap also firms up in the refrigerator, so let it sit at room temperature for ten minutes before you unwrap it.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -280,5 +311,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

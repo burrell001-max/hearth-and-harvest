@@ -64,7 +64,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Toss the slices with 2 tablespoons of the olive oil, the salt and pepper and spread them in a single layer on a sheet pan."
+      "text": "Toss the slices with the olive oil, the salt and pepper and spread them in a single layer on a sheet pan."
     },
     {
       "@type": "HowToStep",
@@ -84,7 +84,7 @@
   "cookTime": "PT30M",
   "totalTime": "PT40M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -105,7 +105,7 @@
       "name": "Can I use a different squash?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, but butternut and acorn need peeling and longer roasting, roughly 40 minutes at the same temperature."
+        "text": "Yes, but butternut and acorn need peeling and longer roasting: about 40 minutes at the same temperature, against 25 to 30 for delicata."
       }
     },
     {
@@ -169,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -191,6 +210,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/roasted-delicata-squash.webp" alt="Roasted delicata squash half-moons with caramelised edges, crispy sage leaves and hazelnuts in brown butter on a ceramic platter" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Delicata is the one winter squash you can eat skin and all. The skin is thin enough to roast into something crisp, which means no peeling, no wrestling with a butternut, and a much shorter route to the oven.</p>
@@ -198,21 +231,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 medium delicata squash, about 1 1/2 lb total</li>
-            <li>3 tbsp olive oil</li>
-            <li>1 tsp kosher salt</li>
-            <li>1/2 tsp freshly ground black pepper</li>
-            <li>12 fresh sage leaves</li>
-            <li>3 tbsp unsalted butter</li>
-            <li>1/3 cup toasted hazelnuts, roughly chopped</li>
-            <li>1 tbsp maple syrup</li>
-            <li>1/4 tsp ground cinnamon</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> medium delicata squash, about 1 1/2 lb total</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> freshly ground black pepper</li>
+            <li><span class="qty" data-qty="12" data-unit-text="" data-us="12">12</span> fresh sage leaves</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="43" data-metric-unit="g">3 tbsp</span> unsalted butter</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="40" data-metric-unit="g">1/3 cup</span> toasted hazelnuts, roughly chopped</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="20" data-metric-unit="g">1 tbsp</span> maple syrup</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="0.5" data-metric-unit="g">1/4 tsp</span> ground cinnamon</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
             <li>Heat the oven to 425°F (220°C). Scrub the squash, cut it in half lengthwise and scoop out the seeds, then slice into half-moons about 3/4 inch thick. Delicata skin is thin enough to eat, so there is no peeling.</li>
-            <li>Toss the slices with 2 tablespoons of the olive oil, the salt and pepper and spread them in a single layer on a sheet pan.</li>
+            <li>Toss the slices with the olive oil, the salt and pepper and spread them in a single layer on a sheet pan.</li>
             <li>Roast for 25 to 30 minutes, flipping once at 15 minutes, until the flesh is tender and the edges are browned and a little crisp.</li>
             <li>While the squash roasts, melt the butter in a small pan over medium heat. Add the sage leaves and fry for 60 to 90 seconds, until they darken and turn translucent at the edges. Take the pan off the heat and stir in the maple syrup and cinnamon.</li>
             <li>Tip the squash onto a platter, spoon the sage butter over it and scatter the hazelnuts on top. Serve warm; the skin softens as it cools, so this is best eaten soon after roasting.</li>
@@ -224,7 +257,6 @@
         <h2>Tips for success</h2>
         <ul>
             <li>Scrub rather than peel. The skin is the point, and any grit on it will end up on the plate.</li>
-            <li>Cut the halves into even half-moons and scoop the seeds with a spoon; the seed cavity is soft and easy to remove.</li>
             <li>Use a pan large enough for a single layer. Overlapping slices steam and never brown.</li>
             <li>Watch the sage closely. It goes from green to translucent to burnt in about thirty seconds.</li>
             <li>Take the pan out of the oven a minute before you think it is ready; the edges keep darkening on the hot metal.</li>
@@ -232,14 +264,14 @@
 
         <h2>Substitutions that work</h2>
         <ul>
-            <li>Acorn squash works but needs peeling and about ten extra minutes.</li>
+            <li>Acorn squash works but needs peeling and about ten extra minutes in the oven.</li>
             <li>Pumpkin seeds or walnuts can replace the hazelnuts.</li>
             <li>Olive oil can stand in for the butter, though you lose the brown butter flavour; add a pinch of salt to compensate.</li>
             <li>Fresh thyme or rosemary can be fried in place of the sage, with a slightly different but equally good result.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Keep in the fridge for four days. Reheat at 400°F (200°C) for 8 minutes to bring the edges back, or eat it cold in a grain bowl, where the brown butter firms up and works as a dressing. The fried sage is best added fresh, as it softens in storage.</p>
+        <p>Keep in the fridge for three to four days. Reheat at 400°F (200°C) for 8 minutes to bring the edges back, or eat it cold in a grain bowl, where the brown butter firms up and works as a dressing. The fried sage is best added fresh, as it softens in storage. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve alongside roast pork, chicken or a vegetarian grain dish. It also works as a starter with burrata and bread, or folded through warm farro with extra hazelnuts.</p>
@@ -250,7 +282,7 @@
         <h3>Do I need to peel delicata squash?</h3>
         <p>No. The skin is thin and edible, and it crisps beautifully in the oven. Just scrub it well before slicing.</p>
         <h3>Can I use a different squash?</h3>
-        <p>Yes, but butternut and acorn need peeling and longer roasting, roughly 40 minutes at the same temperature.</p>
+        <p>Yes, but butternut and acorn need peeling and longer roasting: about 40 minutes at the same temperature, against 25 to 30 for delicata.</p>
         <h3>Can I make this ahead?</h3>
         <p>Roast it up to a day ahead and reheat at 400°F (200°C) for 8 minutes. Fry the sage and melt the butter fresh just before serving.</p>
         </div>
@@ -283,5 +315,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

@@ -85,7 +85,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -170,8 +170,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -192,22 +211,36 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/one-pan-pasta.webp" alt="One-pan pasta with spaghetti, cherry tomatoes and basil cooking in a wide skillet" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>One-pan pasta is the method where the spaghetti cooks directly in a shallow pan with the sauce ingredients and just enough water to cover. The starch that would normally go down the drain stays in the pan and thickens into a glossy sauce that coats every strand.</p>
-        <p>It sounds like a trick and it is, but it works. Four servings take about twenty minutes in one pan, with no colander and very little washing up.</p>
+        <p>It sounds like a trick and it is, but it works. Four servings take about fifteen minutes in one pan, with no colander and very little washing up.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>12 oz spaghetti</li>
-            <li>1 bunch fresh basil</li>
-            <li>1 large onion, thinly sliced</li>
-            <li>4 cloves garlic, thinly sliced</li>
-            <li>1 pint cherry tomatoes, halved</li>
-            <li>4 1/2 cups water</li>
-            <li>2 tbsp extra-virgin olive oil</li>
-            <li>2 tsp salt</li>
-            <li>1/4 tsp black pepper</li>
+            <li><span class="qty" data-qty="12" data-unit-text="oz" data-us="12 oz" data-metric="340" data-metric-unit="g">12 oz</span> spaghetti</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> bunch fresh basil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large onion, thinly sliced</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> pint cherry tomatoes, halved</li>
+            <li><span class="qty" data-qty="4.5" data-unit-text="cups" data-us="4 1/2 cups" data-metric="1080" data-metric-unit="g">4 1/2 cups</span> water</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> extra-virgin olive oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="12" data-metric-unit="g">2 tsp</span> salt</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="0.5" data-metric-unit="g">1/4 tsp</span> black pepper</li>
             <li>Grated Parmesan cheese for serving</li>
         </ul>
 
@@ -242,9 +275,6 @@
 
         <h2>Serving suggestions</h2>
         <p>Serve straight from the pan with grated parmesan, torn basil and a drizzle of olive oil. A green salad on the side is all it needs.</p>
-
-        <h2>Why the pan shape matters</h2>
-        <p>A wide, straight-sided skillet is essential here. The spaghetti needs to lie almost flat in a shallow layer of liquid so it cooks evenly, and a deep pot forces the strands to stand upright and clump together. Add the water first, then the pasta and the tomatoes, and bring it to a boil before turning the heat down to a strong simmer. Stir every minute or two, scraping the bottom, until the liquid has reduced to a glossy sauce. If the pasta is still firm when the water is nearly gone, add another half cup of hot water rather than turning up the heat.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -284,5 +314,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

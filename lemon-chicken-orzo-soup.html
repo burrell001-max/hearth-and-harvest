@@ -90,7 +90,7 @@
   "cookTime": "PT35M",
   "totalTime": "PT50M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -175,8 +175,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -197,6 +216,20 @@
             <span><strong>Servings:</strong> 6</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">6</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/lemon-chicken-orzo-soup.webp" alt="A bowl of lemon chicken orzo soup with shredded chicken, carrots, celery, dill and a halved lemon beside it" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>This is chicken soup with the volume turned up. The broth is built from the usual vegetables and stock, but the finish is what makes it memorable: eggs whisked with lemon juice and warmed slowly into the pot, which thickens the broth to a light, silky body without any cream at all.</p>
@@ -204,21 +237,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 tbsp olive oil</li>
-            <li>1 large onion, diced</li>
-            <li>2 carrots, diced</li>
-            <li>2 celery stalks, diced</li>
-            <li>4 cloves garlic, minced</li>
-            <li>1/2 tsp dried thyme</li>
-            <li>8 cups chicken stock</li>
-            <li>1 1/4 lb boneless chicken thighs</li>
-            <li>1 cup orzo</li>
-            <li>2 large eggs</li>
-            <li>3 tbsp fresh lemon juice</li>
-            <li>1 tsp lemon zest</li>
-            <li>1/4 cup chopped dill</li>
-            <li>1 tsp kosher salt, plus more to taste</li>
-            <li>1/2 tsp freshly ground black pepper</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large onion, diced</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> carrots, diced</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> celery stalks, diced</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="0.5" data-metric-unit="g">1/2 tsp</span> dried thyme</li>
+            <li><span class="qty" data-qty="8" data-unit-text="cups" data-us="8 cups" data-metric="1920" data-metric-unit="g">8 cups</span> chicken stock</li>
+            <li><span class="qty" data-qty="1.25" data-unit-text="lb" data-us="1 1/4 lb" data-metric="565" data-metric-unit="g">1 1/4 lb</span> boneless chicken thighs</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="175" data-metric-unit="g">1 cup</span> orzo</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="34" data-metric-unit="g">3 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> lemon zest</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="14" data-metric-unit="g">1/4 cup</span> chopped dill</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> kosher salt, plus more to taste</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> freshly ground black pepper</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -235,9 +268,7 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Take the pot off the heat before the egg mixture goes in, and do not let it boil afterwards.</li>
             <li>Add the lemon juice at the very end. Long cooking flattens the aroma that makes the soup taste fresh.</li>
-            <li>Cook the orzo separately if you plan on leftovers; in the pot it keeps absorbing broth and swells overnight.</li>
             <li>Use thighs rather than breast. They stay tender through the simmer and shred more easily.</li>
             <li>Zest the lemon before juicing it, and add the zest with the juice for a sharper, more floral finish.</li>
         </ul>
@@ -247,11 +278,10 @@
             <li>Rice, small pasta shapes or pearl couscous can replace the orzo, with timings adjusted to the packet.</li>
             <li>Two extra egg yolks make the broth richer, closer to the Greek original.</li>
             <li>Dill can be swapped for parsley or a mixture of both, and a little fresh oregano works well too.</li>
-            <li>For a dairy-free version nothing needs changing, since there is no dairy in the recipe at all.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Keep for three days in the fridge, but expect the orzo to absorb broth; loosen with stock when reheating and reheat gently without boiling. The soup freezes well for two months if the orzo was cooked separately, and the egg-thickened broth survives freezing better than most cream soups.</p>
+        <p>Keep for up to three days in the fridge, but expect the orzo to absorb broth; loosen with stock when reheating and warm it gently without boiling. The soup freezes well for two months if the orzo was cooked separately. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve in deep bowls with plenty of black pepper and a little extra lemon on the side for anyone who wants it sharper. Crusty bread is the obvious accompaniment, and a handful of spinach stirred in at the end turns it into a fuller meal.</p>
@@ -295,5 +325,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

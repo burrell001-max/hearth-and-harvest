@@ -61,15 +61,15 @@
   "recipeInstructions": [
     {
       "@type": "HowToStep",
-      "text": "Combine the tomatoes, cucumber, red onion, green pepper, and olives in a large bowl."
+      "text": "Cut the tomatoes into thick wedges into a large bowl, sprinkle them with half the salt and leave them for 10 minutes. Put the cucumber, red onion, green pepper and olives in a second bowl."
     },
     {
       "@type": "HowToStep",
-      "text": "Whisk together the olive oil, red wine vinegar, oregano, salt, and pepper in a small bowl."
+      "text": "Whisk the olive oil, red wine vinegar, oregano, the rest of the salt and the pepper in a small bowl."
     },
     {
       "@type": "HowToStep",
-      "text": "Pour the dressing over the vegetables and toss gently to combine."
+      "text": "Add the tomatoes and the juice they have released to the other vegetables, pour over the dressing and toss gently."
     },
     {
       "@type": "HowToStep",
@@ -77,14 +77,14 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Drizzle a little extra olive oil and a sprinkle of oregano over the feta and serve immediately."
+      "text": "Drizzle a little extra olive oil and a sprinkle of oregano over the feta and serve at once."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/greek-salad.html",
   "prepTime": "PT15M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -169,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -191,6 +210,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/greek-salad.webp" alt="Greek salad with tomatoes, cucumber, red onion, Kalamata olives and a block of feta" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>A Greek salad is not a lettuce salad with feta on top. It is tomato, cucumber, onion, pepper and olives, dressed with good olive oil and a little vinegar, with a whole slab of feta laid over the top and a scatter of dried oregano.</p>
@@ -198,35 +231,36 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>4 large tomatoes, cut into wedges</li>
-            <li>1 English cucumber, sliced into half-moons</li>
-            <li>1/2 red onion, thinly sliced</li>
-            <li>1 green bell pepper, sliced</li>
-            <li>1/2 cup Kalamata olives</li>
-            <li>7 oz block feta cheese</li>
-            <li>1/4 cup extra virgin olive oil</li>
-            <li>2 tbsp red wine vinegar</li>
-            <li>1 tsp dried oregano</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> large tomatoes, cut into wedges</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> English cucumber, sliced into half-moons</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="" data-us="1/2">1/2</span> red onion, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> green bell pepper, sliced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="68" data-metric-unit="g">1/2 cup</span> Kalamata olives</li>
+            <li><span class="qty" data-qty="7" data-unit-text="oz" data-us="7 oz" data-metric="200" data-metric-unit="g">7 oz</span> block feta cheese</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="55" data-metric-unit="g">1/4 cup</span> extra virgin olive oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="30" data-metric-unit="g">2 tbsp</span> red wine vinegar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> dried oregano</li>
             <li>Salt and pepper, to taste</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
-            <li>Combine the tomatoes, cucumber, red onion, green pepper, and olives in a large bowl.</li>
-            <li>Whisk together the olive oil, red wine vinegar, oregano, salt, and pepper in a small bowl.</li>
-            <li>Pour the dressing over the vegetables and toss gently to combine.</li>
+            <li>Cut the tomatoes into thick wedges into a large bowl, sprinkle them with half the salt and leave them for 10 minutes. Put the cucumber, red onion, green pepper and olives in a second bowl.</li>
+            <li>Whisk the olive oil, red wine vinegar, oregano, the rest of the salt and the pepper in a small bowl.</li>
+            <li>Add the tomatoes and the juice they have released to the other vegetables, pour over the dressing and toss gently.</li>
             <li>Transfer to a serving platter and place the block of feta on top.</li>
-            <li>Drizzle a little extra olive oil and a sprinkle of oregano over the feta and serve immediately.</li>
+            <li>Drizzle a little extra olive oil and a sprinkle of oregano over the feta and serve at once.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Salting the tomatoes and letting them sit for ten minutes draws out juice that becomes part of the dressing. Keeping the feta in one piece rather than crumbling it means each serving gets a clean, salty bite instead of a milky coating over everything.</p>
+        <p>Salting the tomatoes and letting them sit for ten minutes draws out juice that becomes part of the dressing, which is why step 1 does it before anything else is mixed. Keeping the feta in one piece rather than crumbling it means each serving gets a clean, salty bite instead of a milky coating over everything. Smell the tomatoes at the stem and keep them at room temperature; cold dulls the flavour.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Use ripe room-temperature tomatoes, cut into wedges rather than diced, so they hold their shape.</li>
             <li>Slice the red onion thinly and rinse it under cold water to take the edge off its bite.</li>
             <li>Dress the salad just before serving, and add the feta last so it does not break up.</li>
+            <li>Out of season, halve cherry tomatoes or drain a tin of plum tomatoes; either beats a pale winter salad tomato.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -241,9 +275,6 @@
 
         <h2>Serving suggestions</h2>
         <p>Serve alongside grilled lamb, chicken souvlaki or lemon potatoes. With bread and a bowl of olives, it makes a light lunch on its own.</p>
-
-        <h2>The tomatoes decide everything</h2>
-        <p>This salad is only as good as the tomatoes in it. Look for fruit that smells sweet at the stem and feels heavy for its size, and keep it at room temperature rather than in the refrigerator, which dulls the flavour. Cut the tomatoes into thick wedges, salt them in the bowl and leave them for ten minutes while you prepare everything else; the juice that collects becomes part of the dressing. Cherry tomatoes can be halved instead, though they are firmer and less juicy. Out of season, a mix of cherry tomatoes and a good quality tinned plum tomato, drained well, is better than pale winter salad tomatoes.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -283,5 +314,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

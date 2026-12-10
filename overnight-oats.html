@@ -63,22 +63,22 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Gently fold in the berries, or layer them in for a prettier presentation."
-    },
-    {
-      "@type": "HowToStep",
       "text": "Seal the container and refrigerate overnight, or for at least 6 hours, until the oats have softened and thickened."
     },
     {
       "@type": "HowToStep",
-      "text": "In the morning, give it a good stir, top with extra fresh berries and a drizzle of honey, and enjoy cold."
+      "text": "Give it a good stir in the morning, loosening it with a splash of milk if it has set too thick."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Top with the berries and a drizzle of honey, and eat it cold."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/overnight-oats.html",
   "prepTime": "PT5M",
   "totalTime": "PT5M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -163,8 +163,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -185,6 +204,20 @@
             <span><strong>Servings:</strong> 2</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">2</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/overnight-oats.webp" alt="Overnight oats in a glass jar topped with mixed berries and chia seeds" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Overnight oats are less a recipe than a ratio: one part oats to one part milk, with yogurt for body and chia for thickness. Mixed in a jar in five minutes, they are ready to eat in the morning and need no cooking at all.</p>
@@ -192,22 +225,22 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 cup old-fashioned rolled oats</li>
-            <li>1 cup milk (dairy or a milk alternative)</li>
-            <li>1/2 cup plain Greek yogurt</li>
-            <li>1 tbsp chia seeds</li>
-            <li>1 tbsp honey or maple syrup</li>
-            <li>1/2 tsp vanilla extract</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="90" data-metric-unit="g">1 cup</span> old-fashioned rolled oats</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="240" data-metric-unit="g">1 cup</span> milk (dairy or a milk alternative)</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="125" data-metric-unit="g">1/2 cup</span> plain Greek yogurt</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="ml">1 tbsp</span> chia seeds</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="21" data-metric-unit="g">1 tbsp</span> honey or maple syrup</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="ml">1/2 tsp</span> vanilla extract</li>
             <li>Pinch of salt</li>
-            <li>1/2 cup mixed fresh berries, plus more for topping</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="75" data-metric-unit="g">1/2 cup</span> mixed fresh berries, plus more for topping</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
             <li>In a jar or container with a lid, combine the oats, milk, yogurt, chia seeds, honey, vanilla, and salt. Stir well until everything is evenly combined.</li>
-            <li>Gently fold in the berries, or layer them in for a prettier presentation.</li>
             <li>Seal the container and refrigerate overnight, or for at least 6 hours, until the oats have softened and thickened.</li>
-            <li>In the morning, give it a good stir, top with extra fresh berries and a drizzle of honey, and enjoy cold.</li>
+            <li>Give it a good stir in the morning, loosening it with a splash of milk if it has set too thick.</li>
+            <li>Top with the berries and a drizzle of honey, and eat it cold.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -215,9 +248,9 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Use old-fashioned rolled oats. Instant oats turn to paste and steel-cut oats stay hard.</li>
-            <li>Stir well before refrigerating, then stir again in the morning and add a splash of milk if it is too thick.</li>
+            <li>Fill the jar no more than three quarters full, so there is room to stir in the morning.</li>
             <li>Add the berries at serving time so they do not bleed colour through the oats.</li>
+            <li>Make two jars while you are at it. The mix keeps for four days, so the second breakfast is already done.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -234,7 +267,7 @@
         <p>Eat straight from the jar, or tip into a bowl and top with extra berries, nut butter or toasted nuts. It is a complete breakfast on its own and travels well to work.</p>
 
         <h2>Getting the ratio right</h2>
-        <p>The base ratio is one part oats to one part milk by volume, and everything else adjusts from there. More milk makes a looser, drinkable oat; more yogurt makes it thicker and tangier. Chia seeds absorb roughly ten times their weight in liquid, so a tablespoon per portion noticeably thickens the mix overnight. Use a jar with a lid and fill it no more than three quarters full, leaving room to stir in the morning. If the oats feel stiff, add milk a spoonful at a time rather than pouring, and stir well before you decide the texture is wrong.</p>
+        <p>Chia seeds absorb roughly ten times their weight in liquid, so the tablespoon in this recipe is what turns the oats from wet porridge into something closer to a pudding. Leave them out and you need less milk, not more.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -274,5 +307,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

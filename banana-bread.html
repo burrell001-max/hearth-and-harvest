@@ -57,7 +57,7 @@
     "1/2 tsp ground cinnamon",
     "1 1/2 cups all-purpose flour"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Preheat the oven to 350°F (175°C) and grease a 9x5 inch loaf pan."
@@ -92,7 +92,7 @@
   "cookTime": "PT55M",
   "totalTime": "PT1H10M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -177,8 +177,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -199,6 +218,20 @@
             <span><strong>Servings:</strong> 1 loaf (10 slices)</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">1</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/banana-bread.webp" alt="Sliced loaf of banana bread with a golden crust on a wooden board" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Banana bread is forgiving in a way few baking projects are. The batter comes together in one bowl with a whisk and a spatula, there is no creaming of butter and sugar, and the result is a moist loaf that keeps for days.</p>
@@ -206,15 +239,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 very ripe bananas, mashed</li>
-            <li>1/3 cup melted butter</li>
-            <li>3/4 cup granulated sugar</li>
-            <li>1 large egg, beaten</li>
-            <li>1 tsp vanilla extract</li>
-            <li>1 tsp baking soda</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> very ripe bananas, mashed</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="76" data-metric-unit="g">1/3 cup</span> melted butter</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="cup" data-us="3/4 cup" data-metric="150" data-metric-unit="g">3/4 cup</span> granulated sugar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large egg, beaten</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> vanilla extract</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="4" data-metric-unit="g">1 tsp</span> baking soda</li>
             <li>Pinch of salt</li>
-            <li>1/2 tsp ground cinnamon</li>
-            <li>1 1/2 cups all-purpose flour</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1.5" data-metric-unit="g">1/2 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="180" data-metric-unit="g">1 1/2 cups</span> all-purpose flour</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -235,7 +268,7 @@
         <ul>
             <li>Mash the bananas with a fork until mostly smooth, leaving a few lumps for texture.</li>
             <li>Stir the flour in gently and stop as soon as the dry streaks disappear. Overmixing develops gluten and makes the loaf tough.</li>
-            <li>Check the loaf at 50 minutes. A toothpick in the centre should come out with a few moist crumbs, not wet batter.</li>
+            <li>Cool the loaf in the pan for 10 minutes before turning it out; it is fragile while it is still warm.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -290,5 +323,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

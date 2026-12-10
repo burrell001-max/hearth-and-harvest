@@ -91,7 +91,7 @@
   "cookTime": "PT30M",
   "totalTime": "PT40M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -176,8 +176,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -198,6 +217,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/chickpea-shakshuka.webp" alt="Chickpea shakshuka in a cast iron skillet with eggs poached in tomato and pepper sauce, crumbled feta and parsley" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Shakshuka is eggs cooked in a pan of peppers and tomatoes, and it has the rare quality of being equally right at nine in the morning and at eight at night. The chickpeas turn what is essentially a sauce with eggs in it into something substantial enough to carry a meal.</p>
@@ -205,21 +238,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 tbsp olive oil</li>
-            <li>1 large onion, thinly sliced</li>
-            <li>1 red bell pepper, thinly sliced</li>
-            <li>3 cloves garlic, minced</li>
-            <li>1 tsp ground cumin</li>
-            <li>1 tsp sweet paprika</li>
-            <li>1/2 tsp ground coriander</li>
-            <li>1/4 tsp cayenne pepper</li>
-            <li>1 can (28 oz) whole peeled tomatoes, crushed by hand</li>
-            <li>1 can (15 oz) chickpeas, drained and rinsed</li>
-            <li>1 tsp kosher salt</li>
-            <li>1/2 tsp sugar</li>
-            <li>4 to 6 large eggs</li>
-            <li>1/2 cup crumbled feta</li>
-            <li>1/4 cup chopped parsley or cilantro</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large onion, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> red bell pepper, thinly sliced</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> ground cumin</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> sweet paprika</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="ml">1/2 tsp</span> ground coriander</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="0.5" data-metric-unit="g">1/4 tsp</span> cayenne pepper</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (28 oz) whole peeled tomatoes, crushed by hand</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (15 oz) chickpeas, drained and rinsed</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="2" data-metric-unit="g">1/2 tsp</span> sugar</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> to 6 large eggs</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="75" data-metric-unit="g">1/2 cup</span> crumbled feta</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="15" data-metric-unit="g">1/4 cup</span> chopped parsley or cilantro</li>
             <li>Crusty bread or warm flatbread, to serve</li>
         </ul>
 
@@ -297,5 +330,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

@@ -63,7 +63,7 @@
   "recipeInstructions": [
     {
       "@type": "HowToStep",
-      "text": "In a large skillet over medium-high heat, brown the ground beef (or sausage) with the chopped onion and minced garlic until the meat is fully cooked. Drain off excess grease."
+      "text": "In a large skillet over medium-high heat, brown the ground beef (or sausage) with the chopped onion and minced garlic until the meat is fully cooked, 160°F (71°C). Drain off excess grease."
     },
     {
       "@type": "HowToStep",
@@ -79,7 +79,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "**Assemble the layers:** Spread 1 cup of meat sauce across the bottom of the dish. Arrange 4 lasagna noodles over the sauce. Spread half of the ricotta cheese mixture over the noodles, then top with 1 cup of meat sauce and 1 cup of mozzarella. Repeat the layers (noodles, ricotta, sauce, mozzarella) one more time. Top with final noodles, remaining sauce, and the rest of the mozzarella cheese."
+      "text": "Assemble the layers: Spread 1 cup of meat sauce across the bottom of the dish. Arrange 4 lasagna noodles over the sauce. Spread half of the ricotta cheese mixture over the noodles, then top with 1 cup of meat sauce and 1 cup of mozzarella. Repeat the layers (noodles, ricotta, sauce, mozzarella) one more time. Top with final noodles, remaining sauce, and the rest of the mozzarella cheese."
     },
     {
       "@type": "HowToStep",
@@ -95,7 +95,7 @@
   "cookTime": "PT50M",
   "totalTime": "PT1H20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -180,8 +180,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -202,6 +221,20 @@
             <span><strong>Servings:</strong> 8</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">8</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/homemade-lasagna.webp" alt="Layered homemade lasagna with melted mozzarella and basil in a baking dish" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Lasagna is a project, but it is a rewarding one. A slow-simmered meat sauce, a ricotta layer lightened with egg, and enough mozzarella to hold everything together bake into something far greater than the sum of its parts.</p>
@@ -209,27 +242,27 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>12 lasagna noodles (cooked according to package instructions)</li>
-            <li>1 lb lean ground beef or Italian sausage</li>
-            <li>1 small onion, finely chopped</li>
-            <li>3 cloves garlic, minced</li>
-            <li>1 can (28 oz) crushed tomatoes</li>
-            <li>2 tbsp tomato paste</li>
-            <li>15 oz ricotta cheese</li>
-            <li>1 large egg (beaten)</li>
-            <li>4 cups shredded mozzarella cheese, divided</li>
-            <li>1/2 cup grated Parmesan cheese</li>
-            <li>2 tsp dried Italian seasoning</li>
+            <li><span class="qty" data-qty="12" data-unit-text="" data-us="12">12</span> lasagna noodles (cooked according to package instructions)</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> lean ground beef or Italian sausage</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> small onion, finely chopped</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (28 oz) crushed tomatoes</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="30" data-metric-unit="ml">2 tbsp</span> tomato paste</li>
+            <li><span class="qty" data-qty="15" data-unit-text="oz" data-us="15 oz" data-metric="425" data-metric-unit="g">15 oz</span> ricotta cheese</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large egg (beaten)</li>
+            <li><span class="qty" data-qty="4" data-unit-text="cups" data-us="4 cups" data-metric="450" data-metric-unit="g">4 cups</span> shredded mozzarella cheese, divided</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> grated Parmesan cheese</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="4" data-metric-unit="g">2 tsp</span> dried Italian seasoning</li>
             <li>Salt, pepper, and fresh parsley to taste</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
-            <li>In a large skillet over medium-high heat, brown the ground beef (or sausage) with the chopped onion and minced garlic until the meat is fully cooked. Drain off excess grease.</li>
+            <li>In a large skillet over medium-high heat, brown the ground beef (or sausage) with the chopped onion and minced garlic until the meat is fully cooked, 160°F (71°C). Drain off excess grease.</li>
             <li>Stir in the crushed tomatoes, tomato paste, Italian seasoning, a pinch of salt, and black pepper. Lower the heat and let the meat sauce simmer gently for 15-20 minutes.</li>
             <li>In a medium mixing bowl, combine the ricotta cheese, the beaten egg, 1/2 cup of the shredded mozzarella, the grated Parmesan cheese, and a tablespoon of chopped fresh parsley. Mix well.</li>
             <li>Preheat your oven to 375°F (190°C). Spray a 9x13-inch baking dish with non-stick cooking spray.</li>
-            <li>**Assemble the layers:** Spread 1 cup of meat sauce across the bottom of the dish. Arrange 4 lasagna noodles over the sauce. Spread half of the ricotta cheese mixture over the noodles, then top with 1 cup of meat sauce and 1 cup of mozzarella. Repeat the layers (noodles, ricotta, sauce, mozzarella) one more time. Top with final noodles, remaining sauce, and the rest of the mozzarella cheese.</li>
+            <li>Assemble the layers: Spread 1 cup of meat sauce across the bottom of the dish. Arrange 4 lasagna noodles over the sauce. Spread half of the ricotta cheese mixture over the noodles, then top with 1 cup of meat sauce and 1 cup of mozzarella. Repeat the layers (noodles, ricotta, sauce, mozzarella) one more time. Top with final noodles, remaining sauce, and the rest of the mozzarella cheese.</li>
             <li>Cover the dish loosely with aluminum foil (so it doesn't stick to the cheese) and bake for 25 minutes. Remove the foil and bake uncovered for an additional 20-25 minutes until the cheese is bubbly and golden brown.</li>
             <li>Let the lasagna rest for 15 minutes before slicing and serving so the layers stay beautifully intact.</li>
         </ol>
@@ -240,8 +273,8 @@
         <h2>Tips for success</h2>
         <ul>
             <li>Cook the noodles a minute short of al dente and lay them on a towel so they do not stick together.</li>
-            <li>Spread a thin layer of sauce on the bottom of the dish before the first noodles, so nothing sticks.</li>
-            <li>Let the lasagna rest for fifteen minutes after baking before cutting, or the layers will slide apart.</li>
+            <li>Drain the ricotta in a sieve for ten minutes before mixing it, so the filling does not water out in the oven.</li>
+            <li>Use a 9x13-inch dish. A smaller dish makes the layers too deep to set in the time given.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -252,7 +285,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate covered for four days. Reheat portions in the microwave or the oven at 350 F covered for twenty minutes. Assemble unbaked up to two days ahead, or freeze unbaked for three months and bake from frozen with an extra thirty minutes.</p>
+        <p>Refrigerate covered for up to four days and reheat portions to 165 F. Assemble unbaked up to two days ahead, or freeze unbaked for three months and bake from frozen at 350 F for about ninety minutes, covered for most of the time. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with garlic bread and a simple green salad dressed with olive oil and lemon. A glass of red wine and a nap afterwards are traditional.</p>
@@ -296,5 +329,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

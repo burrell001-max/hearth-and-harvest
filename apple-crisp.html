@@ -72,7 +72,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Scatter the oat topping evenly across the apple layer. Bake for 35 minutes until the apples are completely tender and bubbling, and the top is structural, crispy, and dark gold. Serve warm with vanilla ice cream!"
+      "text": "Scatter the oat topping evenly across the apple layer without pressing it down. Bake for 35 minutes, until the apples are tender, the juice bubbles at the edges and the topping is deep gold. Serve warm with vanilla ice cream."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/apple-crisp.html",
@@ -80,7 +80,7 @@
   "cookTime": "PT35M",
   "totalTime": "PT55M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -101,7 +101,7 @@
       "name": "Why did my apple crisp turn out watery?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Apples release a lot of juice as they cook. Tossing the slices with the sugar and a tablespoon of flour helps thicken that juice, and there is no need to add any liquid to the filling."
+        "text": "Apples release a lot of juice as they cook. Toss the slices with the sugar and cinnamon and let them sit for ten minutes before the topping goes on, then bake the dish uncovered so the juice reduces. There is no need to add liquid to the filling."
       }
     },
     {
@@ -165,8 +165,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -187,6 +206,20 @@
             <span><strong>Servings:</strong> 6</span>
             <span><strong>Category:</strong> Dessert</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">6</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/apple-crisp.webp" alt="Golden oat-topped apple crisp in a square baking dish with sliced apples showing at the edges" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Apple crisp is the least fussy of the autumn desserts and the one that asks the least of you. Sliced apples go into a buttered dish with sugar, lemon and cinnamon, a loose oat crumble is scattered over the top, and the whole thing bakes until the fruit bubbles up around the edges of the pan.</p>
@@ -194,15 +227,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>6 medium Honeycrisp or Granny Smith apples, peeled and sliced</li>
-            <li>1 tbsp fresh lemon juice</li>
-            <li>1/2 cup granulated sugar</li>
-            <li>1 tsp ground cinnamon</li>
-            <li>1 cup old-fashioned rolled oats</li>
-            <li>1/2 cup all-purpose flour</li>
-            <li>1/2 cup packed light brown sugar</li>
-            <li>1/2 tsp ground cinnamon</li>
-            <li>1/2 cup cold unsalted butter, cubed</li>
+            <li><span class="qty" data-qty="6" data-unit-text="" data-us="6">6</span> medium Honeycrisp or Granny Smith apples, peeled and sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="11.5" data-metric-unit="g">1 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="100" data-metric-unit="g">1/2 cup</span> granulated sugar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2.5" data-metric-unit="g">1 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="90" data-metric-unit="g">1 cup</span> old-fashioned rolled oats</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="60" data-metric-unit="g">1/2 cup</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="110" data-metric-unit="g">1/2 cup</span> packed light brown sugar</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1.5" data-metric-unit="g">1/2 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="115" data-metric-unit="g">1/2 cup</span> cold unsalted butter, cubed</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -210,7 +243,7 @@
             <li>Preheat oven to 350°F (175°C) and grease an 8-inch square baking pan.</li>
             <li>In a large bowl, toss the sliced apples together with the lemon juice, granulated sugar, and cinnamon until well coated. Pour into your greased baking dish.</li>
             <li>In another bowl, mix the rolled oats, flour, brown sugar, and cinnamon. Use your fingers or a pastry cutter to work the cold cubed butter into the mixture until it turns crumbly.</li>
-            <li>Scatter the oat topping evenly across the apple layer. Bake for 35 minutes until the apples are completely tender and bubbling, and the top is structural, crispy, and dark gold. Serve warm with vanilla ice cream!</li>
+            <li>Scatter the oat topping evenly across the apple layer without pressing it down. Bake for 35 minutes, until the apples are tender, the juice bubbles at the edges and the topping is deep gold. Serve warm with vanilla ice cream.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -242,7 +275,7 @@
         <h3>Can I assemble apple crisp ahead of time?</h3>
         <p>Yes. Build it up to a day ahead, cover the dish and refrigerate, then bake it straight from cold and allow five to ten extra minutes in the oven.</p>
         <h3>Why did my apple crisp turn out watery?</h3>
-        <p>Apples release a lot of juice as they cook. Tossing the slices with the sugar and a tablespoon of flour helps thicken that juice, and there is no need to add any liquid to the filling.</p>
+        <p>Apples release a lot of juice as they cook. Toss the slices with the sugar and cinnamon and let them sit for ten minutes before the topping goes on, then bake the dish uncovered so the juice reduces. There is no need to add liquid to the filling.</p>
         <h3>Do I have to peel the apples?</h3>
         <p>Peeling gives the softest, most even texture. Unpeeled apples keep more colour and a little more bite, so either is fine as long as the slices are thin.</p>
         </div>
@@ -275,5 +308,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

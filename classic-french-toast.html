@@ -71,7 +71,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Place soaked bread onto hot skillet. Cook for 3-4 minutes per side until beautifully golden brown and slightly crisp on the edges. Repeat for all slices, serving hot with syrup."
+      "text": "Place soaked bread onto hot skillet. Cook for 3-4 minutes per side, until golden brown, crisp at the edges and set in the middle with no runny custard. Repeat for all slices, serving hot with syrup."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/classic-french-toast.html",
@@ -79,7 +79,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -164,8 +164,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -186,6 +205,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/classic-french-toast.webp" alt="Brioche French toast on a plate with maple syrup and a dusting of powdered sugar" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>French toast is only as good as the bread. Thick slices of brioche or challah, a day or two old, soak up custard without falling apart, and the result is crisp at the edges with a soft, custardy middle.</p>
@@ -193,12 +226,12 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>8 thick slices of day-old Brioche or Challah bread</li>
-            <li>4 large eggs</li>
-            <li>1 cup whole milk or heavy cream</li>
-            <li>2 tbsp granulated sugar</li>
-            <li>1 tbsp ground cinnamon</li>
-            <li>2 tsp vanilla extract</li>
+            <li><span class="qty" data-qty="8" data-unit-text="" data-us="8">8</span> thick slices of day-old Brioche or Challah bread</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> large eggs</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="240" data-metric-unit="g">1 cup</span> whole milk or heavy cream</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="25" data-metric-unit="g">2 tbsp</span> granulated sugar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="8" data-metric-unit="g">1 tbsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="10" data-metric-unit="ml">2 tsp</span> vanilla extract</li>
             <li>Butter for the pan</li>
             <li>Maple syrup and powdered sugar for serving</li>
         </ul>
@@ -208,7 +241,7 @@
             <li>In a wide, shallow dish (like a pie plate), whisk together the eggs, milk, sugar, cinnamon, and vanilla extract until completely blended.</li>
             <li>Melt a tablespoon of butter in a large skillet or griddle over medium heat.</li>
             <li>Dip a slice of brioche bread into the egg mixture, allowing it to soak for about 10 seconds on each side. Lift up and let excess drip off.</li>
-            <li>Place soaked bread onto hot skillet. Cook for 3-4 minutes per side until beautifully golden brown and slightly crisp on the edges. Repeat for all slices, serving hot with syrup.</li>
+            <li>Place soaked bread onto hot skillet. Cook for 3-4 minutes per side, until golden brown, crisp at the edges and set in the middle with no runny custard. Repeat for all slices, serving hot with syrup.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -219,6 +252,7 @@
             <li>Use bread that is a day or two old. Fresh brioche falls apart in the custard.</li>
             <li>Soak each slice briefly and let the excess drip back into the dish.</li>
             <li>Wipe the pan between batches and add fresh butter so the second batch does not taste burnt.</li>
+            <li>Cut the loaf yourself into slices about an inch thick. A whole brioche or challah holds custard far better than a pre-sliced one.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -229,13 +263,10 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>French toast is best straight from the pan. Cooked slices can be held in a 200 F oven for twenty minutes if you are feeding a crowd. Leftovers keep for two days and reheat well in a toaster.</p>
+        <p>French toast is best straight from the pan. Cooked slices can be held in a 200 F oven for twenty minutes if you are feeding a crowd. Leftovers keep for three days in the refrigerator and reheat well in a toaster.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with maple syrup, a knob of butter and fresh berries, or with bacon on the side for a savoury contrast. Powdered sugar is traditional but optional.</p>
-
-        <h2>Choosing and cutting the bread</h2>
-        <p>Ask for a whole brioche or challah loaf rather than a pre-sliced one, and cut it yourself into slices about an inch thick. Thick slices hold custard in the middle while the outside crisps, which is the whole point of the dish. If the loaf is very fresh, spread the slices on a tray and leave them uncovered for an hour, or toast them lightly before dipping. Do not press the bread down into the custard with a spatula; let it soak up what it needs and lift it out gently. A dry slice will float, and a saturated one will fall apart.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -275,5 +306,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

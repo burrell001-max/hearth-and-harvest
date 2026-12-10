@@ -74,7 +74,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Scatter torn mozzarella evenly over the sauce."
+      "text": "Scatter the torn mozzarella, patted dry with paper towels, evenly over the sauce."
     },
     {
       "@type": "HowToStep",
@@ -90,7 +90,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT30M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -175,8 +175,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -197,6 +216,20 @@
             <span><strong>Servings:</strong> 2 pizzas</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">2</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/margherita-pizza.webp" alt="Margherita pizza with blistered crust, melted mozzarella and fresh basil leaves" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Margherita pizza is proof that four ingredients can be enough. Dough, tomato sauce, fresh mozzarella and basil, with a little olive oil and salt, produce something better than most delivery pizzas if the oven is properly hot and the dough is not overloaded.</p>
@@ -204,11 +237,11 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 lb pizza dough, store-bought or homemade, room temperature</li>
-            <li>1/2 cup San Marzano tomato sauce, lightly seasoned with salt</li>
-            <li>8 oz fresh mozzarella, torn into pieces</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> pizza dough, store-bought or homemade, room temperature</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="125" data-metric-unit="g">1/2 cup</span> San Marzano tomato sauce, lightly seasoned with salt</li>
+            <li><span class="qty" data-qty="8" data-unit-text="oz" data-us="8 oz" data-metric="225" data-metric-unit="g">8 oz</span> fresh mozzarella, torn into pieces</li>
             <li>Handful fresh basil leaves</li>
-            <li>2 tbsp extra virgin olive oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> extra virgin olive oil</li>
             <li>Flaky sea salt, to finish</li>
             <li>Semolina or flour, for dusting</li>
         </ul>
@@ -219,7 +252,7 @@
             <li>On a floured surface, stretch the dough into a 10-12 inch round, keeping the edges slightly thicker for the crust.</li>
             <li>Transfer the dough to a pizza peel or parchment-lined baking sheet dusted with semolina.</li>
             <li>Spread the tomato sauce thinly over the dough, leaving a border for the crust.</li>
-            <li>Scatter torn mozzarella evenly over the sauce.</li>
+            <li>Scatter the torn mozzarella, patted dry with paper towels, evenly over the sauce.</li>
             <li>Slide the pizza onto the hot stone (or place the baking sheet in the oven) and bake for 8-10 minutes, until the crust is blistered and golden and the cheese is bubbling.</li>
             <li>Remove from the oven, top with fresh basil leaves, drizzle with olive oil, and finish with a pinch of flaky sea salt before slicing.</li>
         </ol>
@@ -286,5 +319,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

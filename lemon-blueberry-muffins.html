@@ -72,7 +72,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Pour the wet ingredients into the dry ingredients, gently folding with a spatula until just mixed (do not overmix!). Fold the fresh blueberries gently into the thick batter."
+      "text": "Toss the blueberries with 1 tbsp of the flour. Pour the wet ingredients into the dry ingredients and fold with a spatula until just mixed; do not overmix. Fold the blueberries in gently with two or three strokes."
     },
     {
       "@type": "HowToStep",
@@ -84,7 +84,7 @@
   "cookTime": "PT20M",
   "totalTime": "PT35M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -169,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -191,6 +210,20 @@
             <span><strong>Servings:</strong> 12 muffins</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">12</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/lemon-blueberry-muffins.webp" alt="Lemon blueberry muffins with a golden top and berries visible in the crumb" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Lemon and blueberry is a pairing that works because the acid keeps the fruit from tasting flat. These muffins use sour cream for tenderness, the zest of a whole lemon for perfume, and a full cup and a half of berries so every muffin has more than one.</p>
@@ -198,15 +231,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 cups all-purpose flour</li>
-            <li>1 cup granulated sugar</li>
-            <li>2 tsp baking powder</li>
-            <li>1/2 tsp salt</li>
-            <li>2 large eggs</li>
-            <li>1 cup sour cream or Greek yogurt</li>
-            <li>1/2 cup vegetable oil</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="240" data-metric-unit="g">2 cups</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="200" data-metric-unit="g">1 cup</span> granulated sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="8" data-metric-unit="g">2 tsp</span> baking powder</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="g">1/2 tsp</span> salt</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="245" data-metric-unit="g">1 cup</span> sour cream or Greek yogurt</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="110" data-metric-unit="g">1/2 cup</span> vegetable oil</li>
             <li>Zest and juice of 1 large lemon</li>
-            <li>1 1/2 cups fresh blueberries</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="225" data-metric-unit="g">1 1/2 cups</span> fresh blueberries</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -214,7 +247,7 @@
             <li>Preheat oven to 400°F (200°C) and line a 12-cup muffin tin with paper liners.</li>
             <li>In a large bowl, whisk together the flour, sugar, baking powder, and salt.</li>
             <li>In another bowl, whisk the eggs, sour cream, oil, lemon juice, and lemon zest together until combined.</li>
-            <li>Pour the wet ingredients into the dry ingredients, gently folding with a spatula until just mixed (do not overmix!). Fold the fresh blueberries gently into the thick batter.</li>
+            <li>Toss the blueberries with 1 tbsp of the flour. Pour the wet ingredients into the dry ingredients and fold with a spatula until just mixed; do not overmix. Fold the blueberries in gently with two or three strokes.</li>
             <li>Divide batter evenly among muffin cups. Bake for 18-20 minutes until muffin tops are golden and spring back when lightly touched.</li>
         </ol>
 
@@ -226,6 +259,7 @@
             <li>Rub the lemon zest into the sugar with your fingertips before mixing, which releases more oil.</li>
             <li>Fold the berries in last, with just two or three strokes, to avoid streaking the batter purple.</li>
             <li>Fill the liners nearly full for a proper bakery dome.</li>
+            <li>Spoon the flour into the cup and level it off. A packed cup makes the muffins dry and dense.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -240,9 +274,6 @@
 
         <h2>Serving suggestions</h2>
         <p>Serve warm with butter and coffee, or pack them for breakfast on the go. They pair well with a fruit salad or a bowl of yogurt.</p>
-
-        <h2>Zest, sugar and the oven</h2>
-        <p>Most of the lemon flavour in these muffins comes from the zest rather than the juice. Rub the zest into the sugar with your fingertips until the sugar looks damp and smells strongly of citrus; that releases the oils that survive baking. Measure the flour by spooning it into the cup and levelling it, because a packed cup makes the muffins dry and dense. Ovens vary more than people expect, so check the first batch at eighteen minutes and note where the tops sit in your oven. A light-coloured metal tin browns the bases more gently than a dark nonstick one.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -282,5 +313,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

@@ -91,7 +91,7 @@
   "cookTime": "PT1H30M",
   "totalTime": "PT1H50M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -176,8 +176,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -198,6 +217,20 @@
             <span><strong>Servings:</strong> 6</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">6</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/dutch-oven-beef-chili.webp" alt="A cast iron Dutch oven of thick beef and bean chili topped with sour cream, cheddar, jalapeno slices and coriander" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Chili is easy to make and surprisingly easy to make badly. The usual failure is a pot that tastes thin and sour, with grey meat and a spice flavour that sits on top rather than in the sauce. The fix is not a secret ingredient so much as an order of operations: brown the beef properly, cook the spices in fat, and give the pot an hour to come together.</p>
@@ -205,21 +238,21 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 lb ground beef, 80/20</li>
-            <li>1 large yellow onion, diced</li>
-            <li>1 green bell pepper, diced</li>
-            <li>4 cloves garlic, minced</li>
-            <li>2 tbsp chili powder</li>
-            <li>1 tbsp ground cumin</li>
-            <li>1 tsp smoked paprika</li>
-            <li>1/2 tsp cayenne pepper, or to taste</li>
-            <li>2 tbsp tomato paste</li>
-            <li>1 can (28 oz) crushed tomatoes</li>
-            <li>2 cans (15 oz each) kidney beans, drained and rinsed</li>
-            <li>1 1/2 cups beef stock</li>
-            <li>1 tbsp unsweetened cocoa powder</li>
-            <li>1 tsp kosher salt</li>
-            <li>1 tbsp apple cider vinegar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="lb" data-us="2 lb" data-metric="905" data-metric-unit="g">2 lb</span> ground beef, 80/20</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large yellow onion, diced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> green bell pepper, diced</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="12.5" data-metric-unit="g">2 tbsp</span> chili powder</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="6.5" data-metric-unit="g">1 tbsp</span> ground cumin</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> smoked paprika</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> cayenne pepper, or to taste</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="30" data-metric-unit="ml">2 tbsp</span> tomato paste</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (28 oz) crushed tomatoes</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> cans (15 oz each) kidney beans, drained and rinsed</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="360" data-metric-unit="g">1 1/2 cups</span> beef stock</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="5.5" data-metric-unit="g">1 tbsp</span> unsweetened cocoa powder</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="6" data-metric-unit="g">1 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="g">1 tbsp</span> apple cider vinegar</li>
             <li>Sour cream, shredded cheddar and sliced scallions, to serve</li>
         </ul>
 
@@ -252,7 +285,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Chili improves overnight. Keep it covered in the fridge for up to five days, and reheat gently on the hob with a splash of stock, since it thickens considerably when cold. Freeze in portions for up to three months; flat freezer bags thaw fastest.</p>
+        <p>Chili improves overnight. Keep it covered in the fridge for up to four days, and reheat it to 165 F gently on the hob with a splash of stock, since it thickens considerably when cold. Freeze in portions for up to three months; flat freezer bags thaw fastest. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Sour cream, sharp cheddar, sliced scallions and pickled jalapenos, with cornbread or plain rice alongside. It also works over baked potatoes, spooned into soft tortillas, or thinned with stock into a sauce for pasta.</p>
@@ -296,5 +329,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

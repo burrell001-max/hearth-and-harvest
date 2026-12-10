@@ -62,7 +62,7 @@
   "recipeInstructions": [
     {
       "@type": "HowToStep",
-      "text": "Heat olive oil in a large skillet over medium-high heat. Add the ground beef and cook until entirely browned, breaking it apart with a spoon as it cooks (about 6-8 minutes). Drain any excess grease."
+      "text": "Heat olive oil in a large skillet over medium-high heat. Add the ground beef and cook until no pink remains and it reaches 160°F (71°C), breaking it apart with a spoon as it cooks (about 6-8 minutes). Drain any excess grease."
     },
     {
       "@type": "HowToStep",
@@ -86,7 +86,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -171,8 +171,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -193,29 +212,43 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/street-style-beef-tacos.webp" alt="Street-style beef tacos in corn tortillas with onion, cilantro and lime wedges" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Street-style tacos are about the tortilla and the toppings as much as the meat. Seasoned beef goes into small corn tortillas that have been warmed until they smell of toasted corn, then it is finished with raw white onion, cilantro and a squeeze of lime.</p>
-        <p>There is no cheese, no lettuce and no sour cream, and the tacos are better for it. Twelve small tortillas and a pound of beef serve four in about thirty minutes.</p>
+        <p>There is no cheese, no lettuce and no sour cream, and the tacos are better for it. Twelve small tortillas and a pound of beef serve four in about twenty-five minutes.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 lb lean ground beef (or flank steak, finely diced)</li>
-            <li>1 tbsp olive oil</li>
-            <li>1 tbsp chili powder</li>
-            <li>1 tsp ground cumin</li>
-            <li>1/2 tsp onion powder</li>
-            <li>1/2 tsp garlic powder</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> lean ground beef (or flank steak, finely diced)</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="13.5" data-metric-unit="g">1 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="6.5" data-metric-unit="g">1 tbsp</span> chili powder</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> ground cumin</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1.5" data-metric-unit="g">1/2 tsp</span> onion powder</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1.5" data-metric-unit="g">1/2 tsp</span> garlic powder</li>
             <li>Salt and black pepper to taste</li>
-            <li>12 small corn tortillas</li>
-            <li>1 small white onion, finely diced</li>
-            <li>1/2 cup fresh cilantro, chopped</li>
-            <li>2 lime wedges for serving</li>
+            <li><span class="qty" data-qty="12" data-unit-text="" data-us="12">12</span> small corn tortillas</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> small white onion, finely diced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="30" data-metric-unit="g">1/2 cup</span> fresh cilantro, chopped</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> lime wedges for serving</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
-            <li>Heat olive oil in a large skillet over medium-high heat. Add the ground beef and cook until entirely browned, breaking it apart with a spoon as it cooks (about 6-8 minutes). Drain any excess grease.</li>
+            <li>Heat olive oil in a large skillet over medium-high heat. Add the ground beef and cook until no pink remains and it reaches 160°F (71°C), breaking it apart with a spoon as it cooks (about 6-8 minutes). Drain any excess grease.</li>
             <li>Turn the heat down to low. Add the chili powder, cumin, onion powder, garlic powder, salt, and pepper. Splash in 2-3 tablespoons of water to help distribute the spices. Stir well and simmer for 2 minutes until flavorful, then remove from heat.</li>
             <li>In a clean, dry skillet over medium-high heat, warm the corn tortillas for about 30 seconds on each side until pliable and slightly charred. Wrap them in a clean kitchen towel to keep warm.</li>
             <li>Assemble the tacos by stacking two warm corn tortillas per taco (the street-style way to prevent tearing). Scoop a generous spoonful of seasoned beef into the center.</li>
@@ -227,7 +260,7 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Warm the tortillas in a dry skillet for about thirty seconds a side, then stack them in a clean towel to stay soft.</li>
+            <li>Keep the beef warm in its pan while you warm the tortillas, so the filling does not cool them.</li>
             <li>Break the beef up finely as it cooks so it fills the small tortillas evenly.</li>
             <li>Dice the onion very small. Big pieces overpower the taco.</li>
         </ul>
@@ -240,7 +273,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate the cooked beef for three days and reheat in a skillet until hot. Keep the toppings separate and chop fresh onion and cilantro at serving time. Warm tortillas are best fresh, though they can be wrapped and reheated.</p>
+        <p>Refrigerate the cooked beef for three to four days and reheat in a skillet until it is steaming hot. Keep the toppings separate and chop fresh onion and cilantro at serving time. Warm tortillas are best fresh, though they can be wrapped and reheated. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with lime wedges, a bowl of salsa and a side of black beans or Mexican rice. A cold beer or a glass of horchata is the right drink.</p>
@@ -284,5 +317,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

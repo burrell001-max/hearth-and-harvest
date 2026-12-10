@@ -73,7 +73,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Add the garlic and ginger and cook for 30 seconds, then stir in the soy sauce, brown sugar, sesame oil and gochujang. Simmer for 2 minutes until the sauce coats the meat."
+      "text": "Add the garlic and ginger and cook for 30 seconds, then stir in the soy sauce, brown sugar, sesame oil and gochujang. Simmer for 2 minutes until the sauce coats the meat and it is cooked through, 160°F (71°C)."
     },
     {
       "@type": "HowToStep",
@@ -89,7 +89,7 @@
   "cookTime": "PT12M",
   "totalTime": "PT27M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -103,14 +103,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Less hot than most people expect. It is fermented and slightly sweet, closer to a mild sriracha in heat than to a chili paste, though brands differ. Start with one tablespoon and taste."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use ground turkey instead of beef?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Use turkey thigh rather than breast if you can, add an extra tablespoon of oil to the pan, and brown it a minute longer, since leaner meat colours more slowly."
       }
     },
     {
@@ -174,8 +166,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -196,6 +207,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/korean-beef-rice-bowls.webp" alt="Korean-style ground beef over white rice with sesame seeds, scallions and quick-pickled cucumber and carrot ribbons" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>This is the dinner to make when the fridge is nearly empty and nobody wants to think. Ground beef, a sauce built from things that keep in the door of the fridge, and rice. Twenty-five minutes, one pan, and a bowl that tastes considerably more considered than the effort involved.</p>
@@ -203,27 +228,27 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 lb ground beef, 85/15</li>
-            <li>4 cloves garlic, minced</li>
-            <li>1 tbsp freshly grated ginger</li>
-            <li>1/4 cup soy sauce</li>
-            <li>2 tbsp brown sugar</li>
-            <li>1 tbsp toasted sesame oil</li>
-            <li>1 tbsp gochujang, or to taste</li>
-            <li>1 tsp cornstarch mixed with 2 tbsp cold water</li>
-            <li>4 cups hot cooked short-grain rice</li>
-            <li>1 Persian cucumber, thinly sliced</li>
-            <li>1 carrot, cut into thin ribbons</li>
-            <li>2 tbsp rice vinegar</li>
-            <li>1 tsp sesame seeds</li>
-            <li>3 scallions, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> ground beef, 85/15</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="ml">1 tbsp</span> freshly grated ginger</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="60" data-metric-unit="g">1/4 cup</span> soy sauce</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="28" data-metric-unit="g">2 tbsp</span> brown sugar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="13.5" data-metric-unit="g">1 tbsp</span> toasted sesame oil</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="ml">1 tbsp</span> gochujang, or to taste</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2.5" data-metric-unit="g">1 tsp</span> cornstarch mixed with 2 tbsp cold water</li>
+            <li><span class="qty" data-qty="4" data-unit-text="cups" data-us="4 cups" data-metric="740" data-metric-unit="g">4 cups</span> hot cooked short-grain rice</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> Persian cucumber, thinly sliced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> carrot, cut into thin ribbons</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="23" data-metric-unit="g">2 tbsp</span> rice vinegar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="3" data-metric-unit="g">1 tsp</span> sesame seeds</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> scallions, thinly sliced</li>
         </ul>
 
         <h2>Instructions</h2>
         <ol>
             <li>Stir the cucumber and carrot with the rice vinegar and a pinch of salt and set aside. They will soften and pickle slightly while the beef cooks.</li>
             <li>Heat a large skillet over high heat until a drop of water skitters across the surface. Add the beef and press it into an even layer. Leave it alone for 3 minutes so a browned crust forms before you break it up.</li>
-            <li>Add the garlic and ginger and cook for 30 seconds, then stir in the soy sauce, brown sugar, sesame oil and gochujang. Simmer for 2 minutes until the sauce coats the meat.</li>
+            <li>Add the garlic and ginger and cook for 30 seconds, then stir in the soy sauce, brown sugar, sesame oil and gochujang. Simmer for 2 minutes until the sauce coats the meat and it is cooked through, 160°F (71°C).</li>
             <li>Stir the cornstarch slurry and add it to the pan. Cook for 30 to 60 seconds, until the sauce turns glossy and clings rather than pooling.</li>
             <li>Spoon the beef over the hot rice, add the pickled vegetables and finish with sesame seeds and scallions.</li>
         </ol>
@@ -233,8 +258,6 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Heat the pan until a drop of water skitters across it before the beef goes in. A lukewarm pan gives you grey mince.</li>
-            <li>Press the beef flat and leave it for three minutes. That pause is where the browning happens.</li>
             <li>Mix the cornstarch with cold water just before adding it. Left standing, it settles into a hard layer at the bottom of the cup.</li>
             <li>Taste the sauce before it goes in. Gochujang brands vary a lot in heat and sweetness, so adjust the sugar and chili to what you have.</li>
             <li>Slice the cucumber and carrot thinly, ideally on a mandoline. Thick pieces stay raw-tasting rather than lightly pickled.</li>
@@ -249,7 +272,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>The beef keeps for three days in the fridge and freezes for two months; reheat in a hot pan with a spoonful of water to loosen the glaze. Cooked rice should be cooled quickly and refrigerated within an hour, then used within a day. Keep the pickled vegetables separate so they stay crisp.</p>
+        <p>The beef keeps for up to three days in the fridge and freezes for two months; reheat it to 165 F in a hot pan with a spoonful of water to loosen the glaze. Put leftovers in the fridge within two hours of cooking, and eat the rice within a day. Keep the pickled vegetables separate so they stay crisp. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve in deep bowls with the rice hot and the toppings cold, and add a fried egg on top if you want it more filling. Steamed broccoli or wilted spinach slipped in at the side makes it a complete meal, and a drizzle of extra sesame oil at the table is never a mistake.</p>
@@ -259,8 +282,6 @@
         <div class="faq">
         <h3>Is gochujang very hot?</h3>
         <p>Less hot than most people expect. It is fermented and slightly sweet, closer to a mild sriracha in heat than to a chili paste, though brands differ. Start with one tablespoon and taste.</p>
-        <h3>Can I use ground turkey instead of beef?</h3>
-        <p>Yes. Use turkey thigh rather than breast if you can, add an extra tablespoon of oil to the pan, and brown it a minute longer, since leaner meat colours more slowly.</p>
         <h3>What rice works best for these bowls?</h3>
         <p>Short-grain or sushi rice, because it clumps slightly and holds the sauce. Jasmine rice is fine, but rinse it well first so the grains stay separate.</p>
         </div>
@@ -293,5 +314,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

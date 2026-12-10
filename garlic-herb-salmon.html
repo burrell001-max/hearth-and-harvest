@@ -86,7 +86,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -99,7 +99,7 @@
       "name": "How long does salmon take on the grill?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "About four to five minutes skin-side down over medium-high heat, then two to three minutes on the other side for a one-inch fillet. Thicker pieces need a little longer."
+        "text": "About four to five minutes skin-side down over medium-high heat, then three to four minutes on the other side for a one-inch fillet. Thicker pieces need a little longer. Check for 145 F in the thickest part."
       }
     },
     {
@@ -115,7 +115,7 @@
       "name": "Can I cook this in the oven instead?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Bake at 400 F for twelve to fifteen minutes on a lined tray, or until the fish flakes at the thickest point."
+        "text": "Yes. Bake at 400 F for twelve to fifteen minutes on a lined tray, until it reaches 145 F in the thickest part."
       }
     }
   ]
@@ -171,8 +171,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -193,19 +212,33 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/garlic-herb-salmon.webp" alt="Grilled salmon fillets with lemon slices and fresh herbs on a platter" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
-        <p>Salmon on the grill takes about ten minutes and rewards almost no effort. A quick marinade of olive oil, garlic, rosemary, thyme and lemon gives the fish a savoury crust, and the flesh stays pink in the middle if you pay attention to timing rather than the clock on the wall.</p>
+        <p>Salmon on the grill takes about ten minutes and rewards almost no effort. A quick marinade of olive oil, garlic, rosemary, thyme and lemon gives the fish a savoury crust, and the flesh stays moist if you watch the temperature rather than the clock on the wall.</p>
         <p>Four six-ounce fillets serve four. The recipe works on an outdoor grill or a stovetop grill pan, so it is not limited to summer.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>4 salmon fillets (about 6 oz each)</li>
-            <li>2 tbsp olive oil</li>
-            <li>3 cloves garlic, minced</li>
-            <li>1 tbsp fresh rosemary, finely chopped</li>
-            <li>1 tbsp fresh thyme leaves</li>
-            <li>1 lemon (half sliced into rounds, half juicy for squeezing)</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> salmon fillets (about 6 oz each)</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="3" data-metric-unit="g">1 tbsp</span> fresh rosemary, finely chopped</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="2.5" data-metric-unit="g">1 tbsp</span> fresh thyme leaves</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> lemon (half sliced into rounds, half juicy for squeezing)</li>
             <li>Salt and black pepper to taste</li>
         </ul>
 
@@ -220,24 +253,24 @@
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Oiling the grates and the fish, rather than the pan, is what prevents sticking. Salmon is also better cooked skin-side down first, which protects the delicate flesh and gives the skin a chance to crisp before the fish is flipped or simply finished skin-side down.</p>
+        <p>Oiling the hot grates is what stops the fish tearing when it is turned. Cooking skin-side down first does two jobs: the skin crisps against the bars, and the flesh above it stays whole until it has firmed up enough to flip without breaking.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Pat the fillets dry and oil them lightly before they meet the grill.</li>
             <li>Start skin-side down over direct heat and keep the lid closed so the fish cooks through evenly.</li>
-            <li>Pull the salmon when the thickest part flakes but still looks glossy inside, around 125 to 130 F for medium.</li>
+            <li>Cook the salmon to 145 F (63 C) in the thickest part, the safe minimum internal temperature for fish set by the <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">USDA and FDA</a>. The flesh is still glossy at 145 F. The 125 to 130 F some recipes give is below that minimum and is not recommended.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
             <li>Arctic char or trout cook in almost the same way and are good alternatives.</li>
             <li>Dried herbs work in a pinch: use a teaspoon each of dried rosemary and thyme.</li>
-            <li>For a foil packet version, wrap the salmon with the herbs and lemon and bake at 400 F for fifteen minutes.</li>
+            <li>For a foil packet version, wrap the salmon with the herbs and lemon and bake at 400 F for about fifteen minutes, until it reaches 145 F.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate leftover salmon for two days. It is good cold, flaked into a salad or mixed into pasta, and reheats gently in a low oven or a covered pan to avoid drying it out. Do not microwave it on high.</p>
+        <p>Refrigerate leftover salmon for up to three days and eat it cold, flaked into a salad or mixed into pasta. Reheat it gently in a low oven or a covered pan, until it is steaming hot, rather than in a microwave on high, which dries it out. Cooked fish keeps for about three months in the freezer. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with Greek lemon potatoes, a green salad or steamed vegetables, and extra lemon on the side. A spoonful of yogurt mixed with herbs makes an easy sauce.</p>
@@ -246,11 +279,11 @@
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>How long does salmon take on the grill?</h3>
-        <p>About four to five minutes skin-side down over medium-high heat, then two to three minutes on the other side for a one-inch fillet. Thicker pieces need a little longer.</p>
+        <p>About four to five minutes skin-side down over medium-high heat, then three to four minutes on the other side for a one-inch fillet. Thicker pieces need a little longer. Check for 145 F in the thickest part.</p>
         <h3>How do I stop salmon sticking to the grill?</h3>
         <p>Clean and oil the grates, oil the fish, and do not move it until it releases on its own. A grill basket or a cedar plank also works.</p>
         <h3>Can I cook this in the oven instead?</h3>
-        <p>Yes. Bake at 400 F for twelve to fifteen minutes on a lined tray, or until the fish flakes at the thickest point.</p>
+        <p>Yes. Bake at 400 F for twelve to fifteen minutes on a lined tray, until it reaches 145 F in the thickest part.</p>
         </div>
 
         <div class="related">
@@ -281,5 +314,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

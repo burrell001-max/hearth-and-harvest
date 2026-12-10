@@ -69,7 +69,7 @@
     },
     {
       "@type": "HowToStep",
-      "text": "Wash, dry, and thoroughly chop the Romaine lettuce hearts, placing them into a large salad serving bowl."
+      "text": "Wash and dry the lettuce hearts and tear them into pieces, then put them in a large salad bowl."
     },
     {
       "@type": "HowToStep",
@@ -80,7 +80,7 @@
   "prepTime": "PT15M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -165,8 +165,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -187,22 +206,36 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/classic-caesar-salad.webp" alt="Classic caesar salad with crisp romaine, parmesan, croutons and cracked black pepper" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>A good caesar salad is mostly about contrast: cold, crisp romaine against a dressing thick with garlic and parmesan, and croutons big enough to still have a soft centre. This version uses a mayonnaise base, which sidesteps the raw egg question and gives a stable dressing that holds for days.</p>
-        <p>It comes together in fifteen minutes and needs no cooking beyond toasting the croutons. Four generous portions are enough as a starter, or two as a main with grilled chicken on top.</p>
+        <p>It comes together in fifteen minutes and needs no cooking at all. Four generous portions are enough as a starter, or two as a main with grilled chicken on top.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 hearts of Romaine lettuce, chopped</li>
-            <li>1 cup large crunchy croutons</li>
-            <li>1/2 cup shredded Parmesan cheese</li>
-            <li>1/2 cup high-quality mayonnaise</li>
-            <li>2 cloves garlic, finely minced</li>
-            <li>1 tsp Dijon mustard</li>
-            <li>1 tsp Worcestershire sauce</li>
-            <li>2 tbsp fresh lemon juice</li>
-            <li>1/3 cup grated Parmesan cheese</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> hearts of Romaine lettuce, chopped</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="60" data-metric-unit="g">1 cup</span> large crunchy croutons</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> shredded Parmesan cheese</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="110" data-metric-unit="g">1/2 cup</span> high-quality mayonnaise</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> cloves garlic, finely minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> Dijon mustard</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> Worcestershire sauce</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="23" data-metric-unit="g">2 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="33" data-metric-unit="g">1/3 cup</span> grated Parmesan cheese</li>
             <li>Salt and fresh cracked black pepper</li>
         </ul>
 
@@ -210,7 +243,7 @@
         <ol>
             <li>In a small bowl, whisk together the mayonnaise, minced garlic, Dijon mustard, Worcestershire sauce, and lemon juice until entirely smooth.</li>
             <li>Stir the 1/3 cup of grated Parmesan cheese into the dressing mixture. Season to taste with a generous amount of cracked black pepper.</li>
-            <li>Wash, dry, and thoroughly chop the Romaine lettuce hearts, placing them into a large salad serving bowl.</li>
+            <li>Wash and dry the lettuce hearts and tear them into pieces, then put them in a large salad bowl.</li>
             <li>Drizzle the creamy Caesar dressing over the Romaine, toss thoroughly to coat the leaves, and top with large croutons and shredded Parmesan cheese right before serving.</li>
         </ol>
 
@@ -219,9 +252,9 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Wash and dry the romaine thoroughly. Water on the leaves dilutes the dressing and makes the salad limp.</li>
-            <li>Tear the leaves rather than chopping them, so the cut edges do not brown.</li>
-            <li>Add the croutons and parmesan at the very end and toss once, so they stay crisp.</li>
+            <li>Dry the leaves well. Water on them dilutes the dressing and makes the salad limp.</li>
+            <li>Make the dressing a few hours ahead if you can; the garlic mellows and it tastes rounder.</li>
+            <li>Add the croutons and the shredded parmesan at the very end and toss once, so the croutons stay crisp.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -236,9 +269,6 @@
 
         <h2>Serving suggestions</h2>
         <p>Serve it alongside a steak, a plate of pasta or a roast chicken. Add grilled shrimp or chicken to make it a main course, and pass extra parmesan at the table.</p>
-
-        <h2>Making the dressing ahead</h2>
-        <p>The dressing improves if you make it a few hours ahead, because the garlic mellows and the flavours settle. Whisk it together, cover it and refrigerate, then taste it again before using; cold dulls salt and acid, so it often needs a squeeze more lemon. If you want a sharper, more traditional flavour, mash a fillet of anchovy into the mayonnaise before adding the other ingredients. Add the grated parmesan in two stages, half in the dressing and half over the leaves, so the salad tastes of cheese at every level rather than only on top. The dressing thickens in the fridge and thins again at room temperature.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -278,5 +308,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>
