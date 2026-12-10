@@ -57,7 +57,7 @@
     "1 cup chicken broth",
     "1 onion, quartered"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Take the turkey breast out of the refrigerator 30 minutes before roasting. Preheat the oven to 325°F (165°C)."
@@ -77,26 +77,6 @@
     {
       "@type": "HowToStep",
       "text": "Rest, covered loosely, for 20 minutes before slicing. Use the pan juices for gravy."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cook to temperature, not time. Ovens and breasts vary."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do not skip the rest. It keeps the meat juicy."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Check the thickest part without touching the bone."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add lemon zest to the butter."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Brine the turkey for 8 to 12 hours first for extra juiciness."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/herb-roasted-turkey-breast.html",
@@ -104,7 +84,7 @@
   "cookTime": "PT2H",
   "totalTime": "PT2H20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -117,7 +97,7 @@
       "name": "What temperature should turkey breast be cooked to?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "165 F in the thickest part, away from the bone. Pulling it at 160 F and letting it rest delivers that temperature without drying the meat out."
+        "text": "165 F (74 C) in the thickest part, away from the bone. That is the safe minimum for poultry, so there is no lower pulling temperature to aim for; the 20-minute rest is what keeps the meat moist."
       }
     },
     {
@@ -189,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -211,23 +210,37 @@
             <span><strong>Servings:</strong> 8</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">8</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/herb-roasted-turkey-breast.webp" alt="Sliced herb roasted turkey breast on a platter garnished with rosemary and thyme" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>A whole turkey is a lot of bird for most gatherings. A bone-in breast gives you the same roast-dinner centrepiece in a fraction of the time, and it is far easier to keep juicy because there is less meat to overcook.</p>
-        <p>This one is rubbed with garlic herb butter, roasted over onion and broth, and pulled at 160 F so it carries over to a safe, moist 165 F while it rests. Four to five pounds serve eight.</p>
+        <p>This one is rubbed with garlic herb butter, roasted over onion and broth, and taken out at 165 F in the thickest part, away from the bone. Four to five pounds serve eight.</p>
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 bone-in turkey breast (4 to 5 lb), thawed</li>
-            <li>4 tbsp (1/2 stick) unsalted butter, softened</li>
-            <li>3 cloves garlic, minced</li>
-            <li>1 tbsp chopped fresh rosemary</li>
-            <li>1 tbsp chopped fresh thyme</li>
-            <li>1 tbsp chopped fresh sage</li>
-            <li>1 1/2 tsp salt</li>
-            <li>1 tsp black pepper</li>
-            <li>1 cup chicken broth</li>
-            <li>1 onion, quartered</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> bone-in turkey breast (4 to 5 lb), thawed</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tbsp" data-us="4 tbsp" data-metric="57" data-metric-unit="g">4 tbsp</span> (1/2 stick) unsalted butter, softened</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="3" data-metric-unit="g">1 tbsp</span> chopped fresh rosemary</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="2.5" data-metric-unit="g">1 tbsp</span> chopped fresh thyme</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="2.5" data-metric-unit="g">1 tbsp</span> chopped fresh sage</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="tsp" data-us="1 1/2 tsp" data-metric="9" data-metric-unit="g">1 1/2 tsp</span> salt</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> black pepper</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="240" data-metric-unit="g">1 cup</span> chicken broth</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> onion, quartered</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -237,11 +250,6 @@
             <li>Place the onion and broth in a roasting pan, set the turkey on top, skin side up.</li>
             <li>Roast for about 1 3/4 to 2 1/2 hours, until the thickest part reaches 165°F (74°C) on an instant-read thermometer. Tent with foil if the skin gets too dark.</li>
             <li>Rest, covered loosely, for 20 minutes before slicing. Use the pan juices for gravy.</li>
-            <li>Cook to temperature, not time. Ovens and breasts vary.</li>
-            <li>Do not skip the rest. It keeps the meat juicy.</li>
-            <li>Check the thickest part without touching the bone.</li>
-            <li>Add lemon zest to the butter.</li>
-            <li>Brine the turkey for 8 to 12 hours first for extra juiciness.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -252,6 +260,9 @@
             <li>Take the breast out of the refrigerator thirty minutes before roasting so it cooks evenly.</li>
             <li>Loosen the skin and rub the herb butter underneath as well as on top.</li>
             <li>Use an instant-read thermometer in the thickest part, away from the bone, and pull it at 160 F.</li>
+            <li>Cook to temperature, not time. Ovens and breasts vary.</li>
+            <li>Do not skip the rest. It keeps the meat juicy.</li>
+            <li>Check the thickest part without touching the bone.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -262,7 +273,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate sliced turkey for three days, covered, with a little broth to keep it moist. Reheat gently at 300 F covered with foil. Leftovers make excellent sandwiches, soup and pot pie, and the carcass makes a good stock.</p>
+        <p>Refrigerate sliced turkey for up to four days, covered, with a little broth to keep it moist, and reheat leftovers to 165 F. The resting juices and the pan juices make the gravy; the bones make stock. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve with mashed potatoes, sage stuffing, green bean casserole and cranberry sauce. A spoonful of the pan juices over the sliced meat is worth the effort.</p>
@@ -271,7 +282,7 @@
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>What temperature should turkey breast be cooked to?</h3>
-        <p>165 F in the thickest part, away from the bone. Pulling it at 160 F and letting it rest delivers that temperature without drying the meat out.</p>
+        <p>165 F (74 C) in the thickest part, away from the bone. That is the safe minimum for poultry, so there is no lower pulling temperature to aim for; the 20-minute rest is what keeps the meat moist.</p>
         <h3>How long does a 4 to 5 pound turkey breast take?</h3>
         <p>About two hours at 325 F, depending on the shape of the roast and whether it is bone-in. Start checking at 90 minutes with a thermometer.</p>
         <h3>Should I cover the turkey with foil?</h3>
@@ -306,5 +317,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

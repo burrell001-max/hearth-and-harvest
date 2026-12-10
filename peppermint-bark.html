@@ -51,7 +51,7 @@
     "1/2 tsp peppermint extract",
     "3/4 cup crushed candy canes (about 6 to 8 canes)"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Line a 9x13-inch baking pan with parchment paper."
@@ -71,26 +71,6 @@
     {
       "@type": "HowToStep",
       "text": "Chill for about 1 hour, until completely set. Break into pieces."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Melt the chocolate gently and avoid getting any water in it, which makes it seize."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Let the dark layer firm up before spreading the white chocolate, so the layers stay separate."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Crush candy canes in a zip bag with a rolling pin."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Reverse the layers or use milk chocolate."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add a few drops of food coloring to the white chocolate or sprinkle with sea salt."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/peppermint-bark.html",
@@ -98,7 +78,7 @@
   "cookTime": "PT5M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -183,8 +163,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -205,6 +204,20 @@
             <span><strong>Servings:</strong> about 24 pieces</span>
             <span><strong>Category:</strong> Dessert</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Pieces</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">24</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/peppermint-bark.webp" alt="Peppermint bark broken into pieces with red and white candy cane crumbs on top" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Peppermint bark is a holiday gift in edible form. A layer of semisweet chocolate sets, a layer of white chocolate goes over it, and crushed candy canes scatter across the top. It needs no oven, only a microwave or a bowl over simmering water.</p>
@@ -212,10 +225,10 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>10 oz semisweet chocolate, chopped (or chips)</li>
-            <li>10 oz white chocolate, chopped (or chips)</li>
-            <li>1/2 tsp peppermint extract</li>
-            <li>3/4 cup crushed candy canes (about 6 to 8 canes)</li>
+            <li><span class="qty" data-qty="10" data-unit-text="oz" data-us="10 oz" data-metric="285" data-metric-unit="g">10 oz</span> semisweet chocolate, chopped (or chips)</li>
+            <li><span class="qty" data-qty="10" data-unit-text="oz" data-us="10 oz" data-metric="285" data-metric-unit="g">10 oz</span> white chocolate, chopped (or chips)</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="0.5" data-metric-unit="g">1/2 tsp</span> peppermint extract</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="cup" data-us="3/4 cup" data-metric="75" data-metric-unit="g">3/4 cup</span> crushed candy canes (about 6 to 8 canes)</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -225,27 +238,23 @@
             <li>Melt the white chocolate the same way and stir in the peppermint extract.</li>
             <li>Spread the white chocolate over the dark layer and sprinkle immediately with the crushed candy canes, pressing lightly.</li>
             <li>Chill for about 1 hour, until completely set. Break into pieces.</li>
-            <li>Melt the chocolate gently and avoid getting any water in it, which makes it seize.</li>
-            <li>Let the dark layer firm up before spreading the white chocolate, so the layers stay separate.</li>
-            <li>Crush candy canes in a zip bag with a rolling pin.</li>
-            <li>Reverse the layers or use milk chocolate.</li>
-            <li>Add a few drops of food coloring to the white chocolate or sprinkle with sea salt.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Letting the dark layer set fully before adding the white chocolate keeps the two bands distinct rather than marbled. Peppermint extract is stirred into the dark chocolate as well as the white, and crushing the candy canes finely means the pieces stick to the chocolate rather than falling off.</p>
+        <p>Letting the dark layer set fully before adding the white chocolate keeps the two bands distinct rather than marbled. The peppermint extract goes into the white chocolate only, so it flavours the top layer without tinting the dark one below. Crushing the candy canes finely means the pieces stick to the tacky chocolate instead of falling off when the slab is broken.</p>
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Chop the chocolate finely so it melts evenly and quickly.</li>
+            <li>Chop the chocolate finely so that it melts evenly in short bursts.</li>
             <li>Keep every utensil completely dry. A drop of water makes melted chocolate seize into a grainy paste.</li>
             <li>Press the crushed candy into the white chocolate while it is still tacky, not fully set.</li>
+            <li>Crush the candy canes in a zip bag with a rolling pin; pieces bigger than a pea fall off the bark.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
             <li>Milk chocolate can replace the semisweet for a sweeter bark.</li>
-            <li>Peppermint extract can be swapped for a few drops of vanilla if you prefer a milder flavour.</li>
+            <li>Vanilla can replace the peppermint extract if you prefer a milder flavour.</li>
             <li>Sprinkle flaky sea salt over the top for a sweet-salty version.</li>
         </ul>
 
@@ -256,7 +265,7 @@
         <p>Serve on a holiday platter with cookies, or pack it in small bags as a gift. It is also good broken over vanilla ice cream.</p>
 
         <h2>Melting chocolate without trouble</h2>
-        <p>Chocolate is forgiving if you keep it dry and keep the heat low. Melt it in short bursts, stirring after each one, and stop while a few lumps remain; the residual heat will melt them as you stir. A glass bowl can hold heat and scorch the chocolate at the bottom, so use a ceramic or metal bowl if you have one. Work with a pan that fits your tray, and line it with parchment that overhangs on two sides so you can lift the slab out later. Score the bark lightly with a knife before it sets if you want neater pieces.</p>
+        <p>Chocolate is forgiving if you keep it dry and keep the heat low. Melt it in short bursts, stirring after each one, and stop while a few lumps remain; the residual heat melts them as you stir. A glass bowl holds heat and can scorch the chocolate at the bottom, so use ceramic or metal, and score the slab lightly with a knife before it sets if you want neater pieces.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -296,5 +305,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

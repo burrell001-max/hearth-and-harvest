@@ -57,7 +57,7 @@
     "1/2 tsp salt",
     "Whipped cream, for serving"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Preheat the oven to 425°F (220°C) and place the unbaked crust in a 9-inch pie plate."
@@ -81,34 +81,6 @@
     {
       "@type": "HowToStep",
       "text": "Cool the pie on a wire rack for at least 2 hours, then refrigerate until serving. Serve with whipped cream."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do not overbake. A slightly wobbly center sets as it cools, and overbaking causes cracks."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "If the crust edge browns too fast, cover it loosely with foil or a pie shield."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cool the pie slowly at room temperature before chilling to help prevent cracking."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Place the pie plate on a baking sheet to catch drips and make it easier to move."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Top with a pecan streusel or maple whipped cream."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use a gingersnap cookie crust for extra spice."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Bake in individual ramekins without a crust for a crustless pumpkin custard."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/classic-pumpkin-pie.html",
@@ -116,7 +88,7 @@
   "cookTime": "PT1H5M",
   "totalTime": "PT1H25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -201,8 +173,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -223,6 +214,20 @@
             <span><strong>Servings:</strong> 8</span>
             <span><strong>Category:</strong> Dessert</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">8</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/classic-pumpkin-pie.webp" alt="Classic pumpkin pie with a smooth filling and a dollop of whipped cream" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Pumpkin pie is a custard pie, and like all custards it rewards a little patience. The filling is mixed in one bowl, poured into a deep-dish crust and baked until the edges are set and the centre still moves like a soft set jelly.</p>
@@ -230,15 +235,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 unbaked 9-inch deep-dish pie crust</li>
-            <li>1 can (15 oz) pure pumpkin puree (not pumpkin pie filling)</li>
-            <li>1 can (12 fl oz) evaporated milk</li>
-            <li>3/4 cup granulated sugar</li>
-            <li>2 large eggs</li>
-            <li>1 tsp ground cinnamon</li>
-            <li>1/2 tsp ground ginger</li>
-            <li>1/4 tsp ground cloves</li>
-            <li>1/2 tsp salt</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> unbaked 9-inch deep-dish pie crust</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (15 oz) pure pumpkin puree (not pumpkin pie filling)</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (12 fl oz) evaporated milk</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="cup" data-us="3/4 cup" data-metric="150" data-metric-unit="g">3/4 cup</span> granulated sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2.5" data-metric-unit="g">1 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="ml">1/2 tsp</span> ground ginger</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="1" data-metric-unit="ml">1/4 tsp</span> ground cloves</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="g">1/2 tsp</span> salt</li>
             <li>Whipped cream, for serving</li>
         </ul>
 
@@ -250,23 +255,17 @@
             <li>Pour the filling into the crust. Bake for 15 minutes at 425°F.</li>
             <li>Reduce the oven to 350°F (175°C) and bake for 40 to 50 minutes more, until a knife inserted near the center comes out clean. The center may still jiggle slightly.</li>
             <li>Cool the pie on a wire rack for at least 2 hours, then refrigerate until serving. Serve with whipped cream.</li>
-            <li>Do not overbake. A slightly wobbly center sets as it cools, and overbaking causes cracks.</li>
-            <li>If the crust edge browns too fast, cover it loosely with foil or a pie shield.</li>
-            <li>Cool the pie slowly at room temperature before chilling to help prevent cracking.</li>
-            <li>Place the pie plate on a baking sheet to catch drips and make it easier to move.</li>
-            <li>Top with a pecan streusel or maple whipped cream.</li>
-            <li>Use a gingersnap cookie crust for extra spice.</li>
-            <li>Bake in individual ramekins without a crust for a crustless pumpkin custard.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Evaporated milk gives the filling body without the extra water of fresh milk, so it sets reliably. Pulling the pie while the centre is still slightly wobbly is the key step; carry-over heat finishes the cooking as it cools, and stopping there is what keeps the surface from cracking.</p>
+        <p>Evaporated milk gives the filling body without the extra water of fresh milk, so it sets reliably in the time the crust takes to brown. The spices are whisked into the sugar first, which keeps them from clumping in the pumpkin.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Use pure pumpkin puree, not pumpkin pie filling, which is already sweetened and spiced.</li>
-            <li>Whisk the eggs in one at a time so the filling stays smooth and does not incorporate air.</li>
-            <li>Cool the pie completely at room temperature before refrigerating, to reduce cracking.</li>
+            <li>Beat the eggs in one at a time so the filling stays smooth and does not take in air.</li>
+            <li>Cool the pie at room temperature before it goes into the refrigerator; a fast change in temperature is what cracks the surface.</li>
+            <li>Cover the crust edge with foil or a pie shield if it browns before the filling sets.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -321,5 +320,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

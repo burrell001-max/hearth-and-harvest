@@ -56,7 +56,7 @@
     "1 tsp dried Italian seasoning",
     "Salt and crushed red pepper flakes, to taste"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Pat the shrimp dry and season lightly with salt. Heat the olive oil in a large skillet over medium-high heat. Add the shrimp and cook for about 2 minutes per side, until pink and just opaque. Remove them to a plate."
@@ -76,42 +76,6 @@
     {
       "@type": "HowToStep",
       "text": "Return the shrimp and any juices to the skillet and toss to coat. Warm through for a minute, taste, adjust the seasoning, and add red pepper flakes if you like some heat. Serve hot."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Shrimp cook fast. Once they curl into a loose C shape and turn pink they are done, and a tight O shape means overcooked."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do not crowd the pan. If needed, sear the shrimp in two batches."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Keep the sauce at a gentle simmer rather than a hard boil to prevent the cream from splitting."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "If the sauce gets too thick, stir in a splash of pasta water, broth or milk."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "A squeeze of lemon just before serving brightens the richness."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add 1/4 cup dry white wine or chicken broth after the garlic and let it reduce by half before adding the cream."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use chicken breast strips in place of the shrimp."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add sliced mushrooms or roasted red peppers."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Serve over zucchini noodles for a lighter meal."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/Tuscan-garlic-shrimp.html",
@@ -119,7 +83,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT25M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -204,8 +168,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -226,6 +209,20 @@
             <span><strong>Servings:</strong> 3</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">3</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/Tuscan-garlic-shrimp.webp" alt="Creamy Tuscan shrimp in a skillet with spinach, sun-dried tomatoes and Parmesan sauce" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Creamy Tuscan shrimp is a restaurant-style dinner that comes out of one skillet in about twenty-five minutes. The shrimp are seared quickly and set aside, then a sauce of garlic, sun-dried tomatoes, cream and Parmesan is built in the same pan and finished with spinach.</p>
@@ -233,14 +230,14 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 lb large shrimp, peeled and deveined</li>
-            <li>2 tbsp olive oil</li>
-            <li>4 cloves garlic, minced</li>
-            <li>1/2 cup sun-dried tomatoes, chopped</li>
-            <li>2 cups fresh baby spinach</li>
-            <li>1 cup heavy whipping cream</li>
-            <li>1/2 cup grated Parmesan cheese</li>
-            <li>1 tsp dried Italian seasoning</li>
+            <li><span class="qty" data-qty="1" data-unit-text="lb" data-us="1 lb" data-metric="455" data-metric-unit="g">1 lb</span> large shrimp, peeled and deveined</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="27" data-metric-unit="g">2 tbsp</span> olive oil</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="55" data-metric-unit="g">1/2 cup</span> sun-dried tomatoes, chopped</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="60" data-metric-unit="g">2 cups</span> fresh baby spinach</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="240" data-metric-unit="g">1 cup</span> heavy whipping cream</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="50" data-metric-unit="g">1/2 cup</span> grated Parmesan cheese</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="2" data-metric-unit="g">1 tsp</span> dried Italian seasoning</li>
             <li>Salt and crushed red pepper flakes, to taste</li>
         </ul>
 
@@ -251,15 +248,6 @@
             <li>Pour in the cream and add the Italian seasoning. Bring to a gentle simmer and cook for about 3 minutes, until it begins to thicken slightly.</li>
             <li>Stir in the Parmesan until melted and smooth, then add the spinach and let it wilt into the sauce.</li>
             <li>Return the shrimp and any juices to the skillet and toss to coat. Warm through for a minute, taste, adjust the seasoning, and add red pepper flakes if you like some heat. Serve hot.</li>
-            <li>Shrimp cook fast. Once they curl into a loose C shape and turn pink they are done, and a tight O shape means overcooked.</li>
-            <li>Do not crowd the pan. If needed, sear the shrimp in two batches.</li>
-            <li>Keep the sauce at a gentle simmer rather than a hard boil to prevent the cream from splitting.</li>
-            <li>If the sauce gets too thick, stir in a splash of pasta water, broth or milk.</li>
-            <li>A squeeze of lemon just before serving brightens the richness.</li>
-            <li>Add 1/4 cup dry white wine or chicken broth after the garlic and let it reduce by half before adding the cream.</li>
-            <li>Use chicken breast strips in place of the shrimp.</li>
-            <li>Add sliced mushrooms or roasted red peppers.</li>
-            <li>Serve over zucchini noodles for a lighter meal.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -267,21 +255,23 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Pat the shrimp dry and season them before searing, so they brown rather than steam.</li>
-            <li>Keep the cream at a gentle simmer and stir in the Parmesan off the heat.</li>
-            <li>Wilt the spinach in the sauce at the very end, so it keeps its colour.</li>
+            <li>Pat the shrimp dry and season them before they meet the pan, so they brown rather than steam.</li>
+            <li>Sear in two batches if the skillet is small. A crowded pan drops the heat and the shrimp release water instead of colouring.</li>
+            <li>Keep the cream at a gentle simmer and stir the Parmesan in off the heat, or the sauce splits.</li>
+            <li>A quarter cup of dry white wine or broth, reduced by half after the garlic, adds depth before the cream goes in.</li>
+            <li>A squeeze of lemon at the end cuts the richness, and a splash of pasta water loosens a sauce that has gone too thick.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
-            <li>Half-and-half can replace the heavy cream for a lighter sauce, but keep the heat low so it does not split.</li>
-            <li>Chicken breast strips, scallops or firm white fish can stand in for the shrimp, adjusting the cooking time.</li>
-            <li>Kale or baby spinach both work; if using kale, add it a minute earlier so it softens.</li>
+            <li>Half-and-half can replace the heavy cream, but it splits more easily, so keep the heat low.</li>
+            <li>Chicken breast strips, scallops or firm white fish stand in for the shrimp. Cook them through first and adjust the time.</li>
+            <li>Kale can replace the spinach if you add it a minute earlier so it softens.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate for two days. Reheat gently over low heat with a splash of milk or broth, stirring until the sauce loosens. The sauce can split if reheated too quickly, so keep the heat low. Do not freeze.</p>
-
+        <p>Refrigerate for up to three days. Reheat gently with a splash of milk or broth; a hard boil will split the sauce. Do not freeze.</p>
+        
         <h2>Serving suggestions</h2>
         <p>Serve over pasta, rice, polenta or zucchini noodles, with crusty bread for the sauce. A green salad with lemon cuts through the richness.</p>
 
@@ -324,5 +314,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

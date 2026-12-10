@@ -55,7 +55,7 @@
     "1 tbsp butter or oil, for the pan",
     "Chopped cilantro, sour cream and extra salsa, for serving"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Mix the chicken with the salsa, cumin and chili powder."
@@ -71,26 +71,6 @@
     {
       "@type": "HowToStep",
       "text": "Rest for a minute, cut into wedges and serve with sour cream, salsa and cilantro."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do not overfill, or the filling will spill out."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Keep the heat at medium so the cheese melts before the tortilla burns."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Drain very wet salsa before mixing."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add black beans, corn or sautéed peppers."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Swap the chicken for sautéed mushrooms or beans."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/chicken-quesadillas.html",
@@ -98,7 +78,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -183,8 +163,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -205,6 +204,20 @@
             <span><strong>Servings:</strong> 4 quesadillas</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/chicken-quesadillas.webp" alt="Golden chicken quesadilla wedges on a board with salsa and sour cream" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Quesadillas are the answer to a fridge with leftover chicken and a short amount of patience. A flour tortilla, a layer of seasoned chicken and enough cheese to bind it all together is really all you need, and the whole thing cooks in about four minutes a side.</p>
@@ -212,13 +225,13 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 cups shredded cooked chicken</li>
-            <li>1/2 cup salsa</li>
-            <li>1/2 tsp ground cumin</li>
-            <li>1/2 tsp chili powder</li>
-            <li>4 large (10-inch) flour tortillas</li>
-            <li>1 1/2 cups shredded Monterey Jack or Mexican blend cheese</li>
-            <li>1 tbsp butter or oil, for the pan</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="480" data-metric-unit="ml">2 cups</span> shredded cooked chicken</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="120" data-metric-unit="g">1/2 cup</span> salsa</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> ground cumin</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1" data-metric-unit="g">1/2 tsp</span> chili powder</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> large (10-inch) flour tortillas</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="170" data-metric-unit="g">1 1/2 cups</span> shredded Monterey Jack or Mexican blend cheese</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="14" data-metric-unit="g">1 tbsp</span> butter or oil, for the pan</li>
             <li>Chopped cilantro, sour cream and extra salsa, for serving</li>
         </ul>
 
@@ -228,11 +241,6 @@
             <li>Sprinkle cheese over one half of each tortilla, top with a quarter of the chicken, then more cheese if you like. Fold the tortilla over.</li>
             <li>Heat a skillet over medium heat and add a little butter. Cook each quesadilla for 2 to 3 minutes per side until golden and the cheese has melted.</li>
             <li>Rest for a minute, cut into wedges and serve with sour cream, salsa and cilantro.</li>
-            <li>Do not overfill, or the filling will spill out.</li>
-            <li>Keep the heat at medium so the cheese melts before the tortilla burns.</li>
-            <li>Drain very wet salsa before mixing.</li>
-            <li>Add black beans, corn or sautéed peppers.</li>
-            <li>Swap the chicken for sautéed mushrooms or beans.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -243,12 +251,13 @@
             <li>Grate the cheese yourself. Pre-shredded cheese is coated with starch and melts less smoothly.</li>
             <li>Drain any watery salsa before mixing it into the chicken, or the tortilla will steam instead of crisp.</li>
             <li>Press the quesadilla gently with a spatula as it cooks so the layers make contact and the cheese seals.</li>
+            <li>Do not overfill, or the filling spills out when you fold the tortilla.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
             <li>Monterey Jack, cheddar, Oaxaca or a Mexican blend all melt well. Use whatever you have.</li>
-            <li>Black beans mashed lightly with the chicken stretch the filling and add substance without more meat.</li>
+            <li>Black beans mashed lightly with the chicken stretch the filling, and sautéed mushrooms can replace the chicken entirely.</li>
             <li>Corn tortillas work for a gluten-free version, though they crack more easily and are better cooked one at a time.</li>
         </ul>
 
@@ -297,5 +306,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

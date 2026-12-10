@@ -56,7 +56,7 @@
     "1 tsp toasted sesame oil",
     "Black pepper, to taste"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Heat 1 tbsp oil in a large skillet or wok over medium-high heat. Add the eggs and scramble until just set. Transfer to a plate."
@@ -76,26 +76,6 @@
     {
       "@type": "HowToStep",
       "text": "Turn off the heat, stir in the sesame oil and green onions, and season with pepper. Serve hot."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use high heat and a large pan so the rice fries rather than steams."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Break up the rice with a spatula before adding the sauce."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Have everything chopped before you start. It cooks fast."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add diced cooked chicken, ham or shrimp."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Stir in a spoonful of chili crisp or sriracha."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/egg-fried-rice.html",
@@ -103,7 +83,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -188,8 +168,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -210,6 +209,20 @@
             <span><strong>Servings:</strong> 3 servings</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">3</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/egg-fried-rice.webp" alt="Egg fried rice in a pan with peas, carrots, spring onion and a soft omelette on top" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Egg fried rice is the best use of leftover rice there is. Cold rice, a hot pan, beaten eggs and a handful of peas and carrots come together in about ten minutes, and the result is far better than anything from a takeaway container.</p>
@@ -217,14 +230,14 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 cups cooked, cold rice (about 1 cup uncooked)</li>
-            <li>3 tbsp neutral oil, divided</li>
-            <li>3 large eggs, beaten</li>
-            <li>1 cup frozen peas and carrots, thawed</li>
-            <li>2 cloves garlic, minced</li>
-            <li>3 green onions, sliced</li>
-            <li>2 to 3 tbsp soy sauce</li>
-            <li>1 tsp toasted sesame oil</li>
+            <li><span class="qty" data-qty="3" data-unit-text="cups" data-us="3 cups" data-metric="555" data-metric-unit="g">3 cups</span> cooked, cold rice (about 1 cup uncooked)</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="41" data-metric-unit="g">3 tbsp</span> neutral oil, divided</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> large eggs, beaten</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="110" data-metric-unit="g">1 cup</span> frozen peas and carrots, thawed</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> green onions, sliced</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> to 3 tbsp soy sauce</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="4.5" data-metric-unit="g">1 tsp</span> toasted sesame oil</li>
             <li>Black pepper, to taste</li>
         </ul>
 
@@ -235,11 +248,6 @@
             <li>Add the cold rice and break up any clumps. Stir-fry for 3 to 4 minutes until hot and lightly toasted.</li>
             <li>Add the soy sauce and toss to coat. Return the eggs to the pan.</li>
             <li>Turn off the heat, stir in the sesame oil and green onions, and season with pepper. Serve hot.</li>
-            <li>Use high heat and a large pan so the rice fries rather than steams.</li>
-            <li>Break up the rice with a spatula before adding the sauce.</li>
-            <li>Have everything chopped before you start. It cooks fast.</li>
-            <li>Add diced cooked chicken, ham or shrimp.</li>
-            <li>Stir in a spoonful of chili crisp or sriracha.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -250,6 +258,7 @@
             <li>Break up clumps of cold rice with wet hands or a spatula before it goes in the pan.</li>
             <li>Cook the eggs first, remove them, and add them back at the end so they stay in tender curds.</li>
             <li>Season with soy sauce around the edge of the pan rather than in the middle; it hits the hot metal and blooms.</li>
+            <li>Have everything chopped before you start. It cooks fast.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -304,5 +313,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

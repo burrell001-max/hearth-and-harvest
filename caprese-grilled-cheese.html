@@ -55,7 +55,7 @@
     "Salt and pepper",
     "Balsamic glaze, for serving (optional)"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Pat the tomato and mozzarella slices dry with paper towels and season the tomatoes lightly with salt and pepper."
@@ -75,26 +75,6 @@
     {
       "@type": "HowToStep",
       "text": "Drizzle with balsamic glaze if you like, slice and serve."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Medium-low heat lets the cheese melt before the bread burns."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Covering the pan helps the cheese melt."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Dry the tomatoes so the bread stays crisp."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add prosciutto or grilled chicken."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use mayonnaise on the outside of the bread for an extra-crisp crust."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/caprese-grilled-cheese.html",
@@ -102,7 +82,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT20M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -187,8 +167,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -209,6 +208,20 @@
             <span><strong>Servings:</strong> 4 sandwiches</span>
             <span><strong>Category:</strong> Quick Meals</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/caprese-grilled-cheese.webp" alt="Caprese grilled cheese cut in half with melted mozzarella, tomato and basil visible inside" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>A caprese grilled cheese is what happens when a summer salad meets a hot pan. Fresh mozzarella, sliced tomato and basil go between slices of sourdough, and the whole sandwich is cooked low and slow so the cheese melts before the bread scorches.</p>
@@ -216,12 +229,12 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>8 slices sourdough or ciabatta</li>
-            <li>8 oz fresh mozzarella, sliced</li>
-            <li>2 ripe tomatoes, sliced</li>
-            <li>1/4 cup fresh basil leaves</li>
-            <li>2 tbsp basil pesto (optional)</li>
-            <li>3 tbsp softened butter or olive oil</li>
+            <li><span class="qty" data-qty="8" data-unit-text="" data-us="8">8</span> slices sourdough or ciabatta</li>
+            <li><span class="qty" data-qty="8" data-unit-text="oz" data-us="8 oz" data-metric="225" data-metric-unit="g">8 oz</span> fresh mozzarella, sliced</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> ripe tomatoes, sliced</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="6.5" data-metric-unit="g">1/4 cup</span> fresh basil leaves</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="30" data-metric-unit="g">2 tbsp</span> basil pesto (optional)</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="43" data-metric-unit="g">3 tbsp</span> softened butter or olive oil</li>
             <li>Salt and pepper</li>
             <li>Balsamic glaze, for serving (optional)</li>
         </ul>
@@ -233,11 +246,6 @@
             <li>Butter the outside of each sandwich.</li>
             <li>Cook in a skillet over medium-low heat for 3 to 4 minutes per side, covered, until golden and the cheese is melted.</li>
             <li>Drizzle with balsamic glaze if you like, slice and serve.</li>
-            <li>Medium-low heat lets the cheese melt before the bread burns.</li>
-            <li>Covering the pan helps the cheese melt.</li>
-            <li>Dry the tomatoes so the bread stays crisp.</li>
-            <li>Add prosciutto or grilled chicken.</li>
-            <li>Use mayonnaise on the outside of the bread for an extra-crisp crust.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -248,6 +256,7 @@
             <li>Dry the tomato and mozzarella slices with paper towels and season the tomatoes lightly with salt.</li>
             <li>Spread a thin layer of pesto or butter on the inside of both slices to waterproof the bread a little.</li>
             <li>Cover the pan with a lid for the first few minutes so the heat reaches the cheese from above as well as below.</li>
+            <li>Use mayonnaise instead of butter on the outside of the bread for an extra-crisp crust.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -302,5 +311,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

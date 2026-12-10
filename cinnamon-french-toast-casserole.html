@@ -59,7 +59,7 @@
     "1/2 tsp ground cinnamon",
     "4 tbsp cold butter, cubed"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Butter a 9x13-inch baking dish and spread the bread cubes in it."
@@ -79,26 +79,6 @@
     {
       "@type": "HowToStep",
       "text": "Rest for 10 minutes. Serve with maple syrup, berries or powdered sugar."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Soak the bread long enough, ideally overnight, so the center is not dry."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cover with foil if the top browns too fast."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Let it rest before cutting to allow it to set."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Fold in blueberries or chopped pecans."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add a layer of cream cheese for a stuffed version."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/cinnamon-french-toast-casserole.html",
@@ -106,7 +86,7 @@
   "cookTime": "PT50M",
   "totalTime": "PT1H5M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -191,8 +171,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -213,6 +212,20 @@
             <span><strong>Servings:</strong> 10</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">10</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/cinnamon-french-toast-casserole.webp" alt="Baked French toast casserole with a crumb topping and a dusting of powdered sugar" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>French toast casserole is the answer to feeding a table of people without standing at the stove flipping slices while everyone else eats. Cubes of brioche soak overnight in a cinnamon custard, a brown sugar crumble goes over the top, and the whole dish bakes into something between bread pudding and French toast.</p>
@@ -220,18 +233,18 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>8 cups cubed day-old bread, about 1 lb (brioche, challah or French bread)</li>
-            <li>6 large eggs</li>
-            <li>1 1/2 cups whole milk</li>
-            <li>1/2 cup heavy cream</li>
-            <li>1/2 cup packed brown sugar</li>
-            <li>2 tsp vanilla extract</li>
-            <li>1 1/2 tsp ground cinnamon</li>
-            <li>1/4 tsp salt</li>
-            <li>1/3 cup packed brown sugar</li>
-            <li>1/3 cup all-purpose flour</li>
-            <li>1/2 tsp ground cinnamon</li>
-            <li>4 tbsp cold butter, cubed</li>
+            <li><span class="qty" data-qty="8" data-unit-text="cups" data-us="8 cups" data-metric="480" data-metric-unit="g">8 cups</span> cubed day-old bread, about 1 lb (brioche, challah or French bread)</li>
+            <li><span class="qty" data-qty="6" data-unit-text="" data-us="6">6</span> large eggs</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="cups" data-us="1 1/2 cups" data-metric="360" data-metric-unit="g">1 1/2 cups</span> whole milk</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="120" data-metric-unit="g">1/2 cup</span> heavy cream</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="110" data-metric-unit="g">1/2 cup</span> packed brown sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="10" data-metric-unit="ml">2 tsp</span> vanilla extract</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="tsp" data-us="1 1/2 tsp" data-metric="4" data-metric-unit="g">1 1/2 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="1.5" data-metric-unit="g">1/4 tsp</span> salt</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="73" data-metric-unit="g">1/3 cup</span> packed brown sugar</li>
+            <li><span class="qty" data-qty="0.333333" data-unit-text="cup" data-us="1/3 cup" data-metric="40" data-metric-unit="g">1/3 cup</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="1.5" data-metric-unit="g">1/2 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tbsp" data-us="4 tbsp" data-metric="57" data-metric-unit="g">4 tbsp</span> cold butter, cubed</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -241,28 +254,24 @@
             <li>Preheat the oven to 350°F (175°C). Mix the topping ingredients with your fingers until crumbly and scatter over the top.</li>
             <li>Bake uncovered for 45 to 50 minutes, until golden and set in the center. A thermometer should read 160°F (71°C).</li>
             <li>Rest for 10 minutes. Serve with maple syrup, berries or powdered sugar.</li>
-            <li>Soak the bread long enough, ideally overnight, so the center is not dry.</li>
-            <li>Cover with foil if the top browns too fast.</li>
-            <li>Let it rest before cutting to allow it to set.</li>
-            <li>Fold in blueberries or chopped pecans.</li>
-            <li>Add a layer of cream cheese for a stuffed version.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Day-old bread is essential. Fresh brioche absorbs the custard too quickly and collapses; bread that has dried for a day keeps its structure and lets the custard set around it. The overnight soak ensures the centre is custardy rather than dry, and the crumb topping gives the surface something to crisp.</p>
+        <p>Day-old bread is essential. Fresh brioche absorbs the custard too quickly and collapses; bread that has dried for a day keeps its structure and lets the custard set around it. The overnight soak ensures the centre is custardy rather than dry, and the crumb topping gives the surface something to crisp. The custard is done at 160°F (71°C), the <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">safe minimum for egg dishes</a>; a knife in the centre should come out clean.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Cut the bread into cubes of about an inch so the custard penetrates evenly.</li>
-            <li>Pour the custard over the bread and press gently with a spatula so every cube is damp, then cover and refrigerate overnight.</li>
-            <li>Cover with foil for the first half of baking, then uncover so the topping browns without the centre drying.</li>
+            <li>Press the cubes down into the custard so every one is damp, then cover and refrigerate overnight.</li>
+            <li>Tent with foil if the topping browns before the centre sets.</li>
+            <li>Let it rest for 10 minutes before cutting so the custard firms up.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
             <li>Challah, French bread or a sturdy white loaf can replace brioche. Avoid soft sandwich bread.</li>
             <li>Whole milk can replace the cream, giving a lighter custard that needs a few extra minutes to set.</li>
-            <li>Fold in blueberries, chopped pecans or a layer of cream cheese before the overnight soak.</li>
+            <li>Fold in blueberries or chopped pecans before the overnight soak, or add a layer of cream cheese for a stuffed version.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
@@ -310,5 +319,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

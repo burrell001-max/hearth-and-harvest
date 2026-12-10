@@ -56,7 +56,7 @@
     "1/2 cup shredded cheddar cheese",
     "Cooking spray or butter, for the pan"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Preheat the oven to 350°F (175°C) and grease a 12-cup muffin tin well."
@@ -76,26 +76,6 @@
     {
       "@type": "HowToStep",
       "text": "Bake for 20 to 22 minutes, until set in the center and lightly golden. Cool for a few minutes, then run a knife around the edges to release."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Grease the pan generously, or use silicone liners."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do not overfill, since the eggs puff while baking."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Pre-cook raw sausage or bacon before adding."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add diced ham or cooked bacon."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use salsa and pepper Jack for a Southwest flavor."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/veggie-egg-muffin-cups.html",
@@ -103,7 +83,7 @@
   "cookTime": "PT22M",
   "totalTime": "PT37M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -188,8 +168,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -210,6 +209,20 @@
             <span><strong>Servings:</strong> 12 muffin cups</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Cups</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">12</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/veggie-egg-muffin-cups.webp" alt="Veggie egg muffin cups in a muffin tin with spinach, pepper and cheddar" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Egg muffin cups are a batch-cooking breakfast that solves the weekday morning problem. Eggs, milk, chopped vegetables and cheddar are whisked together, poured into a muffin tin and baked into portable portions that reheat in under a minute.</p>
@@ -217,14 +230,14 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>8 large eggs</li>
-            <li>1/4 cup milk</li>
-            <li>1/2 tsp salt</li>
-            <li>1/4 tsp black pepper</li>
-            <li>1 cup chopped fresh spinach</li>
-            <li>1/2 cup diced bell pepper</li>
-            <li>1/4 cup sliced green onion</li>
-            <li>1/2 cup shredded cheddar cheese</li>
+            <li><span class="qty" data-qty="8" data-unit-text="" data-us="8">8</span> large eggs</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="60" data-metric-unit="g">1/4 cup</span> milk</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="g">1/2 tsp</span> salt</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="0.5" data-metric-unit="g">1/4 tsp</span> black pepper</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="30" data-metric-unit="g">1 cup</span> chopped fresh spinach</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="75" data-metric-unit="g">1/2 cup</span> diced bell pepper</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="40" data-metric-unit="g">1/4 cup</span> sliced green onion</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="57" data-metric-unit="g">1/2 cup</span> shredded cheddar cheese</li>
             <li>Cooking spray or butter, for the pan</li>
         </ul>
 
@@ -235,11 +248,6 @@
             <li>Divide the spinach, bell pepper, green onion and cheese among the cups.</li>
             <li>Pour the egg mixture over the vegetables, filling each cup about three-quarters full.</li>
             <li>Bake for 20 to 22 minutes, until set in the center and lightly golden. Cool for a few minutes, then run a knife around the edges to release.</li>
-            <li>Grease the pan generously, or use silicone liners.</li>
-            <li>Do not overfill, since the eggs puff while baking.</li>
-            <li>Pre-cook raw sausage or bacon before adding.</li>
-            <li>Add diced ham or cooked bacon.</li>
-            <li>Use salsa and pepper Jack for a Southwest flavor.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -248,8 +256,9 @@
         <h2>Tips for success</h2>
         <ul>
             <li>Grease the muffin tin well, including the rims, or use silicone liners for the cleanest release.</li>
-            <li>Fill each cup about three quarters full; the eggs puff up as they bake and then settle.</li>
             <li>Let the cups cool for five minutes before lifting them out, so they hold together.</li>
+            <li>Pre-cook raw sausage or bacon before adding it; the oven time is only enough for the eggs.</li>
+            <li>Pour the egg mixture from a measuring cup so every cup fills to the same level.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -260,13 +269,13 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate in a sealed container for four days. Reheat one or two cups in the microwave for thirty to forty-five seconds. Freeze for up to two months, wrapped individually, and reheat from frozen for about ninety seconds.</p>
+        <p>Refrigerate in a sealed container for three to four days. Reheat one or two cups in the microwave for thirty to forty-five seconds, until steaming. Freeze for up to two months, wrapped individually, and reheat from frozen for about ninety seconds. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve two or three cups with toast and fruit for a full breakfast, or pack them cold for a snack. They also work as a light lunch with a green salad.</p>
 
         <h2>Pan, portions and leftovers</h2>
-        <p>A standard twelve-cup tin works, but silicone liners make the cups far easier to lift out and save you scrubbing. Fill any unused cups halfway with water before the tin goes in the oven, which keeps the pan from warping and stops the empty cups from scorching. Do not overfill: the egg mixture puffs up as it bakes and settles as it cools, so three quarters full is right. If you add wet vegetables such as zucchini, grate and squeeze them dry first. Cooled cups lift out cleanly after five minutes, and they freeze well wrapped individually.</p>
+        <p>Fill any unused cups halfway with water before the tin goes in the oven, which keeps the pan from warping and stops the empty cups from scorching. If you add wet vegetables such as zucchini, grate and squeeze them dry first.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
@@ -306,5 +315,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

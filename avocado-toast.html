@@ -55,7 +55,7 @@
     "Handful of microgreens",
     "Drizzle of extra virgin olive oil"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Toast the sourdough slices until golden and crisp all the way through."
@@ -75,42 +75,6 @@
     {
       "@type": "HowToStep",
       "text": "Finish with a light drizzle of olive oil and serve immediately."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Season the avocado well. Salt makes a big difference to flavor."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Toast the bread until it is properly crisp, and spread the avocado while the toast is still warm."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Rubbing a cut garlic clove over the hot toast gives a milder garlic flavor than mincing it into the avocado."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Mash just before serving for the best color and texture."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Top with a soft-boiled or fried egg for a heartier meal."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add sliced cherry tomatoes, thinly sliced radish or cucumber."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Crumble feta or goat cheese on top."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use everything bagel seasoning in place of the chili flakes."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add a squeeze of hot sauce or a pinch of smoked paprika."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/avocado-toast.html",
@@ -118,7 +82,7 @@
   "cookTime": "PT5M",
   "totalTime": "PT15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -203,8 +167,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -225,6 +208,20 @@
             <span><strong>Servings:</strong> 2</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">2</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/avocado-toast.webp" alt="Smashed avocado on toasted sourdough with chili flakes, olive oil and microgreens" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Avocado toast lives or dies on two things: bread that is properly toasted and avocado that is seasoned like a vegetable rather than a garnish. This version keeps it simple, with lemon for brightness, a little garlic and a pinch of chili flakes over the top.</p>
@@ -232,12 +229,12 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 thick slices artisanal sourdough bread</li>
-            <li>1 ripe avocado</li>
-            <li>1 tbsp fresh lemon juice</li>
-            <li>1 small clove garlic, minced (optional)</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> thick slices artisanal sourdough bread</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> ripe avocado</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="11.5" data-metric-unit="g">1 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> small clove garlic, minced (optional)</li>
             <li>Salt and pepper, to taste</li>
-            <li>1/4 tsp red chili flakes</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="tsp" data-us="1/4 tsp" data-metric="1" data-metric-unit="ml">1/4 tsp</span> red chili flakes</li>
             <li>Handful of microgreens</li>
             <li>Drizzle of extra virgin olive oil</li>
         </ul>
@@ -249,15 +246,6 @@
             <li>Spread the avocado generously over the warm toast, right to the edges.</li>
             <li>Sprinkle with chili flakes and top with a handful of microgreens.</li>
             <li>Finish with a light drizzle of olive oil and serve immediately.</li>
-            <li>Season the avocado well. Salt makes a big difference to flavor.</li>
-            <li>Toast the bread until it is properly crisp, and spread the avocado while the toast is still warm.</li>
-            <li>Rubbing a cut garlic clove over the hot toast gives a milder garlic flavor than mincing it into the avocado.</li>
-            <li>Mash just before serving for the best color and texture.</li>
-            <li>Top with a soft-boiled or fried egg for a heartier meal.</li>
-            <li>Add sliced cherry tomatoes, thinly sliced radish or cucumber.</li>
-            <li>Crumble feta or goat cheese on top.</li>
-            <li>Use everything bagel seasoning in place of the chili flakes.</li>
-            <li>Add a squeeze of hot sauce or a pinch of smoked paprika.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -265,16 +253,18 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Choose an avocado that gives slightly when you press the stem end. Rock-hard fruit will taste grassy and firm even after mashing.</li>
-            <li>Salt the avocado more than feels reasonable, then taste. Cold, fatty spreads need a lot of seasoning before they come alive.</li>
-            <li>Add the lemon juice at the last moment. Acid keeps the avocado green, and the colour fades quickly once it is exposed to air.</li>
+            <li>Choose an avocado that gives slightly at the stem end. Rock-hard fruit tastes grassy even after mashing.</li>
+            <li>Salt the avocado more than feels reasonable, then taste. Cold, fatty spreads need a lot of seasoning.</li>
+            <li>Add the lemon juice last and mash just before serving, because the flesh browns quickly once it meets air.</li>
+            <li>Rubbing a cut garlic clove over the hot toast gives a milder flavour than raw garlic in the mash.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
         <ul>
-            <li>Any firm, well-crusted loaf works: country sourdough, ciabatta or a seeded rye. Soft sandwich bread tends to collapse.</li>
-            <li>No microgreens? Use thinly sliced radish, watercress or a few torn basil leaves for the fresh element on top.</li>
+            <li>Any firm, well-crusted loaf works: country sourdough, ciabatta or a seeded rye. Soft sandwich bread collapses under the topping.</li>
+            <li>No microgreens? Use thinly sliced radish, watercress or a few torn basil leaves.</li>
             <li>Greek yogurt stirred into the avocado makes a lighter, tangier spread and stretches one avocado across three slices.</li>
+            <li>Everything bagel seasoning can replace the chili flakes.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
@@ -322,5 +312,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

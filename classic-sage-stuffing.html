@@ -58,7 +58,7 @@
     "2 large eggs, beaten",
     "Salt and black pepper, to taste"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Dry the bread: spread the cubes on baking sheets and bake at 275°F for 30 to 40 minutes, or leave them out overnight, until dry but not browned."
@@ -82,34 +82,6 @@
     {
       "@type": "HowToStep",
       "text": "Spread in the dish, cover with foil and bake for 25 minutes. Remove the foil and bake 20 to 25 minutes more, until golden on top and 165°F (74°C) in the center."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Dry the bread properly. It is the difference between fluffy and soggy."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add the broth gradually and stop when the bread is evenly moist."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cover with foil first so it cooks through, then uncover to crisp the top."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Taste the vegetable mixture before combining and adjust the salt."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add 1 lb cooked crumbled breakfast sausage."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Stir in 1 cup chopped sautéed mushrooms or tart apple."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add 1/2 cup dried cranberries and chopped pecans."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/classic-sage-stuffing.html",
@@ -117,7 +89,7 @@
   "cookTime": "PT50M",
   "totalTime": "PT1H15M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -202,8 +174,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -224,6 +215,20 @@
             <span><strong>Servings:</strong> 10</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">10</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/classic-sage-stuffing.webp" alt="Baked sage stuffing in a casserole dish with a golden crisp top and fresh herbs" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Stuffing is the side dish people argue about, and the arguments are usually about moisture. Too dry and it crumbles; too wet and it turns into bread pudding. The target is a savoury, herb-flecked bake that holds together on a fork but still has crisp edges.</p>
@@ -231,16 +236,16 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 loaf (about 14 to 16 oz) sturdy white or country bread, cut into 3/4-inch cubes (about 10 cups)</li>
-            <li>1/2 cup (1 stick) unsalted butter, plus more for the dish</li>
-            <li>2 cups chopped yellow onion</li>
-            <li>1 cup chopped celery</li>
-            <li>3 cloves garlic, minced</li>
-            <li>1 tbsp chopped fresh sage (or 1 tsp dried)</li>
-            <li>1 tbsp fresh thyme leaves (or 1 tsp dried)</li>
-            <li>2 tbsp chopped fresh parsley</li>
-            <li>1 1/2 to 2 cups low-sodium chicken or vegetable broth</li>
-            <li>2 large eggs, beaten</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> loaf (about 14 to 16 oz) sturdy white or country bread, cut into 3/4-inch cubes (about 10 cups)</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="115" data-metric-unit="g">1/2 cup</span> (1 stick) unsalted butter, plus more for the dish</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="320" data-metric-unit="g">2 cups</span> chopped yellow onion</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="120" data-metric-unit="g">1 cup</span> chopped celery</li>
+            <li><span class="qty" data-qty="3" data-unit-text="" data-us="3">3</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="2.5" data-metric-unit="g">1 tbsp</span> chopped fresh sage (or 1 tsp dried)</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="2.5" data-metric-unit="g">1 tbsp</span> fresh thyme leaves (or 1 tsp dried)</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="7.5" data-metric-unit="g">2 tbsp</span> chopped fresh parsley</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="" data-us="1 1/2">1 1/2</span> to 2 cups low-sodium chicken or vegetable broth</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs, beaten</li>
             <li>Salt and black pepper, to taste</li>
         </ul>
 
@@ -252,23 +257,17 @@
             <li>In a large bowl, combine the bread, the vegetable mixture and the parsley. Season with salt and pepper.</li>
             <li>Whisk 1 1/2 cups of the broth with the eggs and pour over the bread. Toss gently, adding more broth until the bread is moist but not swimming.</li>
             <li>Spread in the dish, cover with foil and bake for 25 minutes. Remove the foil and bake 20 to 25 minutes more, until golden on top and 165°F (74°C) in the center.</li>
-            <li>Dry the bread properly. It is the difference between fluffy and soggy.</li>
-            <li>Add the broth gradually and stop when the bread is evenly moist.</li>
-            <li>Cover with foil first so it cooks through, then uncover to crisp the top.</li>
-            <li>Taste the vegetable mixture before combining and adjust the salt.</li>
-            <li>Add 1 lb cooked crumbled breakfast sausage.</li>
-            <li>Stir in 1 cup chopped sautéed mushrooms or tart apple.</li>
-            <li>Add 1/2 cup dried cranberries and chopped pecans.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Drying the bread first is the most important step. Cubes that are dry on the surface absorb broth without collapsing, so the stuffing stays fluffy. Adding the broth gradually and stopping when the bread is evenly damp, not wet, keeps the texture right.</p>
+        <p>Drying the bread first is the most important step. Cubes that are dry on the surface absorb broth without collapsing, so the stuffing stays fluffy rather than turning to porridge.</p>
 
         <h2>Tips for success</h2>
         <ul>
             <li>Dry the bread cubes in a low oven for half an hour, or leave them out overnight.</li>
             <li>Cook the onion and celery until soft and slightly golden before mixing them in; raw vegetables release water in the oven.</li>
             <li>Cover with foil for the first half of baking, then uncover so the top crisps.</li>
+            <li>Taste the vegetable mixture before combining and adjust the salt.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -279,7 +278,7 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Refrigerate leftovers covered for three days. Reheat covered at 350 F for twenty minutes with a splash of broth to stop it drying out. Assemble the unbaked stuffing a day ahead and refrigerate; add ten minutes to the baking time.</p>
+        <p>Refrigerate leftovers covered for up to four days and reheat them to 165 F. A covered dish at 350 F for twenty minutes, with a splash of broth so it does not dry out, does that. Assemble the unbaked stuffing a day ahead and refrigerate; add ten minutes to the baking time. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve it with roast turkey, roast chicken or a Sunday pork roast, and spoon over a little gravy. It also works as a vegetarian main if you add mushrooms and a handful of chopped nuts.</p>
@@ -323,5 +322,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

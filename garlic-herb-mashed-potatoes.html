@@ -55,7 +55,7 @@
     "2 tbsp chopped fresh chives or parsley",
     "Black pepper, to taste"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Put the potatoes in a large pot, cover with cold water by an inch and add 1 tablespoon of salt. Bring to a boil, then simmer for 15 to 20 minutes until a fork slides in easily."
@@ -75,34 +75,6 @@
     {
       "@type": "HowToStep",
       "text": "Fold in the herbs, season with salt and pepper, and serve hot with an extra pat of butter on top."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cut the potatoes into even pieces so they cook at the same rate."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Start in cold water so the potatoes cook evenly."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Never use a blender or food processor. Overworking releases starch and makes the potatoes gluey."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add the liquid a little at a time, since potatoes vary in how much they absorb."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Stir in 1/2 cup grated Parmesan or sharp cheddar."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Roast the garlic instead of sautéing it for a sweeter, milder flavor."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Swap the sour cream for cream cheese for extra richness."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/garlic-herb-mashed-potatoes.html",
@@ -110,7 +82,7 @@
   "cookTime": "PT25M",
   "totalTime": "PT40M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -195,8 +167,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -217,6 +208,20 @@
             <span><strong>Servings:</strong> 8</span>
             <span><strong>Category:</strong> Dinner</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">8</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/garlic-herb-mashed-potatoes.webp" alt="Creamy mashed potatoes in a bowl topped with butter, chives and black pepper" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Mashed potatoes are simple, but the details matter. Yukon Gold potatoes give a buttery, creamy result without the heaviness of russets, and warming the milk before it goes in keeps the potatoes from seizing.</p>
@@ -224,13 +229,13 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 lb Yukon Gold potatoes, peeled and cut into 1 1/2-inch chunks</li>
-            <li>1 tbsp salt, for the cooking water, plus more to taste</li>
-            <li>4 tbsp (1/2 stick) unsalted butter</li>
-            <li>4 cloves garlic, minced</li>
-            <li>1/2 to 3/4 cup whole milk or half-and-half, warmed</li>
-            <li>1/4 cup sour cream (optional)</li>
-            <li>2 tbsp chopped fresh chives or parsley</li>
+            <li><span class="qty" data-qty="3" data-unit-text="lb" data-us="3 lb" data-metric="1360" data-metric-unit="g">3 lb</span> Yukon Gold potatoes, peeled and cut into 1 1/2-inch chunks</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="18" data-metric-unit="g">1 tbsp</span> salt, for the cooking water, plus more to taste</li>
+            <li><span class="qty" data-qty="4" data-unit-text="tbsp" data-us="4 tbsp" data-metric="57" data-metric-unit="g">4 tbsp</span> (1/2 stick) unsalted butter</li>
+            <li><span class="qty" data-qty="4" data-unit-text="" data-us="4">4</span> cloves garlic, minced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="" data-us="1/2">1/2</span> to 3/4 cup whole milk or half-and-half, warmed</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="60" data-metric-unit="g">1/4 cup</span> sour cream (optional)</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="7.5" data-metric-unit="g">2 tbsp</span> chopped fresh chives or parsley</li>
             <li>Black pepper, to taste</li>
         </ul>
 
@@ -241,13 +246,6 @@
             <li>Drain the potatoes well and return them to the hot pot for 1 minute to steam off excess moisture.</li>
             <li>Mash with a potato masher or ricer. Add the warm butter mixture gradually until you reach the texture you like, then stir in the sour cream if using.</li>
             <li>Fold in the herbs, season with salt and pepper, and serve hot with an extra pat of butter on top.</li>
-            <li>Cut the potatoes into even pieces so they cook at the same rate.</li>
-            <li>Start in cold water so the potatoes cook evenly.</li>
-            <li>Never use a blender or food processor. Overworking releases starch and makes the potatoes gluey.</li>
-            <li>Add the liquid a little at a time, since potatoes vary in how much they absorb.</li>
-            <li>Stir in 1/2 cup grated Parmesan or sharp cheddar.</li>
-            <li>Roast the garlic instead of sautéing it for a sweeter, milder flavor.</li>
-            <li>Swap the sour cream for cream cheese for extra richness.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -258,6 +256,7 @@
             <li>Cut the potatoes into even chunks so they finish cooking at the same time.</li>
             <li>Drain them well and let them steam dry for a minute before mashing, so excess water does not dilute the butter.</li>
             <li>Add the warm milk gradually, since potatoes absorb different amounts depending on the variety and the season.</li>
+            <li>Stir in 1/2 cup grated Parmesan or sharp cheddar at the end, off the heat, if you want a richer mash.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -265,6 +264,7 @@
             <li>Russet potatoes give a lighter, fluffier mash; Yukon Gold gives a richer, creamier one.</li>
             <li>Half-and-half or whole milk both work. Skim milk makes a thinner mash.</li>
             <li>For a dairy-free version, use olive oil and a dairy-free milk, and skip the sour cream.</li>
+            <li>Roast the garlic instead of sautéing it for a sweeter, milder flavour.</li>
         </ul>
 
         <h2>Storage and make-ahead</h2>
@@ -312,5 +312,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     "1 tsp vanilla extract",
     "Maple syrup and berries, to serve"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Heat the waffle iron. Whisk the flour, sugar, baking powder, baking soda and salt together in a large bowl."
@@ -74,10 +74,6 @@
     {
       "@type": "HowToStep",
       "text": "Pour about 3/4 cup of batter onto the hot iron, spreading it lightly towards the corners, and cook for 4 to 5 minutes, until the steam slows and the lid lifts away cleanly."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Keep finished waffles on a rack in a 200°F (95°C) oven rather than stacking them, so the outsides stay crisp while the rest cook."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/buttermilk-waffles.html",
@@ -85,7 +81,7 @@
   "cookTime": "PT20M",
   "totalTime": "PT30M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -106,7 +102,7 @@
       "name": "Can I use milk instead of buttermilk?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Stir a tablespoon of lemon juice or vinegar into each cup of milk and leave it for ten minutes, which gives the same acidity."
+        "text": "Yes. Stir 2 tbsp of lemon juice or white vinegar into 2 cups of milk and leave it for 10 minutes, which gives the same acidity."
       }
     },
     {
@@ -170,8 +166,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -192,6 +207,20 @@
             <span><strong>Servings:</strong> 4</span>
             <span><strong>Category:</strong> Breakfast</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">4</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/buttermilk-waffles.webp" alt="A stack of golden buttermilk waffles with melting butter, maple syrup, strawberries and a fork on a white plate" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Waffles are not just pancakes cooked in a different machine. A good waffle is crisp on the outside with a light, almost airy interior, and the deep pockets are there to hold butter and syrup rather than to look decorative.</p>
@@ -199,15 +228,15 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>2 cups all-purpose flour</li>
-            <li>2 tbsp granulated sugar</li>
-            <li>2 tsp baking powder</li>
-            <li>1/2 tsp baking soda</li>
-            <li>3/4 tsp kosher salt</li>
-            <li>2 cups buttermilk</li>
-            <li>2 large eggs, separated</li>
-            <li>6 tbsp unsalted butter, melted and cooled</li>
-            <li>1 tsp vanilla extract</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="240" data-metric-unit="g">2 cups</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tbsp" data-us="2 tbsp" data-metric="25" data-metric-unit="g">2 tbsp</span> granulated sugar</li>
+            <li><span class="qty" data-qty="2" data-unit-text="tsp" data-us="2 tsp" data-metric="8" data-metric-unit="g">2 tsp</span> baking powder</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="2" data-metric-unit="g">1/2 tsp</span> baking soda</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="tsp" data-us="3/4 tsp" data-metric="4.5" data-metric-unit="g">3/4 tsp</span> kosher salt</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="490" data-metric-unit="g">2 cups</span> buttermilk</li>
+            <li><span class="qty" data-qty="2" data-unit-text="" data-us="2">2</span> large eggs, separated</li>
+            <li><span class="qty" data-qty="6" data-unit-text="tbsp" data-us="6 tbsp" data-metric="85" data-metric-unit="g">6 tbsp</span> unsalted butter, melted and cooled</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> vanilla extract</li>
             <li>Maple syrup and berries, to serve</li>
         </ul>
 
@@ -217,7 +246,6 @@
             <li>Whisk the buttermilk, egg yolks, melted butter and vanilla in a jug. Pour into the dry ingredients and stir until just combined; the batter should be thick and lumpy, and a few dry patches are fine.</li>
             <li>Beat the egg whites to soft peaks, either with a hand mixer or a balloon whisk, then fold them into the batter in two additions. Stop folding as soon as no white streaks remain.</li>
             <li>Pour about 3/4 cup of batter onto the hot iron, spreading it lightly towards the corners, and cook for 4 to 5 minutes, until the steam slows and the lid lifts away cleanly.</li>
-            <li>Keep finished waffles on a rack in a 200°F (95°C) oven rather than stacking them, so the outsides stay crisp while the rest cook.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -234,7 +262,7 @@
 
         <h2>Substitutions that work</h2>
         <ul>
-            <li>No buttermilk? Use milk with a tablespoon of lemon juice per cup, rested for ten minutes.</li>
+            <li>No buttermilk? Stir 2 tbsp of lemon juice or white vinegar into 2 cups of milk and leave it for 10 minutes, which makes the 2 cups the recipe needs.</li>
             <li>Whole wheat pastry flour can replace half the all-purpose flour without making them heavy.</li>
             <li>Melted coconut oil works in place of butter, though the flavour will be different.</li>
             <li>Add a teaspoon of cinnamon and a handful of chopped pecans for a variation that needs no other changes.</li>
@@ -252,7 +280,7 @@
         <h3>Why are my waffles soft instead of crisp?</h3>
         <p>Usually an iron that is not hot enough, or waffles stacked while hot. Heat the iron fully, cook until the steam slows, and hold finished waffles on a rack in a warm oven.</p>
         <h3>Can I use milk instead of buttermilk?</h3>
-        <p>Yes. Stir a tablespoon of lemon juice or vinegar into each cup of milk and leave it for ten minutes, which gives the same acidity.</p>
+        <p>Yes. Stir 2 tbsp of lemon juice or white vinegar into 2 cups of milk and leave it for 10 minutes, which gives the same acidity.</p>
         <h3>Can I freeze waffles?</h3>
         <p>Yes, and they reheat better than most breakfast foods. Freeze in a single layer, then bag them; toast straight from frozen until crisp.</p>
         </div>
@@ -285,5 +313,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

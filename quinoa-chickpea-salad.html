@@ -61,7 +61,7 @@
     "1/2 tsp salt",
     "Black pepper, to taste"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Combine the quinoa and water in a saucepan. Bring to a boil, cover, reduce the heat and simmer for 15 minutes. Remove from the heat and let stand covered for 5 minutes, then fluff with a fork and cool."
@@ -77,26 +77,6 @@
     {
       "@type": "HowToStep",
       "text": "Pour over the dressing and toss. Fold in the feta. Taste and adjust the seasoning."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cool the quinoa before mixing so the vegetables stay crisp."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Dress the salad shortly before serving, or add extra lemon juice if it sits overnight."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Salt generously. Grains need seasoning."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add avocado, olives or roasted red peppers."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Swap the parsley for mint or dill."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/quinoa-chickpea-salad.html",
@@ -104,7 +84,7 @@
   "cookTime": "PT15M",
   "totalTime": "PT30M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -117,7 +97,7 @@
       "name": "Can I make this salad ahead of time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, it is ideal for meal prep. Keep it covered in the refrigerator for up to four days and add the feta and herbs at serving time."
+        "text": "Yes, it is ideal for meal prep. Keep it covered in the refrigerator for up to four days and fold the feta in just before serving."
       }
     },
     {
@@ -189,8 +169,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -211,6 +210,20 @@
             <span><strong>Servings:</strong> 6</span>
             <span><strong>Category:</strong> Healthy</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Servings</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">6</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/quinoa-chickpea-salad.webp" alt="Lemony quinoa chickpea salad with cucumber, tomatoes, parsley and crumbled feta" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Quinoa and chickpeas make a salad that actually fills you up. The quinoa is cooked, cooled and tossed with cucumber, tomatoes, red onion and parsley in a sharp lemon and dijon dressing, with feta crumbled through for salt and creaminess.</p>
@@ -218,19 +231,19 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>1 cup quinoa, rinsed</li>
-            <li>2 cups water</li>
-            <li>1 can (15 oz) chickpeas, drained and rinsed</li>
-            <li>1 large cucumber, diced</li>
-            <li>1 cup cherry tomatoes, halved</li>
-            <li>1/2 red onion, finely diced</li>
-            <li>1/2 cup chopped fresh parsley</li>
-            <li>1/2 cup crumbled feta (optional)</li>
-            <li>1/4 cup olive oil</li>
-            <li>3 tbsp fresh lemon juice</li>
-            <li>1 clove garlic, minced</li>
-            <li>1 tsp Dijon mustard</li>
-            <li>1/2 tsp salt</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="170" data-metric-unit="g">1 cup</span> quinoa, rinsed</li>
+            <li><span class="qty" data-qty="2" data-unit-text="cups" data-us="2 cups" data-metric="480" data-metric-unit="g">2 cups</span> water</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> can (15 oz) chickpeas, drained and rinsed</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large cucumber, diced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="cup" data-us="1 cup" data-metric="150" data-metric-unit="g">1 cup</span> cherry tomatoes, halved</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="" data-us="1/2">1/2</span> red onion, finely diced</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="30" data-metric-unit="g">1/2 cup</span> chopped fresh parsley</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="75" data-metric-unit="g">1/2 cup</span> crumbled feta (optional)</li>
+            <li><span class="qty" data-qty="0.25" data-unit-text="cup" data-us="1/4 cup" data-metric="55" data-metric-unit="g">1/4 cup</span> olive oil</li>
+            <li><span class="qty" data-qty="3" data-unit-text="tbsp" data-us="3 tbsp" data-metric="34" data-metric-unit="g">3 tbsp</span> fresh lemon juice</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> clove garlic, minced</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> Dijon mustard</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="g">1/2 tsp</span> salt</li>
             <li>Black pepper, to taste</li>
         </ul>
 
@@ -240,11 +253,6 @@
             <li>Whisk the dressing ingredients together in a small bowl.</li>
             <li>In a large bowl, combine the cooled quinoa, chickpeas, cucumber, tomatoes, onion and parsley.</li>
             <li>Pour over the dressing and toss. Fold in the feta. Taste and adjust the seasoning.</li>
-            <li>Cool the quinoa before mixing so the vegetables stay crisp.</li>
-            <li>Dress the salad shortly before serving, or add extra lemon juice if it sits overnight.</li>
-            <li>Salt generously. Grains need seasoning.</li>
-            <li>Add avocado, olives or roasted red peppers.</li>
-            <li>Swap the parsley for mint or dill.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
@@ -252,9 +260,10 @@
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Rinse the quinoa well before cooking to remove the bitter coating on the seeds.</li>
-            <li>Spread the cooked quinoa on a tray to cool quickly, rather than leaving it in the hot pot.</li>
-            <li>Season generously. Grains and chickpeas need more salt than a leaf salad.</li>
+            <li>Rinse the quinoa well before cooking to remove the bitter saponin coating on the seeds.</li>
+            <li>Spread the cooked quinoa on a tray to cool rather than leaving it in the hot pot, where it keeps steaming.</li>
+            <li>Season while the quinoa is still warm, so the dressing soaks into the grains instead of sitting on top.</li>
+            <li>Fold the feta in just before serving so it stays in pieces rather than dissolving into the salad.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -265,18 +274,18 @@
         </ul>
 
         <h2>Storage and make-ahead</h2>
-        <p>Keeps covered in the refrigerator for four days. Stir before serving and add a squeeze of lemon if it has dried out. The dressing can be made separately and kept for a week.</p>
+        <p>Keeps covered in the refrigerator for three to four days. Stir before serving and add a squeeze of lemon if it has dried out. The dressing can be made separately and kept for a week. Source: <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold food storage chart</a>.</p>
 
         <h2>Serving suggestions</h2>
         <p>Serve as a packed lunch, alongside grilled chicken or salmon, or as a side for a summer barbecue. It also works spooned into a pita with lettuce.</p>
 
         <h2>Cooking quinoa that is not mushy</h2>
-        <p>Rinse the quinoa in a fine sieve until the water runs clear, which removes the bitter saponin coating on the seeds. Cook it in a covered pan with twice its volume of water for fifteen minutes, then take it off the heat and let it stand covered for five more. Spread it on a tray to cool rather than leaving it in the pot, where it continues to steam and soften. Fluff it with a fork instead of stirring it, and season it while it is still warm so the dressing penetrates the grains. Cooled quinoa keeps for four days in the refrigerator.</p>
+        <p>Rinse the quinoa in a fine sieve until the water runs clear; the bitter saponin sits on the outside of the seed. Cook it in a covered pan with twice its volume of water for fifteen minutes, then let it stand off the heat for five more. Fluff it with a fork rather than stirring, which keeps the grains separate.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq">
         <h3>Can I make this salad ahead of time?</h3>
-        <p>Yes, it is ideal for meal prep. Keep it covered in the refrigerator for up to four days and add the feta and herbs at serving time.</p>
+        <p>Yes, it is ideal for meal prep. Keep it covered in the refrigerator for up to four days and fold the feta in just before serving.</p>
         <h3>How do I stop quinoa salad going soggy?</h3>
         <p>Cool the quinoa completely and dress it just before combining. Add watery vegetables such as cucumber at the last minute if you can.</p>
         <h3>Is quinoa salad gluten-free?</h3>
@@ -311,5 +320,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>

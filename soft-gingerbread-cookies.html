@@ -58,7 +58,7 @@
     "1/2 cup unsulphured molasses",
     "1 tsp vanilla extract"
   ],
-  "recipeInstructions": [
+  "recipeInstructions":   [
     {
       "@type": "HowToStep",
       "text": "Whisk the flour, baking soda, ginger, cinnamon, cloves and salt in a bowl."
@@ -82,34 +82,6 @@
     {
       "@type": "HowToStep",
       "text": "Bake for 8 to 10 minutes, until the edges look set. Cool on the sheet for 5 minutes, then move to a wire rack. Decorate once completely cool."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Chill the dough thoroughly. Warm dough spreads and loses its shape."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Roll the dough evenly so the cookies bake at the same rate."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "For softer cookies, bake closer to 8 minutes. Bake longer for a crisper cookie."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "If the dough gets sticky while rolling, return it to the refrigerator for 10 minutes."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Decorate with royal icing, or simple icing made from powdered sugar and milk."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Roll the dough into balls, dip in sugar and bake for chewy gingerbread cookies instead of cut-outs."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Add 1 tsp orange zest for a citrusy note."
     }
   ],
   "mainEntityOfPage": "https://hearth-and-harvest.xyz/soft-gingerbread-cookies.html",
@@ -117,7 +89,7 @@
   "cookTime": "PT10M",
   "totalTime": "PT40M",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -202,8 +174,27 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
+    
+        .recipe-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: -4px 0 6px; }
+        .recipe-tools .tool-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px;
+            border: 1px solid #e6ded3; border-radius: 10px; background: #fff; }
+        .recipe-tools .tool-label { color: var(--text-muted); font-size: .85rem; }
+        .recipe-tools output { min-width: 1.6em; text-align: center; font-weight: 600; }
+        .recipe-tools button { font: inherit; font-size: .9rem; line-height: 1.2; padding: 5px 10px;
+            border: 1px solid #e6ded3; border-radius: 8px; background: #fff; color: var(--text-dark);
+            cursor: pointer; }
+        .recipe-tools button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .recipe-tools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .recipe-tools button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+            color: #fff; }
+        .recipe-tools button:disabled { opacity: .45; cursor: default; }
+        .recipe-tools .print-button { margin-left: auto; }
+        .tool-note { margin: 0 0 26px; color: var(--text-muted); font-size: .8rem; }
+        .qty { font-weight: 600; }
+        @media (max-width:600px){ .recipe-tools .print-button { margin-left: 0; } }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
     <header>
@@ -224,6 +215,20 @@
             <span><strong>Servings:</strong> about 24 cookies</span>
             <span><strong>Category:</strong> Dessert</span>
         </div>
+        <div class="recipe-tools" data-recipe-tools>
+            <div class="tool-group">
+                <span class="tool-label" id="servings-label">Cookies</span>
+                <button type="button" data-scale-down aria-label="Fewer servings">&minus;</button>
+                <output data-servings aria-live="polite" aria-labelledby="servings-label">24</output>
+                <button type="button" data-scale-up aria-label="More servings">+</button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Units">
+                <button type="button" data-units="us" aria-pressed="true">US</button>
+                <button type="button" data-units="metric" aria-pressed="false">Metric</button>
+            </div>
+            <button type="button" class="print-button" data-print>Print recipe</button>
+        </div>
+        <p class="tool-note">Amounts are for the written recipe. Scaled amounts and metric weights are rounded.</p>
         <img src="assets/images/recipes/soft-gingerbread-cookies.webp" alt="Soft gingerbread cookies decorated with icing on a wooden surface" class="recipe-image" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="img-note">Illustrative image.</p>
         <p>Gingerbread cookies are often either crisp to the point of breaking or soft enough to bend, and this recipe is firmly in the second camp. Molasses and brown sugar keep the crumb tender, while ginger, cinnamon and cloves give the dough its warm, dark flavour.</p>
@@ -231,17 +236,17 @@
 
         <h2>Ingredients</h2>
         <ul>
-            <li>3 cups all-purpose flour</li>
-            <li>1 tsp baking soda</li>
-            <li>1 tbsp ground ginger</li>
-            <li>1 1/2 tsp ground cinnamon</li>
-            <li>1/2 tsp ground cloves</li>
-            <li>1/2 tsp salt</li>
-            <li>3/4 cup (1 1/2 sticks) unsalted butter, softened</li>
-            <li>3/4 cup packed brown sugar</li>
-            <li>1 large egg</li>
-            <li>1/2 cup unsulphured molasses</li>
-            <li>1 tsp vanilla extract</li>
+            <li><span class="qty" data-qty="3" data-unit-text="cups" data-us="3 cups" data-metric="360" data-metric-unit="g">3 cups</span> all-purpose flour</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="4" data-metric-unit="g">1 tsp</span> baking soda</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tbsp" data-us="1 tbsp" data-metric="15" data-metric-unit="ml">1 tbsp</span> ground ginger</li>
+            <li><span class="qty" data-qty="1.5" data-unit-text="tsp" data-us="1 1/2 tsp" data-metric="4" data-metric-unit="g">1 1/2 tsp</span> ground cinnamon</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="ml">1/2 tsp</span> ground cloves</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="tsp" data-us="1/2 tsp" data-metric="3" data-metric-unit="g">1/2 tsp</span> salt</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="cup" data-us="3/4 cup" data-metric="170" data-metric-unit="g">3/4 cup</span> (1 1/2 sticks) unsalted butter, softened</li>
+            <li><span class="qty" data-qty="0.75" data-unit-text="cup" data-us="3/4 cup" data-metric="165" data-metric-unit="g">3/4 cup</span> packed brown sugar</li>
+            <li><span class="qty" data-qty="1" data-unit-text="" data-us="1">1</span> large egg</li>
+            <li><span class="qty" data-qty="0.5" data-unit-text="cup" data-us="1/2 cup" data-metric="170" data-metric-unit="g">1/2 cup</span> unsulphured molasses</li>
+            <li><span class="qty" data-qty="1" data-unit-text="tsp" data-us="1 tsp" data-metric="5" data-metric-unit="ml">1 tsp</span> vanilla extract</li>
         </ul>
 
         <h2>Instructions</h2>
@@ -252,23 +257,17 @@
             <li>Preheat the oven to 350°F (175°C) and line baking sheets with parchment.</li>
             <li>Roll one disk on a lightly floured surface to about 1/4 inch thick. Cut out shapes and place them 1 inch apart on the sheets.</li>
             <li>Bake for 8 to 10 minutes, until the edges look set. Cool on the sheet for 5 minutes, then move to a wire rack. Decorate once completely cool.</li>
-            <li>Chill the dough thoroughly. Warm dough spreads and loses its shape.</li>
-            <li>Roll the dough evenly so the cookies bake at the same rate.</li>
-            <li>For softer cookies, bake closer to 8 minutes. Bake longer for a crisper cookie.</li>
-            <li>If the dough gets sticky while rolling, return it to the refrigerator for 10 minutes.</li>
-            <li>Decorate with royal icing, or simple icing made from powdered sugar and milk.</li>
-            <li>Roll the dough into balls, dip in sugar and bake for chewy gingerbread cookies instead of cut-outs.</li>
-            <li>Add 1 tsp orange zest for a citrusy note.</li>
         </ol>
 
         <h2>Why this recipe works</h2>
-        <p>Brown sugar and molasses both hold moisture, which is what keeps the cookies soft after baking. Chilling firmsthe butter so the shapes hold their edges, and rolling to an even thickness means every cookie bakes at the same rate.</p>
+        <p>Brown sugar and molasses both hold moisture, which is what keeps the cookies soft after baking. Chilling firms the butter so the shapes hold their edges, and rolling to an even thickness means every cookie bakes at the same rate.</p>
 
         <h2>Tips for success</h2>
         <ul>
-            <li>Chill the dough for at least an hour, and return it to the fridge if it starts to feel sticky while you roll it.</li>
+            <li>Chill the dough for the full two hours, and return it to the fridge if it starts to feel sticky while you roll it.</li>
             <li>Bake for about eight minutes for a soft cookie and closer to ten for a crisper one.</li>
             <li>Let the cookies cool completely before icing, or the icing will run off the edges.</li>
+            <li>Roll the dough evenly so the cookies bake at the same rate.</li>
         </ul>
 
         <h2>Substitutions that work</h2>
@@ -323,5 +322,6 @@
 </script>
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="recipe-tools.js" defer></script>
 </body>
 </html>
