@@ -53,7 +53,9 @@
       var el = quantities[i];
       var original = el.getAttribute('data-us') || '';
       var amount = parseFloat(el.getAttribute('data-qty'));
+      var amountMax = parseFloat(el.getAttribute('data-qty-max'));
       var unitText = el.getAttribute('data-unit-text') || '';
+      var unitPlural = el.getAttribute('data-unit-plural') || unitText;
       var metricValue = parseFloat(el.getAttribute('data-metric'));
       var metricUnit = el.getAttribute('data-metric-unit') || 'g';
 
@@ -66,8 +68,13 @@
         el.textContent = original;
         continue;
       }
-      el.textContent = (formatAmount(amount * scale) +
-        (unitText ? ' ' + unitText : '')).trim();
+      var scaled = amount * scale;
+      var text = formatAmount(scaled);
+      if (!isNaN(amountMax)) text += ' to ' + formatAmount(amountMax * scale);
+      if (unitText) {
+        text += ' ' + (Math.abs(scaled - 1) < 1e-6 ? unitText : unitPlural);
+      }
+      el.textContent = text.trim();
     }
     servingsOut.textContent = formatAmount(baseServings * scale);
     tools.querySelector('[data-scale-down]').disabled = scale <= 0.5;
