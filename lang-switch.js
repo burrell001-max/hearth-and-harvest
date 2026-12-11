@@ -2,11 +2,12 @@
 
      /garlic-oil-pasta.html      English
      /es/garlic-oil-pasta.html   Spanish
-     /blog/index.html            English blog index
-     /es/blog/index.html         Spanish blog index
+     /blog/                      English blog index
+     /es/blog/                   Spanish blog index
 
-   The dropdown navigates to the same page in the chosen language instead of
-   rewriting the current page, so each translation has one indexable URL. */
+   Index pages are linked by their folder address, never by /index.html, so
+   each translation has one indexable URL. The dropdown navigates to the same
+   page in the chosen language instead of rewriting the current page. */
 (function () {
   'use strict';
 
@@ -15,6 +16,9 @@
   var match = path.match(/^\/(es|fr|de|pt|it|nl|ja|ko|ar)(\/.*)?$/);
   var current = match ? match[1] : 'en';
   var rest = match ? (match[2] || '/') : path;
+  if (!rest) rest = '/';
+  // /es/index.html -> /es/ : the folder address is the canonical one
+  rest = rest.replace(/index\.html$/, '');
   if (!rest) rest = '/';
 
   var select = document.getElementById('langSelect');
