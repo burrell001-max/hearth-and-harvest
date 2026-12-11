@@ -15,6 +15,10 @@ What the script writes into a page:
 
 The script is idempotent: a page that already carries the tools is left alone.
 
+The scaler starts at the first number in the Servings line, so "about 24
+cookies" gives 24 and "1 loaf (10 slices)" gives 1. A page whose scaler and
+Servings line disagree fails --check, so a re-run cannot ship a wrong base.
+
 Usage:
     python tools/add-recipe-tools.py            # write
     python tools/add-recipe-tools.py --check    # report pages without the tools
@@ -33,7 +37,9 @@ from recipe_units import metric, split_line  # noqa: E402
 INGREDIENTS = re.compile(r'(<h2>Ingredients</h2>\s*<ul>)(.*?)(</ul>)', re.S)
 LI = re.compile(r'<li>(.*?)</li>', re.S)
 META = re.compile(r'<div class="recipe-meta">.*?</div>', re.S)
-SERVINGS = re.compile(r'<strong>Servings:</strong>\s*(\d+)')
+SERVINGS = re.compile(r'<strong>Servings:</strong>\s*([^<]*)</span>')
+SERVINGS_NUMBER = re.compile(r'\d+(?:\.\d+)?')
+SCALER = re.compile(r'<output data-servings[^>]*>([^<]*)</output>')
 QTY_RAW = re.compile(r'^(?:(?:\d+\s+\d+/\d+)|(?:\d+/\d+)|(?:\d+(?:\.\d+)?))(?![\d/])')
 UNIT_RAW = re.compile(r'^\s*(?:cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|'
                       r'pounds?|lbs?)\b', re.I)
@@ -125,8 +131,39 @@ def wrap_item(inner):
     return inner[:offset] + span + tail, True
 
 
+def servings_number(text):
+    """The first number in the Servings line: 'about 24 cookies' -> '24'."""
+    line = SERVINGS.search(text)
+    if not line:
+        return None
+    match = SERVINGS_NUMBER.search(line.group(1))
+    return match.group(0) if match else None
+
+
+def scaler_number(text):
+    match = SCALER.search(text)
+    return match.group(1).strip() if match else None
+
+
+def servings_problem(name, text):
+    """Return a message when the scaler does not start at the Servings line."""
+    expected = servings_number(text)
+    if expected is None:
+        return '%s (no number in the Servings line)' % name
+    got = scaler_number(text)
+    if got is None:
+        return '%s (no scaler value)' % name
+    if got != expected:
+        return '%s (Servings line says %s, scaler shows %s)' % (name, expected,
+                                                                got)
+    return None
+
+
 def add_tools(name, text):
     if 'data-recipe-tools' in text:
+        return text, False
+    count = servings_number(text)
+    if count is None:
         return text, False
     original = text
 
@@ -143,8 +180,6 @@ def add_tools(name, text):
 
     text = INGREDIENTS.sub(ingredients, text, count=1)
 
-    servings = SERVINGS.search(text)
-    count = servings.group(1) if servings else '4'
     meta = META.search(text)
     if meta:
         text = text[:meta.end()] + TOOLS % {'servings': count} + text[meta.end():]
@@ -164,13 +199,20 @@ def main():
     check = '--check' in sys.argv[1:]
     changed = []
     missing = []
+    problems = []
     for name, text in recipe_pages():
         if 'data-recipe-tools' in text:
-            if 'data-metric' not in text:
+            problem = servings_problem(name, text)
+            if problem:
+                problems.append(problem)
+            elif 'data-metric' not in text:
                 missing.append('%s (no metric data)' % name)
             continue
         if check:
             missing.append(name)
+            continue
+        if servings_number(text) is None:
+            problems.append('%s (no number in the Servings line)' % name)
             continue
         updated, did = add_tools(name, text)
         if did:
@@ -180,11 +222,14 @@ def main():
         print('recipe pages:', len(recipe_pages()), '| without tools:', len(missing))
         for item in missing[:20]:
             print('  -', item)
-        return 1 if missing else 0
-    print('pages updated:', len(changed))
-    for name in changed:
-        print('  -', name)
-    return 0
+    else:
+        print('pages updated:', len(changed))
+        for name in changed:
+            print('  -', name)
+    print('problems:', len(problems))
+    for item in problems:
+        print('  -', item)
+    return 1 if missing or problems else 0
 
 
 if __name__ == '__main__':

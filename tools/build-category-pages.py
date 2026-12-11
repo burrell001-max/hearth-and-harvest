@@ -36,6 +36,16 @@ CATS = [
         'intro': ('Weeknight dinners that earn a spot in the rotation: pasta, '
                   'traybakes, skillet mains and a few things worth turning '
                   'the oven on for.'),
+        'guide': (
+            '      <h2>On the table in about half an hour</h2>\n'
+            '      <p>Four of these are quick enough for a weeknight and need one pan plus, at most, a pot of pasta. <a href="garlic-oil-pasta.html">Garlic and oil pasta</a> takes 25 minutes and uses little more than pasta, oil and garlic, so it is the one to cook when the cupboard is bare. <a href="Tuscan-garlic-shrimp.html">Tuscan garlic shrimp</a> is the same length but tastes like a restaurant dinner. <a href="beef-broccoli-stir-fry.html">Beef and broccoli</a> and <a href="creamy-tomato-pasta.html">creamy tomato pasta</a> each take about 30 minutes and reward a hot pan.</p>\n'
+            '      <h2>When the oven does the work</h2>\n'
+            '      <p><a href="sheet-pan-sausage-peppers.html">Sheet-pan sausage and peppers</a> is 45 minutes and almost nothing to wash. <a href="dutch-oven-beef-chili.html">Dutch oven beef chili</a> wants an hour and fifty minutes and is better the next day, so it suits a Sunday. <a href="herb-roasted-turkey-breast.html">Herb roasted turkey breast</a> takes over two hours and feeds eight, which makes it the choice for a gathering rather than a supper.</p>\n'
+            '      <h2>When you want to cook properly</h2>\n'
+            '      <p><a href="homemade-lasagna.html">Homemade lasagna</a> takes about an hour and twenty minutes at the oven and is worth the washing up. <a href="rosemary-focaccia.html">Rosemary focaccia</a> is the most forgiving bread here: a wet dough, no kneading, and about an hour from mixing to a warm loaf.</p>\n'
+            '      <h2>Sides that hold their own</h2>\n'
+            '      <p>For a roast, <a href="greek-lemon-potatoes.html">Greek lemon potatoes</a> cook in the oven alongside it, and <a href="classic-sage-stuffing.html">sage stuffing</a>, <a href="garlic-herb-mashed-potatoes.html">mashed potatoes</a> and <a href="maple-roasted-carrots.html">maple roasted carrots</a> all take under an hour. The <a href="cranberry-orange-sauce.html">cranberry orange sauce</a> is the only one of these that can be made days ahead.</p>'
+        ),
         'image': 'assets/images/recipes/garlic-oil-pasta.webp',
     },
     {
@@ -45,6 +55,14 @@ CATS = [
         'title': 'Breakfast Recipes',
         'intro': ('Slow mornings and fast ones: pancakes, waffles, eggs, oats '
                   'and smoothies that make the first meal count.'),
+        'guide': (
+            '      <h2>Ten minutes or less</h2>\n'
+            '      <p><a href="loaded-avocado-toast.html">Loaded avocado toast</a> is the fastest cooked thing here at ten minutes, and <a href="strawberry-smoothie.html">strawberry smoothie</a> takes less. <a href="overnight-oats.html">Overnight oats</a> are five minutes of work the night before and nothing in the morning, which makes them the practical choice on a work day.</p>\n'
+            '      <h2>For a table full of people</h2>\n'
+            '      <p><a href="classic-fluffy-pancakes.html">Fluffy pancakes</a> take 25 minutes for a batch of about twelve, and <a href="buttermilk-waffles.html">buttermilk waffles</a> need 30 because the batter is cooked one at a time. For a crowd with no one standing at the stove, <a href="cinnamon-french-toast-casserole.html">cinnamon french toast casserole</a> is assembled the night before and baked in one dish.</p>\n'
+            '      <h2>When you want something savoury</h2>\n'
+            '      <p><a href="chickpea-shakshuka.html">Chickpea shakshuka</a> cooks eggs in a spiced tomato sauce in one pan and takes about 40 minutes. <a href="veggie-egg-muffin-cups.html">Veggie egg muffin cups</a> bake a week of breakfasts at once and reheat in a minute.</p>'
+        ),
         'image': 'assets/images/recipes/buttermilk-waffles.webp',
     },
     {
@@ -54,6 +72,16 @@ CATS = [
         'title': 'Dessert Recipes',
         'intro': ('Cakes, crisps, cookies and cold-set bars — the things we '
                   'bake when the meal is over and everyone stays at the table.'),
+        'guide': (
+            '      <h2>Nothing to bake</h2>\n'
+            '      <p><a href="peppermint-bark.html">Peppermint bark</a> is melted chocolate and crushed candy, set in the fridge in about an hour. <a href="no-bake-chocolate-oat-bars.html">No-bake chocolate oat bars</a> need 20 minutes of work and two hours chilling. Both are good for a tin that has to travel.</p>\n'
+            '      <h2>An hour in the oven or less</h2>\n'
+            '      <p><a href="fudgy-brownies.html">Fudgy brownies</a> take 45 minutes including cooling, and <a href="apple-crisp.html">apple crisp</a> is the one to make when you want fruit rather than chocolate. <a href="brown-butter-chocolate-chip-cookies.html">Brown butter chocolate chip cookies</a> need the dough chilled first, so add that time to the total.</p>\n'
+            '      <h2>For a birthday or a holiday</h2>\n'
+            '      <p><a href="chocolate-cake.html">Fudge chocolate cake</a> is a two-layer cake with a cocoa buttercream, made in about an hour plus cooling time. <a href="classic-pumpkin-pie.html">Classic pumpkin pie</a> is the longer bake at roughly an hour and a half, and needs to cool and chill before it is cut. <a href="classic-sugar-cookies.html">Cut-out sugar cookies</a> and <a href="soft-gingerbread-cookies.html">soft gingerbread cookies</a> are the ones to decorate.</p>\n'
+            '      <h2>Sharp rather than sweet</h2>\n'
+            '      <p><a href="lemon-bars.html">Lemon bars</a> are the counterweight to all the chocolate above: a shortbread base and a filling that is closer to sour than to sweet.</p>'
+        ),
         'image': 'assets/images/recipes/chocolate-cake.webp',
     },
     {
@@ -63,6 +91,16 @@ CATS = [
         'title': 'Healthy Recipes',
         'intro': ('Vegetable-forward plates, grain bowls and lighter mains '
                   'that still taste like dinner, not a compromise.'),
+        'guide': (
+            '      <h2>A main in half an hour</h2>\n'
+            '      <p><a href="garlic-herb-salmon.html">Garlic herb grilled salmon</a> takes about 20 minutes and is the quickest way to put fish on the table here. <a href="lemon-garlic-baked-cod.html">Lemon garlic baked cod</a> takes 25 and needs no grill.</p>\n'
+            '      <h2>Plates and bowls</h2>\n'
+            '      <p><a href="quinoa-chickpea-salad.html">Lemony quinoa chickpea salad</a> is 30 minutes and keeps well for lunch the next day. <a href="farro-roasted-vegetable-bowl.html">Farro and roasted vegetable bowl</a> takes 50 because the vegetables roast, and it is the heartier of the two.</p>\n'
+            '      <h2>Warm and meat-free</h2>\n'
+            '      <p><a href="vegetable-curry.html">Vegetable curry</a> is the one hot dish in this group, built on coconut milk and simmered until the potatoes and cauliflower are tender.</p>\n'
+            '      <h2>Salads and sides</h2>\n'
+            '      <p><a href="greek-salad.html">Greek salad</a> is tomato, cucumber, onion, pepper and olives under a slab of feta, with no lettuce. <a href="mediterranean-salad.html">Mediterranean salad</a> adds chickpeas, which makes it a lunch on its own. <a href="classic-caesar-salad.html">Caesar salad</a> and the two roasted vegetable sides, <a href="roasted-brussels-sprouts.html">brussels sprouts</a> and <a href="roasted-delicata-squash.html">delicata squash</a>, are the ones to serve next to something else.</p>'
+        ),
         'image': 'assets/images/recipes/greek-salad.webp',
     },
     {
@@ -73,6 +111,14 @@ CATS = [
         'intro': ('On the table in about half an hour: pastas, stir-fries, '
                   'tacos and breakfast-for-dinner for the nights nobody '
                   'wants to cook.'),
+        'guide': (
+            '      <h2>Fifteen to twenty minutes</h2>\n'
+            '      <p><a href="egg-fried-rice.html">Egg fried rice</a> is the fastest at 15 minutes, and it works best with rice that was cooked the day before. <a href="sesame-noodles.html">Sesame noodles</a> and <a href="chicken-quesadillas.html">chicken quesadillas</a> take 20, as does a <a href="caprese-grilled-cheese.html">caprese grilled cheese</a> if you want something hot and meat-free.</p>\n'
+            '      <h2>About half an hour</h2>\n'
+            '      <p><a href="street-style-beef-tacos.html">Street-style beef tacos</a> take 25 minutes and are built on corn tortillas warmed in a dry pan. <a href="korean-beef-rice-bowls.html">Korean-style beef rice bowls</a> take 27 and need rice already cooked. <a href="chicken-caesar-wrap.html">Chicken caesar wraps</a> need cooked chicken, so they are fastest with leftovers.</p>\n'
+            '      <h2>One pan, no draining</h2>\n'
+            '      <p><a href="one-pan-pasta.html">One-pan pasta</a> cooks the pasta in its sauce rather than in a separate pot, which saves the colander and a pan. It is the tidiest dinner in this group.</p>'
+        ),
         'image': 'assets/images/recipes/one-pan-pasta.webp',
     },
 ]
@@ -245,15 +291,26 @@ def head(page, cards, english_names):
 <style>
 .category-intro {max-width: 820px; margin: 12px auto 30px; padding: 0 20px;
   color: var(--text-muted); font-size: 1.12rem; line-height: 1.6;}
+.category-guide {max-width: 900px; margin: 0 auto 34px; padding: 0 20px;
+  color: var(--text-muted); font-size: 1rem; line-height: 1.65;}
+.category-guide h2 {color: var(--text-dark); font-size: 1.15rem;
+  margin: 24px 0 8px; border-left: 0; padding-left: 0;}
+.category-guide p {margin: 0 0 10px;}
+.category-guide a {color: var(--primary);}
 .category-pages {max-width: 900px; margin: 18px auto 0; padding: 0 20px;
   color: var(--text-muted); font-size: 0.95rem;}
 .category-links {max-width: 1100px; margin: 34px auto 0; padding: 0 20px;
   color: var(--text-muted); font-size: 0.95rem;}
 .recipe-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 28px; max-width: 1200px; margin: 0 auto; padding: 0 20px;}
+.recipe-grid > a {text-decoration: none; color: inherit;}
 .recipe-card {background: #fff; border-radius: 12px; overflow: hidden;
   box-shadow: 0 4px 15px rgba(0,0,0,0.06); height: 100%;}
-.recipe-card img {width: 100%; height: 220px; object-fit: cover;}
+.recipe-card img {width: 100%; height: 220px; object-fit: cover; display: block;}
+@media (max-width: 620px) {
+  .recipe-grid {grid-template-columns: 1fr; gap: 20px;}
+  .recipe-card img {height: 200px;}
+}
 </style>
 """
     head = head.replace('</head>', extra + '</head>', 1)
@@ -273,13 +330,17 @@ def page_html(page, cards, english_names):
     <a href="index.html#recipes" class="back-link">&larr; All recipes</a>
     <h1>%s</h1>
     <p class="category-intro">%s</p>
+    <div class="category-guide">
+%s
+    </div>
     <div class="recipe-grid">
 %s
     </div>
     <p class="category-links"><strong>Browse categories:</strong> %s</p>
 </main>
 """ % (html.escape(page['title'], quote=False),
-       html.escape(page['intro'], quote=False), '\n'.join(cards), links)
+       html.escape(page['intro'], quote=False), page['guide'],
+       '\n'.join(cards), links)
     return head(page, cards, english_names) + '</head>' + body.replace(
         '<footer>', main + '<footer>', 1)
 
