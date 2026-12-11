@@ -527,18 +527,25 @@ def check_headers():
         selected = re.search(r'<select\b[^>]*id="langSelect"[^>]*>(.*?)'
                              r'</select>', header, re.S)
         page_langs = sorted(lang for lang, page in LIVE if page == name)
+        options = len(re.findall(r'<option\b', selected.group(1))) \
+            if selected else 0
+        # Every mode decides on its own how many languages a header offers: all
+        # nine when the translations are on, none when they are off, and the
+        # languages of i18n/published.txt in the hand-translated state.
         if state == 'on':
-            if not selected:
+            wanted = 10
+        elif state == 'off':
+            wanted = 0
+        else:
+            wanted = len(page_langs) + 1 if page_langs else 0
+        if options != wanted:
+            if wanted == 0:
+                problems.append('language selector still present')
+            elif not options:
                 problems.append('language selector missing')
-            elif len(re.findall(r'<option\b', selected.group(1))) != 10:
-                problems.append('language selector does not list 10 languages')
-        elif page_langs:
-            if not selected:
-                problems.append('language selector missing for a published page')
-            elif len(re.findall(r'<option\b', selected.group(1))) != len(page_langs) + 1:
-                problems.append('language selector lists the wrong languages')
-        elif selected:
-            problems.append('language selector still present')
+            else:
+                problems.append('language selector lists %d languages, '
+                                'expected %d' % (options, wanted))
         if re.search(r'<header\b[^>]*>\s*<(?:nav|select)\b[^>]*>\s*</', header):
             problems.append('empty wrapper')
         if re.search(r'\n[ \t]*\n', header):

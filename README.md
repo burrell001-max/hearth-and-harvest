@@ -82,8 +82,8 @@ python tools/verify-adsense-review.py    # confirm the state
 `tools/translations-toggle.py apply` reads `i18n/published.txt`, makes those
 pages indexable and gives them their ads back, and gives every other page its
 `noindex` tag back. It also trims the language selector and the hreflang links of
-an English page to the languages that page is really published in. It is safe to
-run twice.
+an English page to the languages that page is really published in, and puts the
+`?lang=` redirect back on those pages. It is safe to run twice.
 
 `tools/i18n-static.py` builds a hand page from its hand pack when one exists, so
 a full rebuild does not put the machine text back. Run `apply` afterwards.

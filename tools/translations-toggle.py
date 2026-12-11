@@ -12,8 +12,9 @@ Usage:
 hand-translated page and the languages it is published in, and makes those pages
 indexable with their ads, while every other page keeps the noindex tag and no
 ads. It also trims the language selector and the hreflang links of an English
-page to the languages that page is really published in. Run it after
-`python tools/i18n-manual.py build`.
+page to the languages that page is really published in, and puts the ?lang=
+redirect back on the pages that stay published. Run it after
+`python tools/i18n-manual.py build`, or after `disable` or `enable`.
 
 `disable` does five things:
 
@@ -523,6 +524,11 @@ def apply_english_page(text, nl, langs):
             if pos >= 0:
                 text = (text[:pos] + '<script src="/lang-switch.js"></script>' + nl
                         + text[pos:])
+        if 'data-lang-redirect' not in text:
+            pos = text.lower().find('<head>')
+            if pos >= 0:
+                pos += len('<head>')
+                text = text[:pos] + nl + REDIRECT + text[pos:]
         if not re.search(r'hreflang="(?:es|fr|de|pt|it|nl|ja|ko|ar)"', text):
             canonical = CANONICAL.search(text)
             if canonical:
