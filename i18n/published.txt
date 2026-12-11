@@ -1,0 +1,21 @@
+# Pages that are hand translated, and the languages each one is published in.
+#
+# Format: one page per line. First word is the English page, then the language
+# codes. A language goes live only when i18n/manual/<lang>/<page>.json holds a
+# full hand translation for that page, so a line can list a language before the
+# text is ready: the page simply stays hidden until the text is there.
+#
+# tools/i18n-manual.py builds the text. tools/translations-toggle.py apply sets
+# what is indexable and which pages carry advertising. Every page that is not
+# listed here stays hidden (noindex, no ads, not in sitemap.xml).
+
+index.html es fr de
+dinner-recipes.html es fr de
+breakfast-recipes.html es fr de
+dessert-recipes.html es fr de
+healthy-recipes.html es fr de
+quick-meals-recipes.html es fr de
+about.html es fr de
+contact.html es fr de
+privacy-policy.html es fr de
+terms.html es fr de

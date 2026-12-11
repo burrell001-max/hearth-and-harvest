@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "title": "Hearth & Harvest | Recetas caseras para cada día",
+  "description": "Recetas para la cena, el desayuno, el postre y las noches con prisa, con ingredientes, tiempos y notas sobre cómo sale cada paso."
+ },
+ "text": {
+  "Welcome to Hearth & Harvest": "Bienvenido a Hearth & Harvest",
+  "Simple, elegant recipes crafted for the home cook.": "Recetas sencillas y elegantes, pensadas para quien cocina en casa.",
+  "Search recipes...": "Buscar recetas...",
+  "All": "Todos",
+  "Browse all:": "Ver todo:",
+  "Trending Recipes": "Recetas destacadas",
+  "How the recipe collection is organised": "Cómo está organizada la colección de recetas",
+  "Every recipe here sits in one of five everyday categories: dinner, breakfast, dessert, healthy and quick meals. The chips above filter the grid as soon as you click them, and the search box matches words in the recipe titles and the short descriptions under each card, so typing pasta or lemon narrows the list immediately. Nothing reloads, and nothing you type is sent to a server.": "Todas las recetas están en una de cinco categorías de cada día: cena, desayuno, postre, sano y comidas rápidas. Los botones de arriba filtran la lista en cuanto los pulsas, y el buscador encuentra palabras en los títulos de las recetas y en las descripciones cortas de cada ficha, así que escribir pasta o limón reduce la lista al momento. No se recarga nada y nada de lo que escribes se envía a un servidor.",
+  "The collection is deliberately broad rather than endless. There is one lasagna, one banana bread and one roast turkey breast, each written to be the version worth keeping rather than the fifth variation you have to compare. Most recipes use supermarket ingredients and equipment you probably already own: a skillet, a baking sheet, a saucepan and a box grater.": "La colección es amplia a propósito, no infinita. Hay una lasaña, un pan de plátano y una pechuga de pavo asada, y cada uno está escrito para ser la versión que merece la pena guardar, no la quinta variación que hay que comparar. Casi todas las recetas usan ingredientes de supermercado y utensilios que probablemente ya tienes: una sartén, una bandeja de horno, un cazo y un rallador.",
+  "How a recipe page is laid out": "Cómo está organizada una página de receta",
+  "Each page follows the same order: ingredients first, then numbered instructions, then notes on why the method works, substitutions that hold up, storage advice and the questions that tend to come up while cooking. Timings are written for a home oven, and where a step is easy to get wrong, the reason is explained instead of left as a warning.": "Cada página sigue el mismo orden: primero los ingredientes, después las instrucciones numeradas y luego notas sobre por qué funciona el método, sustituciones que aguantan, consejos para conservar el plato y las preguntas que suelen surgir mientras se cocina. Los tiempos están pensados para un horno de casa y, cuando un paso se puede estropear con facilidad, se explica el motivo en lugar de dejarlo como un aviso.",
+  "If you are new here, the": "Si es tu primera vez aquí, la",
+  "garlic and oil pasta": "pasta con ajo y aceite",
+  "is the fastest place to start, the": "es el sitio más rápido para empezar, las",
+  "are the most forgiving thing on the site, and the": "son lo más agradecido del sitio, y la",
+  "fudge chocolate cake": "tarta de chocolate intensa",
+  "is the one to make when there is something to celebrate. Breakfast cooks might prefer the": "es la que hay que hacer cuando hay algo que celebrar. Quien cocina desayunos quizá prefiera las",
+  "fluffy pancakes": "tortitas esponjosas",
+  "Who writes the recipes": "Quién escribe las recetas",
+  "Hearth & Harvest is written and maintained by Kent B Williams. The site is funded by advertising served through Google AdSense, which keeps the recipes free; there are no sponsored recipes and no affiliate links inside the instructions. How the recipes are produced, what stays on your device and how corrections are handled are all set out on the": "Hearth & Harvest está escrito y mantenido por Kent B Williams. El sitio se financia con la publicidad que sirve Google AdSense, que mantiene las recetas gratis; no hay recetas patrocinadas ni enlaces de afiliado dentro de las instrucciones. Cómo se hacen las recetas, qué queda en tu dispositivo y cómo se tratan las correcciones se explica en la",
+  "about page": "página sobre nosotros",
+  ", and questions are welcome through the": ", y las preguntas son bienvenidas por la"
+ }
+}

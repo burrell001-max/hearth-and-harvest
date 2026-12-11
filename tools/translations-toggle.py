@@ -3,9 +3,17 @@
 
 Usage:
 
+    python tools/translations-toggle.py apply
     python tools/translations-toggle.py disable
     python tools/translations-toggle.py enable
     python tools/translations-toggle.py status
+
+`apply` is the per-page mode. It reads i18n/published.txt, which lists each
+hand-translated page and the languages it is published in, and makes those pages
+indexable with their ads, while every other page keeps the noindex tag and no
+ads. It also trims the language selector and the hreflang links of an English
+page to the languages that page is really published in. Run it after
+`python tools/i18n-manual.py build`.
 
 `disable` does five things:
 
@@ -21,9 +29,10 @@ Usage:
   5. leaves robots.txt alone, because a Disallow rule would stop the crawler
      from ever reading the noindex tag.
 
-`enable` reverses all of that. The language folders are never moved or deleted,
-and both modes are idempotent, so running one twice changes nothing the second
-time.
+`enable` reverses all of that and publishes every machine page again; use `apply`
+when only the hand-translated pages should be visible. The language folders are
+never moved or deleted, and every mode is idempotent, so running one twice
+changes nothing the second time.
 
 The sitemap and the hreflang links are rebuilt from the files on disk. The
 in-feed ad units are rebuilt with tools/adsense_infeed.py, the same code the
@@ -365,22 +374,50 @@ def run(mode):
 
 
 def status():
+    pub = published()
+    if pub:
+        print('published pages (i18n/published.txt):')
+        for page, langs in pub.items():
+            marks = []
+            for lang in langs:
+                stats = language_stats(page, lang)
+                if not stats or not stats['hand']:
+                    marks.append('%s: no hand text yet' % lang)
+                elif stats['noindex']:
+                    marks.append('%s: built but hidden' % lang)
+                else:
+                    marks.append('%s: live' % lang)
+            print('  %-24s %s' % (page, ', '.join(marks)))
+        print()
     lang_files = 0
     lang_noindex = 0
     lang_ads = 0
     lang_units = 0
+    live = set((lang, page) for page, langs in pub.items() for lang in langs
+               if (language_stats(page, lang) or {}).get('hand'))
     for path in language_pages():
         text, _ = load(path)
         lang_files += 1
+        if rel(path).split('/', 1)[0:2] and tuple(rel(path).split('/', 1)) in live:
+            continue
         if re.search(r'<meta\s+name="robots"[^>]*noindex', text, re.I):
             lang_noindex += 1
         if 'adsbygoogle' in text:
             lang_ads += 1
         if INS.search(text):
             lang_units += 1
+    allowed = set()
+    for page, langs in pub.items():
+        tail = page[:-len('index.html')] if page.endswith('index.html') else page
+        for lang in langs:
+            allowed.add(lang + '/' + tail)
     sitemap_text, _ = load(os.path.join(ROOT, 'sitemap.xml'))
-    lang_urls = sum(1 for m in URL_ENTRY.finditer(sitemap_text)
-                    if has_lang_prefix(m.group(1).strip()))
+    translated_urls = [m.group(1).strip() for m in URL_ENTRY.finditer(sitemap_text)
+                       if has_lang_prefix(m.group(1).strip())]
+    lang_urls = sum(1 for url in translated_urls
+                    if '/'.join(url.split('://', 1)[-1].split('/')[1:]) not in allowed)
+    print('sitemap published translations: %d'
+          % (len(translated_urls) - lang_urls))
     en_total = 0
     en_switcher = 0
     en_hreflang = 0
@@ -389,6 +426,8 @@ def status():
         if not is_html(text):
             continue
         en_total += 1
+        if rel(path) in pub:
+            continue
         if 'id="langSelect"' in text:
             en_switcher += 1
         if re.search(r'hreflang="(?:es|fr|de|pt|it|nl|ja|ko|ar)"', text):
@@ -401,20 +440,182 @@ def status():
     print('english pages: %d' % en_total)
     print('  with language selector: %d' % en_switcher)
     print('  with translated hreflang links: %d' % en_hreflang)
+    if live:
+        print('hand translations live: %d pages' % len(live))
     if lang_urls or lang_ads or en_switcher or en_hreflang:
         print('state: translations ON (visible to the review)')
     else:
-        print('state: translations OFF (hidden from the review)')
+        print('state: translations OFF for every page that is not listed '
+              'in i18n/published.txt')
+    return 0
+
+
+# --------------------------------------------------------------------------
+# apply: publish only what i18n/published.txt lists
+# --------------------------------------------------------------------------
+
+MANUAL_META = '<meta name="translation" content="manual">'
+NAMES = {'en': 'English', 'es': 'Espa\u00f1ol', 'fr': 'Fran\u00e7ais',
+         'de': 'Deutsch', 'pt': 'Portugu\u00eas', 'it': 'Italiano',
+         'nl': 'Nederlands', 'ja': '\u65e5\u672c\u8a9e',
+         'ko': '\ud55c\uad6d\uc5b4', 'ar': '\u0627\u0644\u0639\u0631\u0628\u064a\u0629'}
+PUBLISHED_FILE = os.path.join(ROOT, 'i18n', 'published.txt')
+
+
+def published():
+    """{page: [lang, ...]} from i18n/published.txt."""
+    out = {}
+    if not os.path.exists(PUBLISHED_FILE):
+        return out
+    text, _ = load(PUBLISHED_FILE)
+    for line in text.splitlines():
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        parts = line.replace(',', ' ').split()
+        page = parts[0]
+        if not page.endswith('.html'):
+            page += '.html'
+        out.setdefault(page, [])
+        for lang in parts[1:]:
+            if lang in LANGS and lang not in out[page]:
+                out[page].append(lang)
+    return out
+
+
+def ready(page, lang, text):
+    """A hand-built page, with the marker the builder writes."""
+    return MANUAL_META in text
+
+
+def language_stats(page, lang):
+    path = os.path.join(ROOT, lang, page)
+    if not os.path.exists(path):
+        return None
+    text, _ = load(path)
+    return {
+        'noindex': bool(re.search(r'<meta\s+name="robots"[^>]*noindex', text, re.I)),
+        'ads': 'adsbygoogle' in text,
+        'hand': MANUAL_META in text,
+    }
+
+
+def en_selector(langs):
+    codes = ['en'] + [code for code in LANGS if code in langs]
+    options = ''.join('<option value="%s">%s</option>' % (code, NAMES[code])
+                      for code in codes)
+    return ('<select id="langSelect" class="lang-select" aria-label="Language">'
+            + options + '</select>')
+
+
+def apply_english_page(text, nl, langs):
+    """Language selector and hreflang for the languages this page is live in."""
+    text = LANGSELECT.sub('', text)
+    text = HREFLANG.sub('', text)
+    if langs and 'id="langSelect"' not in text:
+        pos = text.rfind('</header>')
+        if pos >= 0:
+            text = (text[:pos] + '      ' + en_selector(langs) + nl
+                    + text[pos:])
+    if langs:
+        if 'lang-switch.js' not in text:
+            pos = text.rfind('</body>')
+            if pos >= 0:
+                text = (text[:pos] + '<script src="/lang-switch.js"></script>' + nl
+                        + text[pos:])
+        if not re.search(r'hreflang="(?:es|fr|de|pt|it|nl|ja|ko|ar)"', text):
+            canonical = CANONICAL.search(text)
+            if canonical:
+                href = canonical.group(1).strip()
+                path = href.split('://', 1)[-1].split('/', 1)[-1]
+                links = ''.join(
+                    '<link rel="alternate" hreflang="%s" href="%s/%s%s">%s'
+                    % (lang, BASE, lang, path, nl) for lang in LANGS if lang in langs)
+                anchor = HREFLANG_EN.search(text)
+                pos = anchor.end() if anchor else canonical.end()
+                text = text[:pos] + links + text[pos:]
+    else:
+        text = LANGSWITCH.sub('', text)
+        text = REDIRECT_RE.sub('', text)
+    return text
+
+
+def apply(mode='apply'):
+    pub = published()
+    infeed = uses_infeed()
+    changed = []
+
+    for path in language_pages():
+        text, nl = load(path)
+        if not is_html(text):
+            continue
+        lang, page = rel(path).split('/', 1)
+        listed = page in pub and lang in pub[page] and ready(page, lang, text)
+        new = (enable_language_page(text, nl, infeed) if listed
+               else disable_language_page(text, nl))
+        if new != text:
+            save(path, new)
+            changed.append(rel(path))
+
+    sitemap_path = os.path.join(ROOT, 'sitemap.xml')
+    text, nl = load(sitemap_path)
+    text = disable_sitemap(text)
+    lastmods = sitemap_lastmods(text)
+    fallback = max(lastmods.values()) if lastmods else ''
+    added = 0
+    for page, langs in pub.items():
+        for lang in langs:
+            stats = language_stats(page, lang)
+            if not stats or not stats['hand']:
+                continue
+            name = lang + '/' + page
+            if page.endswith('index.html'):
+                name = name[:-len('index.html')]
+            url = BASE + '/' + name
+            if '<loc>%s</loc>' % url in text:
+                continue
+            stamp = lastmods.get(BASE + '/' + page[:-len('index.html')]
+                                 if page.endswith('index.html') else BASE + '/' + page,
+                                 fallback)
+            entry = '  <url>\n    <loc>%s</loc>\n' % url
+            if stamp:
+                entry += '    <lastmod>%s</lastmod>\n' % stamp
+            entry += ('    <changefreq>monthly</changefreq>\n'
+                      '    <priority>0.5</priority>\n  </url>\n')
+            text = text.replace('</urlset>', entry + '</urlset>', 1)
+            added += 1
+    if True:
+        save(sitemap_path, text)
+
+    for path in english_pages():
+        text, nl = load(path)
+        if not is_html(text):
+            continue
+        page = rel(path)
+        langs = [lang for lang in pub.get(page, [])
+                 if (language_stats(page, lang) or {}).get('hand')]
+        new = apply_english_page(text, nl, langs)
+        if new != text:
+            save(path, new)
+            changed.append(page)
+
+    print('mode: %s' % mode)
+    print('files changed: %d' % len(changed))
+    print('sitemap translated URLs added: %d' % added)
+    for name in changed:
+        print('  -', name)
     return 0
 
 
 def main(argv):
-    if len(argv) != 1 or argv[0] not in ('disable', 'enable', 'status'):
+    if len(argv) != 1 or argv[0] not in ('disable', 'enable', 'apply', 'status'):
         print(__doc__.strip().splitlines()[0])
-        print('usage: python tools/translations-toggle.py disable|enable|status')
+        print('usage: python tools/translations-toggle.py disable|enable|apply|status')
         return 2
     if argv[0] == 'status':
         return status()
+    if argv[0] == 'apply':
+        return apply()
     return run(argv[0])
 
 

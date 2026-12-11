@@ -252,13 +252,31 @@ def sitemap(rels):
     write(path, xml)
 
 
+def manual_tool():
+    """tools/i18n-manual.py, loaded from the repository."""
+    import importlib.util
+    path = os.path.join(ROOT, 'tools', 'i18n-manual.py')
+    spec = importlib.util.spec_from_file_location('i18n_manual', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def build():
     rels = pages()
     for rel in rels:
         english_page(rel)
+    hand = manual_tool()
+    hand.ALL_PUBLISHED = hand.published()
     count = 0
+    hand_count = 0
     for rel in rels:
         for lang in LANGS:
+            if hand.complete(rel, lang):
+                problems = []
+                hand.render(rel, lang, hand.ALL_PUBLISHED.get(rel, []), problems)
+                hand_count += 1
+                continue
             pack_path = os.path.join(ROOT, 'i18n', 'pages', '%s.%s.json' % (slug(rel), lang))
             if not os.path.exists(pack_path):
                 raise SystemExit('missing pack: %s' % pack_path)
@@ -266,8 +284,10 @@ def build():
             localized_page(rel, lang, pack)
             count += 1
     sitemap(rels)
-    print('english pages: %d | translated pages: %d | sitemap entries: %d'
-          % (len(rels), count, len(rels) * (len(LANGS) + 1)))
+    print('english pages: %d | translated pages: %d | hand pages: %d'
+          % (len(rels), count, hand_count))
+    print('run python tools/translations-toggle.py apply next, so only the '
+          'pages in i18n/published.txt stay indexable')
 
 
 class Balance(HTMLParser):
@@ -294,20 +314,24 @@ class Balance(HTMLParser):
 
 def check():
     rels = pages()
+    hand = manual_tool()
+    pub = hand.published()
+    hand.ALL_PUBLISHED = pub
     problems = []
     checked = 0
     for rel in rels:
         source = read(os.path.join(ROOT, rel))
+        live = [lang for lang in pub.get(rel, []) if hand.complete(rel, lang)]
         if 'rel="alternate"' not in source:
             problems.append('%s: no hreflang' % rel)
         if 'hreflang="x-default" href="%s"' % page_url(rel) not in source:
             problems.append('%s: x-default is not the English URL' % rel)
         if 'site-i18n.js' in source:
             problems.append('%s: old runtime i18n still wired' % rel)
-        if '/lang-switch.js' not in source:
+        if live and '/lang-switch.js' not in source:
             problems.append('%s: switcher missing' % rel)
 
-        for lang in LANGS:
+        for lang in live:
             out = output_rel(rel, lang)
             path = os.path.join(ROOT, out)
             if not os.path.exists(path):
@@ -338,7 +362,8 @@ def check():
 
     # every hreflang target must be a real file
     for rel in rels:
-        for lang in ['en'] + LANGS:
+        live = [lang for lang in pub.get(rel, []) if hand.complete(rel, lang)]
+        for lang in ['en'] + live:
             url = page_url(rel, lang)
             target = url[len(BASE) + 1:]
             if not target or target.endswith('/'):
@@ -348,7 +373,8 @@ def check():
 
     xml = read(os.path.join(ROOT, 'sitemap.xml'))
     for rel in rels:
-        for lang in ['en'] + LANGS:
+        live = [lang for lang in pub.get(rel, []) if hand.complete(rel, lang)]
+        for lang in ['en'] + live:
             if '<loc>%s</loc>' % page_url(rel, lang) not in xml:
                 problems.append('sitemap missing %s' % page_url(rel, lang))
 

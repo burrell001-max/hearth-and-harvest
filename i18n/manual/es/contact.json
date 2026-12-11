@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "title": "Contacto | Hearth & Harvest",
+  "description": "Cómo escribir a Hearth & Harvest: preguntas sobre recetas, correcciones y permisos, y qué pasa con los correos que se envían."
+ },
+ "text": {
+  "Contact Hearth & Harvest": "Contacta con Hearth & Harvest",
+  "Questions about a recipe, a correction, or something that did not turn out the way the page described? Email is the only contact channel, and every message is read.": "¿Dudas sobre una receta, una corrección o algo que no salió como lo describe la página? El correo electrónico es el único canal de contacto y todos los mensajes se leen.",
+  "Email": "Correo electrónico",
+  "Replies usually take a few business days. The site is run by Kent B Williams alongside other work, so a message sent on a Friday may not be answered until the middle of the following week. If your question is about a specific recipe, put the recipe name in the subject line.": "Las respuestas suelen tardar unos días laborables. Kent B Williams lleva el sitio junto con otros trabajos, así que un mensaje enviado un viernes puede no tener respuesta hasta mediados de la semana siguiente. Si tu pregunta es sobre una receta concreta, pon el nombre de la receta en el asunto.",
+  "What to include": "Qué incluir",
+  "For a recipe question, the recipe name and the step you are stuck on are enough. For a correction, it helps to know what the page says, what happened when you cooked it, and roughly what equipment you used, since pan size and oven calibration explain a lot of differences. For a substitution question, mention what you have in the cupboard and what you are trying to avoid, and you will get a more useful answer than a simple yes or no.": "Para una pregunta sobre una receta, basta con el nombre de la receta y el paso en el que te has quedado. Para una corrección, ayuda saber qué dice la página, qué pasó cuando lo cocinaste y, más o menos, qué utensilios usaste, porque el tamaño de la sartén y la calibración del horno explican muchas diferencias. Para una pregunta sobre sustituciones, cuenta lo que tienes en la despensa y lo que quieres evitar, y recibirás una respuesta más útil que un simple sí o no.",
+  "What the site can and cannot help with": "En qué puede ayudar el sitio y en qué no",
+  "Hearth & Harvest can answer questions about the recipes published here, correct errors on its own pages, and discuss advertising or licensing enquiries. It cannot give medical, legal or financial advice, and it cannot take responsibility for how a recipe turns out in your kitchen, since ingredients, equipment and oven temperatures vary.": "Hearth & Harvest puede responder preguntas sobre las recetas publicadas aquí, corregir errores en sus propias páginas y hablar de publicidad o de permisos. No puede dar consejos médicos, legales ni financieros, ni puede responsabilizarse de cómo sale una receta en tu cocina, porque los ingredientes, los utensilios y las temperaturas del horno varían.",
+  "Advertising and permissions": "Publicidad y permisos",
+  "For advertising, sponsorship or permission to reproduce a recipe or photograph, use the same address and say what you have in mind. Recipes and photographs on this site may not be republished without permission; the": "Para publicidad, patrocinio o permiso para reproducir una receta o una fotografía, usa la misma dirección y cuenta qué tienes en mente. Las recetas y las fotografías de este sitio no se pueden volver a publicar sin permiso; los",
+  "terms of use": "términos de uso",
+  "explain what is and is not allowed.": "explican qué está permitido y qué no.",
+  "Privacy": "Privacidad",
+  "Email sent to the address above is used only to reply to you. It is not added to a mailing list, sold or shared, and it can be deleted on request. The": "El correo enviado a la dirección de arriba se usa solo para responderte. No se añade a ninguna lista de correo, no se vende ni se comparte, y se puede borrar si lo pides. La",
+  "explains how to ask for that, and what the site's advertising and analytics partners collect when you browse.": "explica cómo pedirlo y qué recogen los socios de publicidad y analítica del sitio cuando navegas."
+ }
+}

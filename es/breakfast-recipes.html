@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
-<script data-lang-redirect>(function(){var m=/[?&]lang=(en|es|fr|de|pt|it|nl|ja|ko|ar)(?:&|#|$)/.exec(location.search);if(!m)return;var c=m[1];var p=location.pathname.split("/");if(p[1]&&["es","fr","de","pt","it","nl","ja","ko","ar"].indexOf(p[1])>=0){p.splice(1,1);}p=p.join("/")||"/";location.replace((c==="en"?"":"/"+c)+p+location.hash);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="translation" content="manual">
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -15,21 +15,13 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8VJ4P5S9PY');</script>
 <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 <title>Recetas de desayuno | Hearth &amp; Harvest</title>
-<meta name="description" content="Mañanas lentas y rápidas: tortitas, gofres, huevos, avena y batidos que hacen que la primera comida cuente.">
+<meta name="description" content="Desayunos para mañanas tranquilas y para mañanas con prisa: tortitas, gofres, huevos, avena y batidos, con tiempos y notas de cada receta.">
 <link rel="canonical" href="https://hearth-and-harvest.xyz/es/breakfast-recipes.html">
 <link rel="alternate" hreflang="en" href="https://hearth-and-harvest.xyz/breakfast-recipes.html">
 <link rel="alternate" hreflang="es" href="https://hearth-and-harvest.xyz/es/breakfast-recipes.html">
-<link rel="alternate" hreflang="fr" href="https://hearth-and-harvest.xyz/fr/breakfast-recipes.html">
-<link rel="alternate" hreflang="de" href="https://hearth-and-harvest.xyz/de/breakfast-recipes.html">
-<link rel="alternate" hreflang="pt" href="https://hearth-and-harvest.xyz/pt/breakfast-recipes.html">
-<link rel="alternate" hreflang="it" href="https://hearth-and-harvest.xyz/it/breakfast-recipes.html">
-<link rel="alternate" hreflang="nl" href="https://hearth-and-harvest.xyz/nl/breakfast-recipes.html">
-<link rel="alternate" hreflang="ja" href="https://hearth-and-harvest.xyz/ja/breakfast-recipes.html">
-<link rel="alternate" hreflang="ko" href="https://hearth-and-harvest.xyz/ko/breakfast-recipes.html">
-<link rel="alternate" hreflang="ar" href="https://hearth-and-harvest.xyz/ar/breakfast-recipes.html">
 <link rel="alternate" hreflang="x-default" href="https://hearth-and-harvest.xyz/breakfast-recipes.html">
-<meta property="og:title" content="Recetas de desayuno">
-<meta property="og:description" content="Mañanas lentas y rápidas: tortitas, gofres, huevos, avena y batidos que hacen que la primera comida cuente.">
+<meta property="og:title" content="Recetas de desayuno | Hearth &amp; Harvest">
+<meta property="og:description" content="Desayunos para mañanas tranquilas y para mañanas con prisa: tortitas, gofres, huevos, avena y batidos, con tiempos y notas de cada receta.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hearth-and-harvest.xyz/es/breakfast-recipes.html">
 <meta property="og:image" content="https://hearth-and-harvest.xyz/assets/images/recipes/buttermilk-waffles.webp">
@@ -69,86 +61,114 @@
         footer .footer-social a { margin: 0 10px; }
         html[dir="rtl"] body { direction: rtl; }
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
-        .recipe-card img { width: 100%; max-width: 100%; height: auto; display: block; }
-</style>
+            .category-intro { max-width: 820px; margin: 12px auto 30px; padding: 0 20px;
+            color: var(--text-muted); font-size: 1.12rem; line-height: 1.6; }
+        .category-guide { max-width: 900px; margin: 0 auto 34px; padding: 0 20px;
+            color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
+        .category-guide h2 { color: var(--text-dark); font-size: 1.15rem;
+            margin: 24px 0 8px; border-left: 0; padding-left: 0; }
+        .category-guide p { margin: 0 0 10px; }
+        .category-guide a { color: var(--primary); }
+        .category-links { max-width: 1100px; margin: 34px auto 0; padding: 0 20px;
+            color: var(--text-muted); font-size: .95rem; }
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .recipe-grid > * { min-width: 0; }
+        .recipe-grid > a { text-decoration: none; color: inherit; }
+        .recipe-card { background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06); height: 100%; }
+        .recipe-card img { width: 100%; height: 220px; object-fit: cover; display: block;  max-width: 100%;}
+        @media (max-width: 620px) {
+            .recipe-grid { grid-template-columns: 1fr; gap: 20px; }
+            .recipe-card img { height: 200px; }
+        }
+    </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>
- <a href="index.html" class="logo">HearthHarvest</a>
- <nav>
- <a href="index.html#recipes">Recetas</a>
- <a href="index.html#categories">Categorías</a>
- <a href="blog/">Blog</a>
- <a href="about.html">Sobre nosotros</a>
- </nav>
+        <a href="index.html" class="logo">HearthHarvest</a>
+        <nav>
+            <a href="index.html#recipes">Recetas</a>
+            <a href="index.html#categories">Categorías</a>
+            <a href="/blog/">Blog</a>
+            <a href="about.html">Sobre nosotros</a>
+        </nav>
 
-<select id="langSelect" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option></select>
+  <select id="langSelect" class="lang-select" aria-label="Idioma"><option value="en">English</option><option value="es" selected>Español</option></select>
 </header>
     
     
 <main>
-    <a href="../index.html#recipes" class="back-link">&larr; Recetas</a>
+    <a href="index.html#recipes" class="back-link">← Todas las recetas</a>
     <h1>Recetas de desayuno</h1>
-    <p class="category-intro">Mañanas lentas y rápidas: tortitas, gofres, huevos, avena y batidos que hacen que la primera comida cuente.</p>
+    <p class="category-intro">Mañanas tranquilas y mañanas con prisa: tortitas, gofres, huevos, avena y batidos para que la primera comida cuente.</p>
+    <div class="category-guide">
+      <h2>Diez minutos o menos</h2>
+      <p><a href="/loaded-avocado-toast.html">La tostada de aguacate completa</a> es lo más rápido de cocinar aquí, con diez minutos, y <a href="/strawberry-smoothie.html">el batido de fresa</a> tarda menos. <a href="/overnight-oats.html">La avena nocturna</a> son cinco minutos de trabajo la noche antes y nada por la mañana, lo que la convierte en la opción práctica un día de trabajo.</p>
+      <h2>Para una mesa llena de gente</h2>
+      <p><a href="/classic-fluffy-pancakes.html">Las tortitas esponjosas</a> tardan 25 minutos para una tanda de unas doce, y <a href="/buttermilk-waffles.html">los gofres de buttermilk</a> necesitan 30 porque la masa se cocina de uno en uno. Para mucha gente y sin nadie de pie junto al fuego, <a href="/cinnamon-french-toast-casserole.html">las torrijas horneadas a la canela</a> se montan la noche antes y se hornean en una sola fuente.</p>
+      <h2>Cuando quieres algo salado</h2>
+      <p><a href="/chickpea-shakshuka.html">La shakshuka de garbanzos</a> cocina los huevos en una salsa de tomate especiada en una sola sartén y tarda unos 40 minutos. <a href="/veggie-egg-muffin-cups.html">Los muffins de huevo con verduras</a> hornean desayunos para toda una semana de una vez y se recaliendan en un minuto.</p>
+    </div>
     <div class="recipe-grid">
-<a href="classic-fluffy-pancakes.html" style="text-decoration: none; color: inherit;">
+<a href="/classic-fluffy-pancakes.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/classic-fluffy-pancakes.webp" alt="Panqueques esponjosos clásicos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/classic-fluffy-pancakes.webp" alt="Tortitas esponjosas clásicas" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Panqueques esponjosos clásicos</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Panqueques gruesos, dorados, estilo restaurante hechos a partir de cero. Perfectamente suave y listo para el jarabe de arce puro.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Tortitas esponjosas clásicas</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Tortitas gruesas y doradas, como de restaurante, hechas desde cero. Tiernas y listas para el sirope de arce.</p>
                         </div>
                     </article>
                 </a>
-<a href="strawberry-smoothie.html" style="text-decoration: none; color: inherit;">
+<a href="/strawberry-smoothie.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/strawberry-smoothie.webp" alt="Batido refrescante de fresa" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/strawberry-smoothie.webp" alt="Batido de fresa refrescante" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Batido refrescante de fresa</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Una mezcla refrescante y saludable de fresas dulces, yogur cremoso y banana fría para un impulso perfecto de la mañana.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Batido de fresa</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Una mezcla refrescante y sana de fresas dulces, yogur cremoso y plátano frío para empezar bien la mañana.</p>
                         </div>
                     </article>
                 </a>
-<a href="banana-bread.html" style="text-decoration: none; color: inherit;">
+<a href="/banana-bread.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/banana-bread.webp" alt="Pan De Plátano" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/banana-bread.webp" alt="Pan de plátano" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Pan De Plátano</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Pan humedecido y de sabor plátano con corteza dorada.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Pan de plátano</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Pan de plátano húmedo, con mucho sabor a plátano y una costra dorada.</p>
                         </div>
                     </article>
                 </a>
-<a href="blueberry-muffins.html" style="text-decoration: none; color: inherit;">
+<a href="/blueberry-muffins.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
                         <img src="/assets/images/recipes/blueberry-muffins.webp" alt="Muffins de arándanos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
                             <h3 style="margin: 8px 0 12px 0;">Muffins de arándanos</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Muffins de estilo panadería con una dorada dorada dorada y jugosos arándanos.</p>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Muffins de panadería con la parte de arriba dorada y abombada, y arándanos jugosos.</p>
                         </div>
                     </article>
                 </a>
-<a href="berry-baked-oatmeal.html" style="text-decoration: none; color: inherit;">
+<a href="/berry-baked-oatmeal.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/berry-baked-oatmeal.webp" alt="Avena horneada con frutos rojos variados" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/berry-baked-oatmeal.webp" alt="Avena horneada con frutos rojos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Avena horneada con frutos rojos variados</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Avena caliente horneada con bayas mezcladas en un horno caliente, naturalmente endulzado.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Avena horneada con frutos rojos</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Avena contundente horneada con frutos rojos: un desayuno templado, endulzado de forma natural.</p>
                         </div>
                     </article>
                 </a>
-<a href="classic-french-toast.html" style="text-decoration: none; color: inherit;">
+<a href="/classic-french-toast.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/classic-french-toast.webp" alt="Tostada Francesa Brioche Clásica" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/classic-french-toast.webp" alt="Torrijas clásicas de brioche" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Tostada Francesa Brioche Clásica</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Brioche de corte grueso empapado en un cuarteto de vainilla de canela y recubierto a la perfección dorada.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Torrijas clásicas</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Brioche grueso, empapado en crema de canela y vainilla y pasado por la plancha hasta dorarse.</p>
                         </div>
                     </article>
                 </a>
@@ -164,63 +184,63 @@
 </script>
 </div>
 
-<a href="lemon-blueberry-muffins.html" style="text-decoration: none; color: inherit;">
+<a href="/lemon-blueberry-muffins.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/lemon-blueberry-muffins.webp" alt="Muffins de panadería con limón y arándanos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/lemon-blueberry-muffins.webp" alt="Muffins de limón y arándanos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Muffins de panadería con limón y arándanos</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Brillantes magdalenas con estrangulamiento con arándanos jugosos.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Muffins de limón y arándanos</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Muffins con ralladura de limón y arándanos jugosos por dentro.</p>
                         </div>
                     </article>
                 </a>
-<a href="loaded-avocado-toast.html" style="text-decoration: none; color: inherit;">
+<a href="/loaded-avocado-toast.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/loaded-avocado-toast.webp" alt="Tostada De Aguacate Cargada" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/loaded-avocado-toast.webp" alt="Tostada de aguacate completa" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Tostada De Aguacate Cargada</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Aguacate picado apilado alto con un huevo suave, copos de chile, y todo condimento.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Tostada de aguacate completa</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Aguacate machacado con un huevo blando, guindilla en copos y mezcla de especias por encima.</p>
                         </div>
                     </article>
                 </a>
-<a href="overnight-oats.html" style="text-decoration: none; color: inherit;">
+<a href="/overnight-oats.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
                         <img src="/assets/images/recipes/overnight-oats.webp" alt="Avena nocturna con frutos rojos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
                             <h3 style="margin: 8px 0 12px 0;">Avena nocturna con frutos rojos</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Un desayuno sin coco, maquillaje de avena cremosa, semillas de chia y bayas mezcladas frescas.</p>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Un desayuno sin cocción y preparado con antelación: avena cremosa, semillas de chía y frutos rojos frescos.</p>
                         </div>
                     </article>
                 </a>
-<a href="veggie-egg-muffin-cups.html" style="text-decoration: none; color: inherit;">
+<a href="/veggie-egg-muffin-cups.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/veggie-egg-muffin-cups.webp" alt="Tazas para muffins de huevo y verduras" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/veggie-egg-muffin-cups.webp" alt="Muffins de huevo con verduras" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Tazas para muffins de huevo y verduras</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Gafas de huevo ricas en proteínas con espinacas, pimienta y cheddar.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Muffins de huevo con verduras</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Muffins de huevo esponjosos y ricos en proteína, con espinaca, pimiento y cheddar.</p>
                         </div>
                     </article>
                 </a>
-<a href="cinnamon-french-toast-casserole.html" style="text-decoration: none; color: inherit;">
+<a href="/cinnamon-french-toast-casserole.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/cinnamon-french-toast-casserole.webp" alt="Cazuela De Tostadas Francesas Y Canela" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/cinnamon-french-toast-casserole.webp" alt="Torrijas horneadas a la canela" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Cazuela De Tostadas Francesas Y Canela</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Hacer-ahead canela costard hornear con una topping de azúcar marrón.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Torrijas horneadas a la canela</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Horneado de crema a la canela para preparar con antelación, con cobertura de azúcar moreno.</p>
                         </div>
                     </article>
                 </a>
-<a href="chickpea-shakshuka.html" style="text-decoration: none; color: inherit;">
+<a href="/chickpea-shakshuka.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/chickpea-shakshuka.webp" alt="Shakshuka de garbanzos" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/chickpea-shakshuka.webp" alt="Shakshuka de garbanzos en sartén de hierro, con huevos escalfados en salsa de tomate y pimiento, feta desmenuzado y perejil" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
                             <h3 style="margin: 8px 0 12px 0;">Shakshuka de garbanzos</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Huevos picados en un tomate picante y salsa de pimienta con garbanzos, feta y pan para el scooping. Funciona a cualquier hora.</p>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Huevos escalfados en una salsa ahumada de tomate y pimiento, con garbanzos y feta, y pan para mojar. Vale a cualquier hora.</p>
                         </div>
                     </article>
                 </a>
@@ -236,22 +256,22 @@
 </script>
 </div>
 
-<a href="buttermilk-waffles.html" style="text-decoration: none; color: inherit;">
+<a href="/buttermilk-waffles.html" style="text-decoration: none; color: inherit;">
                     <article class="recipe-card">
-                        <img src="/assets/images/recipes/buttermilk-waffles.webp" alt="Waffles de suero de leche" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
+                        <img src="/assets/images/recipes/buttermilk-waffles.webp" alt="Una torre de gofres dorados de buttermilk con mantequilla fundida, sirope de arce, fresas y un tenedor en un plato blanco" loading="lazy" width="1200" height="800" onerror="handleImgError(this)">
                         <div style="padding: 20px;">
                             <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Desayuno</span>
-                            <h3 style="margin: 8px 0 12px 0;">Waffles de suero de leche</h3>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Los blancos de huevo batidos se doblaron al final, y una plancha caliente apropiadamente. Arranca afuera, luz dentro, nunca cojea.</p>
+                            <h3 style="margin: 8px 0 12px 0;">Gofres de buttermilk</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">Claras montadas añadidas al final y una sartén de hierro bien caliente. Crujiente por fuera, ligero por dentro, nunca mustio.</p>
                         </div>
                     </article>
                 </a>
     </div>
-    <p class="category-links"><strong>Explorar categorías:</strong> <a href="dinner-recipes.html">Cena</a> &middot; <a href="dessert-recipes.html">Postre</a> &middot; <a href="healthy-recipes.html">Saludable</a> &middot; <a href="quick-meals-recipes.html">Comidas rápidas</a></p>
+    <p class="category-links"><strong>Ver categorías:</strong> <a href="dinner-recipes.html">Cena</a> &middot; <a href="dessert-recipes.html">Postre</a> &middot; <a href="healthy-recipes.html">Sano</a> &middot; <a href="quick-meals-recipes.html">Comidas rápidas</a></p>
 </main>
 <footer>
- <a href="index.html">Home</a> &middot; <a href="blog/">Blog</a> &middot; <a href="about.html">Sobre nosotros</a> &middot; <a href="contact.html">Contacto</a> &middot; <a href="privacy-policy.html">Política de privacidad</a> &middot; <a href="cookie-policy.html">Política de cookies</a> &middot; <a href="terms.html">Términos de uso</a> &middot; <a href="#" id="privacy-settings">Privacy and cookie settings</a>
- </footer>
+        <a href="index.html">Inicio</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="about.html">Sobre nosotros</a> &middot; <a href="contact.html">Contacto</a> &middot; <a href="privacy-policy.html">Política de privacidad</a> &middot; <a href="/cookie-policy.html">Política de cookies</a> &middot; <a href="terms.html">Términos de uso</a> &middot; <a href="#" id="privacy-settings">Ajustes de privacidad y cookies</a>
+    </footer>
 
 <script>
 (function () {

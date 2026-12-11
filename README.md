@@ -43,6 +43,54 @@ The site is still one linear history: `git branch pre-adsense-fixes` holds the
 tree as it was before the first `disable`, in case a page needs to be compared
 byte for byte.
 
+## Hand translations: `i18n/published.txt`
+
+The ten most important pages are translated by hand and published one page at a
+time. `i18n/published.txt` is the list that decides which page is live in which
+language:
+
+```
+index.html es fr de          # page, then the languages to publish it in
+about.html es
+```
+
+A page stays hidden until its hand text exists, so a language can be listed
+before the translation is ready. Nothing else about the site changes: every page
+that is not in the list keeps the `noindex` tag, no ads and no sitemap entry.
+
+Hand text lives in `i18n/manual/<lang>/`:
+
+- `glossary.json` holds text shared by several pages (recipe card titles and
+descriptions, header, footer, buttons);
+- `<page>.json` holds the text of one page, plus its title and description.
+
+Each file is a map from the English text to the translation. The builder replaces
+text nodes and `alt`, `placeholder`, `aria-label` and `title` values in the
+header, main, footer and home hero of the English page, and fails on any string
+that has no translation. No HTML is written by hand.
+
+The build order is:
+
+```bash
+python tools/i18n-manual.py extract es   # add new strings to the packs
+python tools/i18n-manual.py check es     # list the strings still missing
+python tools/i18n-manual.py build es     # write es/<page>
+python tools/translations-toggle.py apply   # set what is live and what is hidden
+python tools/verify-adsense-review.py    # confirm the state
+```
+
+`tools/translations-toggle.py apply` reads `i18n/published.txt`, makes those
+pages indexable and gives them their ads back, and gives every other page its
+`noindex` tag back. It also trims the language selector and the hreflang links of
+an English page to the languages that page is really published in. It is safe to
+run twice.
+
+`tools/i18n-static.py` builds a hand page from its hand pack when one exists, so
+a full rebuild does not put the machine text back. Run `apply` afterwards.
+
+A translated page links to an English recipe page when that recipe is not
+published in the same language, so a reader never lands on machine text.
+
 ## Recipe pages: steps, tools and checks
 
 Every English recipe page carries a servings scaler, a US/metric switch and a
