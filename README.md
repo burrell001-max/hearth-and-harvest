@@ -119,6 +119,50 @@ script only changes them when a reader asks.
   `lastmod` for the pages that `git diff` says changed, and leaves every other
   page alone. `datePublished` is never touched.
 
+## Crawlable URLs: one address per page
+
+A folder page is linked by its folder address, never by `index.html`:
+
+```
+/                 not /index.html
+/blog/            not /blog/index.html
+/es/              not /es/index.html
+```
+
+Each page's `<link rel="canonical">` names that same address, so a crawler that
+sees `/index.html` files it as an alternate, not as a page. Two tools keep this
+true:
+
+- `tools/check-seo.py` walks every page and fails on a missing or wrong
+  canonical, a link through `index.html` or `www`, an `http` link, a `?lang=`
+  link, a missing hreflang target, or a sitemap that does not list exactly the
+  indexable pages. `--list` prints the indexable URL list.
+- `tools/fix-seo-links.py` rewrites `index.html` links to folder URLs and
+  repairs a glued hreflang prefix (`/esabout.html` -> `/es/about.html`). Safe to
+  run twice.
+
+Run `check-seo.py` after any rebuild, and after `translations-toggle.py apply`.
+
+## Unique page titles
+
+Every page has one unique title in the form `Page Name | Hearth & Harvest`, and
+the translated pages have their title translated into their own language with
+the brand left as `Hearth & Harvest`. `tools/check-titles.py` walks the English
+pages and all nine language folders and fails on a duplicate title, an empty or
+missing title, a title over 65 characters, a title without the brand, a title
+that still matches its English page, or a mismatch between `<title>`, `og:title`,
+`twitter:title` and the page JSON-LD name or headline:
+
+```bash
+python tools/check-titles.py
+```
+
+Curated translated titles live in `i18n/titles.json`. Apply them to the i18n
+page packs with `python tools/fix-titles.py`, then rebuild the pages with
+`python tools/i18n-static.py`.
+
+## Recipe pages: steps, tools and checks
+
 The five category pages carry a hand-written introduction that helps a reader
 choose between the recipes in that category. `tools/build-category-pages.py`
 still builds the page shell and the translated packs, but it would overwrite

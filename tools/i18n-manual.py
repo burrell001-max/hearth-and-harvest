@@ -33,6 +33,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import titles as title_rules  # noqa: E402
 BASE = 'https://hearth-and-harvest.xyz'
 LANGS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
 RTL = {'ar'}
@@ -429,6 +431,7 @@ def render(page, lang, langs, problems):
         document = document.replace('</body>', '<script src="/lang-switch.js"></script>\n</body>', 1)
 
     document = document.replace('"inLanguage": "en"', '"inLanguage": "%s"' % lang)
+    document = title_rules.sync_head(document, title)
     write(os.path.join(ROOT, lang + '/' + page), document)
     return document
 
