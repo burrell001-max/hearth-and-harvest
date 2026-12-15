@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script data-lang-redirect>(function(){var m=/[?&]lang=(en|es|fr|de|pt|it|nl|ja|ko|ar)(?:&|#|$)/.exec(location.search);if(!m)return;var c=m[1];var p=location.pathname.split("/");if(p[1]&&["es","fr","de","pt","it","nl","ja","ko","ar"].indexOf(p[1])>=0){p.splice(1,1);}p=p.join("/")||"/";location.replace((c==="en"?"":"/"+c)+p+location.hash);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -15,7 +16,8 @@
 <title>Page Not Found | Hearth &amp; Harvest</title>
 <meta name="description" content="The page you asked for is not on Hearth &amp; Harvest. Browse the recipe collection or head back to the main homepage.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Page Not Found | Hearth &amp; Harvest">
+<meta property="og:title" content="Page Not Found | Hearth &amp; Harvest"
+<meta name="twitter:title" content="Page Not Found | Hearth &amp; Harvest">>
 <meta property="og:description" content="The page you asked for is not on Hearth &amp; Harvest. Browse the recipe collection or head back to the main homepage.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hearth-and-harvest.xyz/404.html">
@@ -51,23 +53,35 @@
 </head>
 <body>
     <header>
-        <a href="index.html" class="logo">HearthHarvest</a>
+        <a href="/" class="logo">HearthHarvest</a>
         <nav>
-            <a href="index.html#recipes">Recipes</a>
-            <a href="index.html#categories">Categories</a>
+            <a href="/#recipes">Recipes</a>
+            <a href="/#categories">Categories</a>
             <a href="blog/">Blog</a>
             <a href="about.html">About</a>
         </nav>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
 </header>
     <main class="container">
         <h1>Page not found</h1>
         <p class="lede">This page is not on the menu. It may have been renamed, or the link that brought you here may have a typo in it.</p>
         <p>The recipe collection is still where you left it, with dinner, breakfast, dessert, healthy and quick meal ideas, each with ingredients, numbered steps and notes on what to watch for.</p>
-        <p><a href="index.html">Back to the homepage</a> &middot; <a href="index.html#recipes">Browse all recipes</a> &middot; <a href="contact.html">Tell us about the broken link</a></p>
+        <p><a href="/">Back to the homepage</a> &middot; <a href="/#recipes">Browse all recipes</a> &middot; <a href="contact.html">Tell us about the broken link</a></p>
         <p>If you followed a link from another site and it led here, the <a href="contact.html">contact page</a> is the quickest way to report it, and it helps to include the page you were trying to reach.</p>
     </main>
     <footer>
-        <a href="index.html">Home</a> &middot; <a href="blog/">Blog</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="cookie-policy.html">Cookie Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="#" id="privacy-settings">Privacy and cookie settings</a>
+        <a href="/">Home</a> &middot; <a href="blog/">Blog</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="cookie-policy.html">Cookie Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="#" id="privacy-settings">Privacy and cookie settings</a>
     </footer>
 
 <script>
@@ -88,5 +102,6 @@
 <script src="i18n-languages.js?v=20261205"></script>
 <script src="i18n-chrome.js?v=20261205"></script>
 <script src="site-i18n.js?v=20261205"></script>
+<script src="/lang-switch.js"></script>
 </body>
 </html>

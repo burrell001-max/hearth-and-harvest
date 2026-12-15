@@ -302,6 +302,10 @@ def enable_english_page(text, nl):
         if pos >= 0:
             block = '      ' + SWITCHER.replace('\n', nl + '    ') + nl
             text = text[:pos] + block + text[pos:]
+    else:
+        full = SWITCHER.replace('\n', nl + '    ')
+        text = re.sub(r'<select\b[^>]*\bid="langSelect"[^>]*>.*?</select>',
+                      lambda m: full, text, count=1, flags=re.S | re.I)
     if 'lang-switch.js' not in text:
         pos = text.rfind('</body>')
         if pos >= 0:
@@ -427,8 +431,6 @@ def status():
         if not is_html(text):
             continue
         en_total += 1
-        if rel(path) in pub:
-            continue
         if 'id="langSelect"' in text:
             en_switcher += 1
         if re.search(r'hreflang="(?:es|fr|de|pt|it|nl|ja|ko|ar)"', text):
@@ -533,7 +535,9 @@ def apply_english_page(text, nl, langs):
             canonical = CANONICAL.search(text)
             if canonical:
                 href = canonical.group(1).strip()
-                path = href.split('://', 1)[-1].split('/', 1)[-1]
+                # keep the leading slash: /about.html and /, never esabout.html
+                rest = href.split('://', 1)[-1]
+                path = '/' + rest.split('/', 1)[1] if '/' in rest else '/'
                 links = ''.join(
                     '<link rel="alternate" hreflang="%s" href="%s/%s%s">%s'
                     % (lang, BASE, lang, path, nl) for lang in LANGS if lang in langs)

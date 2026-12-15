@@ -222,7 +222,7 @@ def meta_block(page, cards, english_names, is_en=True):
     collection = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        'name': page['title'],
+        'name': '%s | Hearth & Harvest' % page['title'],
         'description': page['intro'],
         'url': url,
         'inLanguage': 'en',
@@ -278,9 +278,18 @@ def head(page, cards, english_names):
     head = re.sub(r'(?is)<meta property="og:image" content="[^"]*">',
                   '<meta property="og:image" content="%s/%s">'
                   % (BASE, page['image']), head)
-    head = re.sub(r'(?is)<meta name="twitter:title" content="[^"]*">',
-                  '<meta name="twitter:title" content="%s | Hearth &amp; Harvest">'
-                  % escape_attr(page['title']), head)
+    if 'name="twitter:title"' in head:
+        head = re.sub(r'(?is)<meta name="twitter:title" content="[^"]*">',
+                      '<meta name="twitter:title" content="%s | Hearth &amp; Harvest">'
+                      % escape_attr(page['title']), head)
+    else:
+        tag = ('<meta name="twitter:title" content="%s | Hearth &amp; Harvest">'
+               % escape_attr(page['title']))
+        card = '<meta name="twitter:card" content="summary_large_image">'
+        if card in head:
+            head = head.replace(card, card + '\n' + tag, 1)
+        else:
+            head = head + tag + '\n'
     head = re.sub(r'(?is)<meta name="twitter:description" content="[^"]*">',
                   '<meta name="twitter:description" content="%s">'
                   % escape_attr(page['intro']), head)
@@ -327,7 +336,7 @@ def page_html(page, cards, english_names):
         for other in CATS if other['slug'] != page['slug'])
     main = """
 <main>
-    <a href="index.html#recipes" class="back-link">&larr; All recipes</a>
+    <a href="/#recipes" class="back-link">&larr; All recipes</a>
     <h1>%s</h1>
     <p class="category-intro">%s</p>
     <div class="category-guide">
@@ -387,7 +396,7 @@ def translated_main(page, lang, data, cards, english_blocks, back, browse):
         '<a href="%s">%s</a>' % (other['slug'], LABELS[other['key']][lang])
         for other in CATS if other['slug'] != page['slug'])
     return """
-    <a href="../index.html#recipes" class="back-link">&larr; %s</a>
+    <a href="/#recipes" class="back-link">&larr; %s</a>
     <h1>%s</h1>
     <p class="category-intro">%s</p>
     <div class="recipe-grid">
@@ -523,13 +532,15 @@ def main():
                            if s['sel'] == 'header')
             footer = next(s['html'] for s in shell['sections']
                           if s['sel'] == 'footer')
+            full_title = ('%s | Hearth &amp; Harvest'
+                          % escape_attr(page['title_tr'][lang]))
             pack = {
                 'v': 1,
                 'meta': {
-                    'title': '%s | Hearth &amp; Harvest'
-                             % escape_attr(page['title_tr'][lang]),
+                    'title': full_title,
                     'description': escape_attr(page['intro_tr'][lang]),
-                    'ogTitle': escape_attr(page['title_tr'][lang]),
+                    'ogTitle': full_title,
+                    'twitterTitle': full_title,
                     'ogDescription': escape_attr(page['intro_tr'][lang]),
                 },
                 'sections': [
