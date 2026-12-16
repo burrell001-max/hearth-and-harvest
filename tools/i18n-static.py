@@ -29,6 +29,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from adsense_infeed import insert_ads  # noqa: E402
+import titles as title_rules  # noqa: E402
 
 BASE = 'https://hearth-and-harvest.xyz'
 LANGS = ['es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar']
@@ -174,6 +175,7 @@ def english_page(rel):
     document = re.sub(r'(<link rel="canonical"[^>]*>)', r'\1\n' + hreflang_block(rel), document, count=1)
     document = add_switcher(document)
     document = document.replace('<head>', '<head>\n' + REDIRECT, 1)
+    document = title_rules.sync_head(document, title_rules.extract_title(document))
     write(os.path.join(ROOT, rel), insert_ads(document))
 
 
@@ -183,9 +185,15 @@ def localized_page(rel, lang, pack):
     meta = pack.get('meta') or {}
     translated = {s['sel']: s['html'] for s in pack.get('sections', [])}
 
-    title = meta.get('title') or re.search(r'<title>(.*?)</title>', source, re.S).group(1)
+    source_title = title_rules.extract_title(source)
+    title = title_rules.plain_title(meta.get('title') or '')
+    if not title or title == source_title:
+        title = title_rules.title_override(lang, slug(rel))
+    if not title or title == source_title:
+        raise SystemExit('%s/%s: translated title is missing or still English'
+                         % (rel, lang))
     description = meta.get('description') or ''
-    og_title = meta.get('ogTitle') or title
+    og_title = title
     og_description = meta.get('ogDescription') or description
 
     document = re.sub(r'<html lang="en">', '<html lang="%s" dir="%s">'
@@ -233,6 +241,7 @@ def localized_page(rel, lang, pack):
     if '"@type": "Recipe"' in document and '"inLanguage"' not in document:
         document = document.replace('"@type": "Recipe",',
                                     '"@type": "Recipe",\n  "inLanguage": "%s",' % lang, 1)
+    document = title_rules.sync_head(document, title)
 
     write(os.path.join(ROOT, output_rel(rel, lang)), document)
 
@@ -262,6 +271,18 @@ def manual_tool():
     return module
 
 
+def sync_special_pages():
+    """Keep the title and head metadata in step on pages outside the build list."""
+    for rel in ('404.html',):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        document = read(path)
+        new = title_rules.sync_head(document, title_rules.extract_title(document))
+        if new != document:
+            write(path, new)
+
+
 def build():
     rels = pages()
     for rel in rels:
@@ -283,6 +304,7 @@ def build():
             pack = json.load(open(pack_path, encoding='utf-8'))
             localized_page(rel, lang, pack)
             count += 1
+    sync_special_pages()
     sitemap(rels)
     print('english pages: %d | translated pages: %d | hand pages: %d'
           % (len(rels), count, hand_count))

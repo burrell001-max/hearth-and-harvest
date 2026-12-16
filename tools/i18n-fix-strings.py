@@ -24,6 +24,7 @@ import collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from i18n_gtx import escape_attr, load_cache, translate_lines  # noqa: E402
+from titles import (BRAND, MAX_LEN, SUFFIX, load_overrides, plain_title)  # noqa: E402
 
 BASE = 'https://hearth-and-harvest.xyz'
 VERSION = '20261202'
@@ -258,8 +259,17 @@ def fix_recipe(main, meta, lang, slug, english_h1, category, name,
     main = clean(main)
 
     title = '%s %s | Hearth & Harvest' % (name, RECIPE_WORD[lang])
+    if len(plain_title(title)) > MAX_LEN:
+        title = '%s | Hearth & Harvest' % name
+    if len(plain_title(title)) > MAX_LEN:
+        room = MAX_LEN - len(SUFFIX)
+        words = name.split()
+        while len(words) > 1 and len(' '.join(words)) > room:
+            words.pop()
+        title = (' '.join(words) or name[:room]) + SUFFIX
     meta['title'] = escape(title)
-    meta['ogTitle'] = escape(name)
+    meta['ogTitle'] = escape(title)
+    meta['twitterTitle'] = escape(title)
     meta['ogDescription'] = escape(meta.get('description', ''))
 
     if check:
@@ -288,6 +298,7 @@ def main():
     check = '--check' in sys.argv[1:]
     problems = collections.Counter()
     cache = load_cache()
+    overrides = load_overrides()
     recipes = english_recipes()
     if not recipes:
         raise SystemExit('no English recipe pages found')
@@ -340,6 +351,13 @@ def main():
                                   '<strong>%s</strong>' % UI['prep'][lang], main)
                     main = re.sub(r'petróleo', 'aceite', main) if lang == 'es' else main
                 pack['sections'][main_index]['html'] = main
+
+            override = plain_title(overrides.get(lang, {}).get(slug, ''))
+            if override:
+                fixed = escape(override)
+                meta['title'] = fixed
+                meta['ogTitle'] = fixed
+                meta['twitterTitle'] = fixed
 
             if lang == 'es':
                 for key, value in list(meta.items()):

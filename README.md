@@ -91,6 +91,25 @@ a full rebuild does not put the machine text back. Run `apply` afterwards.
 A translated page links to an English recipe page when that recipe is not
 published in the same language, so a reader never lands on machine text.
 
+## Unique page titles
+
+Every page has one unique title in the form `Page Name | Hearth & Harvest`, and
+the translated pages have their title translated into their own language with
+the brand left as `Hearth & Harvest`. `tools/check-titles.py` walks the English
+pages and all nine language folders and fails on a duplicate title, an empty or
+missing title, a title over 65 characters, a title without the brand, a title
+that still matches its English page, a translated title without the brand
+suffix, or a mismatch between `<title>`, `og:title`, `twitter:title` and the page
+JSON-LD name or headline:
+
+```bash
+python tools/check-titles.py
+```
+
+Curated translated titles live in `i18n/titles.json`. Apply them to the i18n
+page packs with `python tools/fix-titles.py`, then rebuild the pages with
+`python tools/i18n-static.py`.
+
 ## Recipe pages: steps, tools and checks
 
 Every English recipe page carries a servings scaler, a US/metric switch and a

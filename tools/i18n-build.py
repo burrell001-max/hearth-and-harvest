@@ -38,6 +38,8 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import titles as title_rules  # noqa: E402
 CACHE_PATH = (os.environ.get('I18N_CACHE') or
               os.path.join(tempfile.gettempdir(), 'sp-i18n-cache.json'))
 ENDPOINT = 'https://translate.googleapis.com/translate_a/single'
@@ -734,6 +736,7 @@ def main():
 
     out_dir = os.path.join(ROOT, 'i18n', 'pages')
     os.makedirs(out_dir, exist_ok=True)
+    overrides = title_rules.load_overrides()
     written = 0
     for name in names:
         slug = slug_of(name)
@@ -755,6 +758,13 @@ def main():
                     meta[key] = meta_title(meta[key], value, lang)
             if norm(html.unescape(meta.get('title', ''))) == norm(html.unescape(metas[name].get('title', ''))):
                 meta['title'] = heading_title(pack_sections, meta['title'])
+            override = title_rules.plain_title(
+                overrides.get(lang, {}).get(slug, ''))
+            if override:
+                fixed = html.escape(override, quote=False)
+                meta['title'] = fixed
+                meta['ogTitle'] = fixed
+                meta['twitterTitle'] = fixed
             pack = {'v': 1, 'meta': meta, 'sections': pack_sections}
             with open(os.path.join(out_dir, '%s.%s.json' % (slug, lang)),
                       'w', encoding='utf-8', newline='\n') as handle:
