@@ -24,17 +24,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-AD_BLOCK = '''<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-format="fluid"
-     data-ad-layout-key="-6o+db-3k-5t+u6"
-     data-ad-client="ca-pub-5783852883880667"
-     data-ad-slot="3183920628"></ins>
+AD_BLOCK = '''<div class="ad-label">ADVERTISEMENT</div>
+<div class="ad-box">
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>'''
+  atOptions = {
+    'key' : '4c37316dfc102a43b9cc01b45111833c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/4c37316dfc102a43b9cc01b45111833c"></script>
+</div>'''
 
-SLOT = 'data-ad-slot="3183920628"'
+SLOT = '4c37316dfc102a43b9cc01b45111833c'
 STEP = 6
 MAX_ADS = 3
 FEEDS = (

@@ -84,6 +84,11 @@ REDIRECT = ('<script data-lang-redirect>(function(){var '
 ADSENSE_ORDER = ('es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')
 
 INS = re.compile(r'<ins\b[^>]*class="adsbygoogle"[^>]*>.*?</ins>', re.S)
+ADSTERRA = re.compile(
+    r'<div class="ad-label">ADVERTISEMENT</div>\s*'
+    r'<div class="ad-box">\s*<script>.*?</script>\s*'
+    r'<script data-cfasync="false" src="https://bicea\.org/22/[^"]+"></script>\s*'
+    r'</div>', re.S)
 PUSH = re.compile(r'\s*<script(?:\s[^>]*)?>\s*\(adsbygoogle\s*=\s*window\.'
                   r'adsbygoogle\s*\|\|\s*\[\]\)\.push\(\{\}\);\s*</script>')
 WRAP_OPEN = re.compile(r'<(div|li)\b[^>]*class="ad-slot"[^>]*>\s*$')
@@ -172,15 +177,16 @@ def uses_infeed():
 # --------------------------------------------------------------------------
 
 def strip_ad_units(text):
-    """Remove every <ins class="adsbygoogle"> unit and its .ad-slot wrapper."""
+    """Remove every in-feed ad unit and its .ad-slot wrapper."""
     while True:
-        match = INS.search(text)
+        match = INS.search(text) or ADSTERRA.search(text)
         if not match:
             return text
         start, end = match.start(), match.end()
-        pushed = PUSH.match(text, end)
-        if pushed:
-            end = pushed.end()
+        if match.re is INS:
+            pushed = PUSH.match(text, end)
+            if pushed:
+                end = pushed.end()
 
         # the .ad-slot wrapper around the unit, if there is one
         window = max(0, start - 400)
