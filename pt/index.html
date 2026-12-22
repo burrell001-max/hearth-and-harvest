@@ -1125,13 +1125,6 @@
                 card.style.order = i * 2;
             });
 
-            // Keep each in-feed ad next to the card it follows after the shuffle.
-            grid.querySelectorAll(":scope > .ad-slot").forEach(function (ad) {
-                var prev = ad.previousElementSibling;
-                if (prev && prev.style.order !== "") {
-                    ad.style.order = parseFloat(prev.style.order) + 1;
-                }
-            });
         }
 
         rotateRecipesForToday();
