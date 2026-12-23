@@ -60,7 +60,7 @@ Two cosmetic details were left alone, because they do not change which dish is s
 
 © 2026 Kent B Williams unless stated otherwise. Photographs listed under the Unsplash License remain subject to that licence. Quoting a recipe or a short extract with a link back is welcome; republishing whole pages is not.
 
-If you believe an image on this site is yours and has been used without permission, write to **hearth-and-harvest@outlook.com** with the page address and it will be credited or removed.
+If you believe an image on this site is yours and has been used without permission, write to **info@hearth-and-harvest.xyz** with the page address and it will be credited or removed.
 
 ## Other media
 
