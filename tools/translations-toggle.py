@@ -533,7 +533,7 @@ def apply_english_page(text, nl, langs):
             canonical = CANONICAL.search(text)
             if canonical:
                 href = canonical.group(1).strip()
-                path = href.split('://', 1)[-1].split('/', 1)[-1]
+                path = '/' + href.split('://', 1)[-1].split('/', 1)[-1]
                 links = ''.join(
                     '<link rel="alternate" hreflang="%s" href="%s/%s%s">%s'
                     % (lang, BASE, lang, path, nl) for lang in LANGS if lang in langs)
