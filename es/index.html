@@ -164,6 +164,7 @@
         html[dir="rtl"] header nav a { margin-left: 0; margin-right: 20px; }
     </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/newsletter.css">
 </head>
 <body>    <header>
         <a href="index.html" class="logo">HearthHarvest</a>
@@ -172,6 +173,7 @@
             <a href="#categories">Categorías</a>
             <a href="/blog/">Blog</a>
             <a href="about.html">Sobre nosotros</a>
+            <a class="nav-newsletter" href="#newsletter">Novedades de recetas</a>
         </nav>
 
   <select id="langSelect" class="lang-select" aria-label="Idioma"><option value="en">English</option><option value="es" selected>Español</option></select>
@@ -1058,6 +1060,7 @@
         <p>Hearth &amp; Harvest está escrito y mantenido por Kent B Williams. El sitio se financia con la publicidad que sirve Google AdSense, que mantiene las recetas gratis; no hay recetas patrocinadas ni enlaces de afiliado dentro de las instrucciones. Cómo se hacen las recetas, qué queda en tu dispositivo y cómo se tratan las correcciones se explica en la <a href="about.html">página sobre nosotros</a>, y las preguntas son bienvenidas por la <a href="contact.html">página de contacto</a>.</p>
       </section>
 
+        <div id="newsletter" class="newsletter-slot" data-newsletter data-placement="inline"></div>
     </main>
 
     <script>
@@ -1172,6 +1175,7 @@
 
     <footer>
         <a href="index.html">Inicio</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="about.html">Sobre nosotros</a> &middot; <a href="contact.html">Contacto</a> &middot; <a href="privacy-policy.html">Política de privacidad</a> &middot; <a href="/cookie-policy.html">Política de cookies</a> &middot; <a href="terms.html">Términos de uso</a> &middot; <a href="#" id="privacy-settings">Ajustes de privacidad y cookies</a>
+        <div id="newsletter-footer" class="newsletter-slot" data-newsletter data-placement="footer"></div>
     </footer>
 
 
@@ -1191,5 +1195,6 @@
 <script data-goatcounter="https://hearthharvest.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script src="/lang-switch.js"></script>
+<script src="/newsletter.js" defer></script>
 </body>
 </html>

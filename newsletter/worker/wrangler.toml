@@ -1,0 +1,29 @@
+name = "hearth-harvest-newsletter"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Create the database once with:
+#   npx wrangler d1 create hearth_newsletter
+# then paste the database_id printed by that command here.
+[[d1_databases]]
+binding = "DB"
+database_name = "hearth_newsletter"
+database_id = "8ffb0f68-b654-4564-b02b-ef456b8029fc"
+migrations_dir = "migrations"
+
+[vars]
+SITE_URL = "https://hearth-and-harvest.xyz"
+API_URL = "https://hearth-harvest-newsletter.saverbites.workers.dev"
+MAIL_FROM = "Hearth & Harvest <info@hearth-and-harvest.xyz>"
+REPLY_TO = "info@hearth-and-harvest.xyz"
+TEST_RECIPIENT = "info@hearth-and-harvest.xyz"
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never put them in this file):
+#   RESEND_API_KEY
+#   ADMIN_TOKEN
+#   TURNSTILE_SECRET
+#   UNSUB_SECRET
+#   RESEND_WEBHOOK_SECRET
+#   RATE_SALT
+#   POSTAL_ADDRESS   (overrides the non-secret default above; use the real street address)

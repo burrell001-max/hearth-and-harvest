@@ -2,3 +2,9 @@ node_modules/
 
 # Python bytecode from the i18n tools
 tools/__pycache__/
+
+# Newsletter Worker local state and secrets
+newsletter/worker/.dev.vars
+newsletter/worker/.wrangler/
+newsletter/worker/node_modules/
+newsletter/worker/test/.state/

@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local testing only. Never commit .dev.vars.
+RESEND_API_KEY=replace-me-local-test-only
+ADMIN_TOKEN=local-admin-token-change-me-123456
+TURNSTILE_SECRET=local-turnstile-secret
+UNSUB_SECRET=local-unsubscribe-secret-change-me
+RESEND_WEBHOOK_SECRET=bG9jYWwtd2ViaG9vay1zZWNyZXQ=
+RATE_SALT=local-rate-salt
+POSTAL_ADDRESS=Hearth & Harvest, 1728 n meridian greens dr, Dickinson, TX 77539

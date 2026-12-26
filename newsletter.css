@@ -1,0 +1,109 @@
+/* Email sign-up form for Hearth & Harvest. Matches the site palette. */
+/* Hidden until NEWSLETTER_ENABLED is set to true in newsletter.js. */
+html:not(.nl-enabled) .nav-newsletter,
+html:not(.nl-enabled) [data-newsletter] { display: none !important; }
+.newsletter-slot { width: 100%; scroll-margin-top: 20px; }
+header nav a.nav-newsletter { color: #b5651d; font-weight: 600; }
+header nav a.nav-newsletter:hover { text-decoration: underline; }
+.newsletter-slot[data-placement="footer"] {
+  max-width: 560px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+.newsletter {
+  background: #ffffff;
+  border: 1px solid #f1e7dc;
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  color: #2c3e50;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.55;
+}
+.newsletter-inline {
+  max-width: 760px;
+  margin: 40px auto 10px;
+  padding: 28px 30px;
+}
+.newsletter h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: #2c3e50;
+}
+.newsletter-slot[data-placement="footer"] .newsletter { padding: 18px 20px; }
+.newsletter-slot[data-placement="footer"] .newsletter h2 { font-size: 1.08rem; }
+.newsletter .nl-lede { margin: 0 0 14px; color: #66737f; font-size: 0.95rem; }
+.newsletter form { margin: 0; }
+.newsletter .nl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+.newsletter .nl-field { flex: 1 1 220px; min-width: 0; }
+.newsletter label.nl-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+.newsletter input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: #2c3e50;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+}
+.newsletter input[type="email"]:focus { border-color: #e67e22; box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.18); }
+.newsletter button[type="submit"] {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  padding: 12px 22px;
+  min-height: 46px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #e67e22;
+  border: 2px solid #e67e22;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.newsletter button[type="submit"]:hover { background: #cf6d17; border-color: #cf6d17; }
+.newsletter button[type="submit"]:focus-visible { outline: 3px solid #2c3e50; outline-offset: 2px; }
+.newsletter button[type="submit"][disabled] { opacity: 0.7; cursor: wait; }
+/* Honeypot: hidden from people and assistive tech, still present for bots. */
+.newsletter .nl-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.newsletter .nl-consent {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: #66737f;
+}
+.newsletter .nl-consent a { color: #b5651d; }
+.newsletter .nl-status {
+  margin: 10px 0 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+.newsletter .nl-status.nl-error { color: #a33b1f; }
+.newsletter .nl-turnstile:empty { display: none; }
+.newsletter .nl-turnstile { margin-top: 10px; }
+@media (max-width: 620px) {
+  .newsletter, .newsletter-inline { padding: 18px 16px; }
+  .newsletter .nl-row { flex-direction: column; }
+  .newsletter button[type="submit"] { width: 100%; }
+}
