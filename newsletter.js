@@ -155,6 +155,10 @@
       ts.setAttribute('data-sitekey', turnstileKey);
       ts.setAttribute('data-action', 'newsletter');
       ts.setAttribute('data-theme', 'light');
+      // Below the home page search box, let the widget shrink on small screens.
+      if (container.closest && container.closest('.hero-section')) {
+        ts.setAttribute('data-size', 'flexible');
+      }
       form.appendChild(ts);
       loadTurnstile();
     }
