@@ -1089,7 +1089,10 @@
             img.onerror = null;
             // No photo yet: hide this card until the image file is uploaded.
             var card = img.closest('a');
-            if (card) { card.classList.add('no-photo'); }
+            if (card) {
+                card.classList.add('no-photo');
+                pickSignupDish();
+            }
         }
 
         // --- Daily recipe rotation ---
@@ -1144,8 +1147,12 @@
 
         rotateRecipesForToday();
 
-(function () {
-    var cards = Array.from(document.querySelectorAll('#featuredGrid > a'));
+function pickSignupDish() {
+    var cards = Array.from(document.querySelectorAll('#featuredGrid > a')).filter(function (card) {
+        if (card.classList.contains('no-photo')) return false;
+        var img = card.querySelector('img');
+        return !!(img && img.getAttribute('src'));
+    });
     cards.sort(function (a, b) { return a.style.order - b.style.order; });
     var top = cards[0];
     var link = document.getElementById('signupDish');
@@ -1155,7 +1162,9 @@
     link.querySelector('img').src = photo.getAttribute('src');
     link.querySelector('img').alt = photo.alt;
     link.querySelector('span').textContent = top.querySelector('h3').textContent;
-})();
+}
+
+pickSignupDish();
 
         var searchInput = document.querySelector('.search-bar');
         var categoryChips = document.querySelectorAll('.category-chip');
